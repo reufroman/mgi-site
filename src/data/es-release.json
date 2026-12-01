@@ -1,0 +1,7 @@
+{
+  "note": "Spanish-only release authorization. Empty until Reu authorizes the exact Spanish output (after the Dec 3 language edits). Fill authorizedBy, authorizedAt, evidence (where Reu said go) and esOutputSha256 from `node scripts/es-release.mjs hash`.",
+  "authorizedBy": null,
+  "authorizedAt": null,
+  "evidence": null,
+  "esOutputSha256": null
+}

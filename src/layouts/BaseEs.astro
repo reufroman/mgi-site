@@ -13,6 +13,8 @@ import ServiceIcon from '../components/ServiceIcon.astro';
 import CredentialLogos from '../components/CredentialLogos.astro';
 import LandingCallMeasurementEs from '../components/LandingCallMeasurementEs.astro';
 import {review} from '../data/catalog.mjs';
+// Spanish-only release build (scripts/es-release.mjs): no review bar, production origin.
+const esRelease=process.env.MGI_ES_RELEASE==='1';
 import {esByPageId,esNavigation,esServiceLinks,esIndexable,spanishPhoneNote} from '../data/es.mjs';
 interface Props {page:{pageId:string;enRoute:string;esRoute:string;schema:string;metaTitle:string;metaDescription:string;title:string};}
 const {page}=Astro.props;
@@ -40,7 +42,7 @@ const schema={'@context':'https://schema.org','@graph':[{'@type':page.schema==='
 </head><body data-page-id={`ES-${page.pageId}`} data-lang="es">
 <a class="skip" href="#main">Saltar al contenido</a>
 <LandingCallMeasurementEs/>
-{review && <div class="review-bar"><strong>Revisión privada</strong><span>Borrador en español. No publicado.</span><a href="/review/">Page directory</a></div>}
+{review && !esRelease && <div class="review-bar"><strong>Revisión privada</strong><span>Borrador en español. No publicado.</span><a href="/review/">Page directory</a></div>}
 <header class="site-header"><div class="wrap masthead"><nav class="desktop-nav" aria-label="Navegación principal">{esNavigation.map(([id,label])=><a href={esByPageId(id)!.esRoute} aria-current={page.pageId===id?'page':undefined}>{label}</a>)}</nav>
 <a class="brand" href="/es/" aria-label="MGI Heating and Air, inicio"><img src="/assets/mgi-badge-240.webp" srcset="/assets/mgi-badge-120.webp 120w, /assets/mgi-badge-240.webp 240w" sizes="120px" alt="MGI Heating and Air" width="667" height="667"/></a>
 <div class="header-right"><a class="lang-switch desktop-nav" href={page.enRoute} hreflang="en" lang="en">English</a><a class="button small outline phone-button" aria-label={`Llame a MGI al ${phone}`} href={phoneHref}><ServiceIcon name="phone"/><span>{phone}</span></a>{request&&<a class="button small schedule-button" href={request}>Solicite servicio</a>}</div>
