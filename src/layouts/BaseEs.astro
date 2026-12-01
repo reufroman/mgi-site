@@ -1,14 +1,20 @@
 ---
 // Spanish page shell. Kept separate from Base.astro so the English layout,
 // measurement and scheduler behavior are untouched by the Spanish build.
-// No Tag Manager, call-number swap or ServiceTitan widget loads here yet:
-// Spanish measurement is a separate, approved step (WDA 6.4(c)).
+// Measurement matches English (Reu, Dec 1 2026: tracking on every page):
+// same Tag Manager container, consent drawer and privacy defaults via
+// LandingCallMeasurementEs. The call-number swap and click-ID capture come
+// from the production Worker for every HTML route, /es/ included. The
+// ServiceTitan scheduler widget is still not loaded on Spanish pages.
 import '../styles/site.css';
 import site from '../data/site.json';
 import proof from '../data/home-proof.json';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import CredentialLogos from '../components/CredentialLogos.astro';
+import LandingCallMeasurementEs from '../components/LandingCallMeasurementEs.astro';
 import {review} from '../data/catalog.mjs';
+// Spanish-only release build (scripts/es-release.mjs): no review bar, production origin.
+const esRelease=process.env.MGI_ES_RELEASE==='1';
 import {esByPageId,esNavigation,esServiceLinks,esIndexable,spanishPhoneNote} from '../data/es.mjs';
 interface Props {page:{pageId:string;enRoute:string;esRoute:string;schema:string;metaTitle:string;metaDescription:string;title:string};}
 const {page}=Astro.props;
@@ -35,7 +41,8 @@ const schema={'@context':'https://schema.org','@graph':[{'@type':page.schema==='
 <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'<')}/>
 </head><body data-page-id={`ES-${page.pageId}`} data-lang="es">
 <a class="skip" href="#main">Saltar al contenido</a>
-{review && <div class="review-bar"><strong>Revisión privada</strong><span>Borrador en español. No publicado.</span><a href="/review/">Page directory</a></div>}
+<LandingCallMeasurementEs/>
+{review && !esRelease && <div class="review-bar"><strong>Revisión privada</strong><span>Borrador en español. No publicado.</span><a href="/review/">Page directory</a></div>}
 <header class="site-header"><div class="wrap masthead"><nav class="desktop-nav" aria-label="Navegación principal">{esNavigation.map(([id,label])=><a href={esByPageId(id)!.esRoute} aria-current={page.pageId===id?'page':undefined}>{label}</a>)}</nav>
 <a class="brand" href="/es/" aria-label="MGI Heating and Air, inicio"><img src="/assets/mgi-badge-240.webp" srcset="/assets/mgi-badge-120.webp 120w, /assets/mgi-badge-240.webp 240w" sizes="120px" alt="MGI Heating and Air" width="667" height="667"/></a>
 <div class="header-right"><a class="lang-switch desktop-nav" href={page.enRoute} hreflang="en" lang="en">English</a><a class="button small outline phone-button" aria-label={`Llame a MGI al ${phone}`} href={phoneHref}><ServiceIcon name="phone"/><span>{phone}</span></a>{request&&<a class="button small schedule-button" href={request}>Solicite servicio</a>}</div>
@@ -47,7 +54,7 @@ const schema={'@context':'https://schema.org','@graph':[{'@type':page.schema==='
 <nav aria-label="Servicios"><h3>Servicios</h3>{esServiceLinks.map(id=><a href={esByPageId(id)!.esRoute}>{esByPageId(id)!.title}</a>)}</nav>
 <nav aria-label="Ayuda para su hogar"><h3>Ayuda para su hogar</h3>{['ST-007','ST-008','ST-010','ST-006','ST-002','ST-003'].filter(id=>esByPageId(id)).map(id=><a href={esByPageId(id)!.esRoute}>{esByPageId(id)!.eyebrow||esByPageId(id)!.title}</a>)}<a href={page.enRoute} hreflang="en" lang="en">English version</a></nav></div>
 <p class="footer-coverage">Llame a MGI para confirmar el servicio en su dirección y la disponibilidad.</p>
-<div class="footer-bottom"><small>© 2026 {site.legalName}</small><nav aria-label="Políticas"><a href="/privacy-policy/" hreflang="en">Política de privacidad (en inglés)</a><a href="/terms/" hreflang="en">Términos (en inglés)</a></nav></div>
+<div class="footer-bottom"><small>© 2026 {site.legalName}</small><nav aria-label="Políticas"><a href="/privacy-policy/" hreflang="en">Política de privacidad (en inglés)</a><a href="/terms/" hreflang="en">Términos (en inglés)</a><a href="/privacy-choices/" hreflang="en">Opciones de privacidad (en inglés)</a></nav></div>
 <p class="image-disclaimer">Las imágenes son ilustraciones generadas con inteligencia artificial. No muestran clientes, empleados ni trabajos reales de MGI.</p></div></footer>
 <style>.lang-switch{font-weight:700;text-decoration:underline;text-underline-offset:4px}</style>
 </body></html>
