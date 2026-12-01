@@ -89,10 +89,20 @@ test('phone number is exact and Spanish office-hours note is present', () => {
   }
 });
 
-test('Spanish pages load no Tag Manager, call-number swap or scheduler script', () => {
+test('Spanish pages carry the same measurement as English, without the scheduler widget', () => {
+  const english = fs.readFileSync(file('/'), 'utf8');
+  const attr = (html, name) => (html.match(new RegExp(`${name}="([^"]*)"`)) || [])[1];
+  const enTag = attr(english, 'data-tag-manager');
+  const enConfig = attr(english, 'data-config');
+  assert.ok(enTag && enConfig, 'English home carries the measurement panel');
   for (const page of esPages) {
     const html = read(page.esRoute);
-    assert.doesNotMatch(html, /googletagmanager|data-google-call-measurement|STWidgetManager|webscheduler/, page.esRoute);
+    assert.match(html, /data-google-call-measurement/, page.esRoute);
+    assert.equal(attr(html, 'data-tag-manager'), enTag, page.esRoute);
+    assert.equal(attr(html, 'data-config'), enConfig, page.esRoute);
+    assert.match(html, /data-sitewide="true"/, page.esRoute);
+    assert.match(html, /href="\/privacy-choices\/"/, page.esRoute);
+    assert.doesNotMatch(html, /STWidgetManager|webscheduler/, page.esRoute);
   }
 });
 
