@@ -1,0 +1,23 @@
+{
+  // Production referral backend for https://mgiheatingandair.com/connection-cash/.
+  // Separate from mgi-connection-cash-referrals-dev, which serves the private review page.
+  // Starts in TEST mode: mail goes only to reu@localnerds.co. Flip to live after one real check.
+  // Secrets are never stored here. Set TURNSTILE_SECRET and TURNSTILE_SITEKEY as encrypted bindings.
+  "name": "mgi-connection-cash-referrals",
+  "main": "worker.mjs",
+  "account_id": "363702344e039dfa71c7fbf1dd130d84",
+  "compatibility_date": "2026-11-02",
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [ { "name": "REFERRAL_GUARD", "class_name": "ReferralGuard" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": [ "ReferralGuard" ] } ],
+  "send_email": [ { "name": "EMAIL", "destination_address": "reu@localnerds.co" } ],
+  "vars": {
+    "FRONTEND_ORIGIN": "https://mgiheatingandair.com",
+    "FRONTEND_HOSTNAME": "mgiheatingandair.com",
+    "MAIL_FROM": "referrals@notify.localnerds.co",
+    "REFERRAL_TO": "reu@localnerds.co",
+    "DELIVERY_MODE": "test"
+  },
+  "observability": { "enabled": true }
+}

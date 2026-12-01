@@ -47,9 +47,40 @@ function region(request) {
   const coloradoDefault = usVisitor(request);
   return new Response(request.method === "HEAD" ? null : JSON.stringify({ coloradoDefault }), { headers });
 }
+// Connection Cash referral form. Proxies same-origin /api/referral/* to the referral Worker
+// through the REFERRAL_BACKEND service binding. The backend checks Turnstile, origin and limits.
+const REFERRAL_ORIGIN = "https://mgiheatingandair.com";
+function referralFail(status = 403) {
+  return Response.json({ ok: false, message: "We could not send your referral. Please try again or call MGI." }, { status, headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
+}
+async function referral(request, env) {
+  const url = new URL(request.url);
+  if (url.origin !== REFERRAL_ORIGIN || !env.REFERRAL_BACKEND) return referralFail();
+  const action = url.pathname.slice("/api/referral".length);
+  if (!["/session", "/config", "/submit"].includes(action)) return referralFail(404);
+  if (action === "/submit" ? request.method !== "POST" : request.method !== "GET") return referralFail(405);
+  const origin = request.headers.get("Origin");
+  if (action === "/submit" && origin !== REFERRAL_ORIGIN || origin && origin !== REFERRAL_ORIGIN) return referralFail();
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (!ip) return referralFail();
+  const headers = new Headers({ "Origin": REFERRAL_ORIGIN, "CF-Connecting-IP": ip });
+  if (request.headers.get("Content-Type")) headers.set("Content-Type", request.headers.get("Content-Type"));
+  if (request.headers.get("Content-Length")) headers.set("Content-Length", request.headers.get("Content-Length"));
+  try {
+    const response = await env.REFERRAL_BACKEND.fetch(new Request("https://referral.internal" + action, { method: request.method, headers, body: request.method === "POST" ? request.body : void 0 }));
+    const result = new Response(response.body, response);
+    result.headers.set("Cache-Control", "private, no-store");
+    result.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return result;
+  } catch {
+    console.warn(JSON.stringify({ reason: "referral_backend_unavailable", reference: crypto.randomUUID() }));
+    return referralFail(503);
+  }
+}
 function handle(request, env) {
   const url = new URL(request.url);
   if (/^\/api\/measurement-region\/?$/.test(url.pathname)) return region(request);
+  if (url.pathname.startsWith("/api/referral/")) return referral(request, env);
   return page(request, env);
 }
 

@@ -81,6 +81,7 @@ const openItems = Object.entries(pending);
           {offer.pending.map(item => <p class="pending">{item}</p>)}
           <div class="actions specials-card-actions">
             <a class="button" href={scheduleHref}>Schedule service <span aria-hidden="true">↗</span></a>
+            {offer.id === 'referral' && <a class="button outline" href="/connection-cash/">Refer someone <span aria-hidden="true">↗</span></a>}
             <a class="button outline" href={phoneHref}>Call {phone}</a>
           </div>
         </article>)}
