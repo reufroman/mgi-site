@@ -52,3 +52,26 @@ test('worker proxies only /api/referral/* with the public origin', () => {
   assert.match(cfg, /"DELIVERY_MODE": "test"/);
   assert.match(cfg, /"FRONTEND_HOSTNAME": "mgiheatingandair\.com"/);
 });
+
+test('page uses neighbor wording to match card 07', () => {
+  const page = fs.readFileSync('src/pages/connection-cash/index.astro', 'utf8');
+  assert.match(page, /Refer a neighbor to MGI/);
+  assert.match(page, /Connect MGI with a neighbor/);
+  assert.equal(/friend or family/i.test(page), false);
+  assert.match(card.headline, /neighbor/);
+});
+
+test('call tracking is excluded on the form page, like the scheduler', () => {
+  const worker = fs.readFileSync('public/_worker.js', 'utf8');
+  assert.match(worker, /schedule-service\|connection-cash/);
+  const routes = fs.readFileSync('public/_routes.json', 'utf8');
+  assert.match(routes, /"\/connection-cash\/\*"/);
+});
+
+test('privacy policy draft exists and the live policy source is unchanged', () => {
+  const draft = fs.readFileSync('src/data/connection-cash-privacy-draft.md', 'utf8');
+  assert.match(draft, /contact you and the referred person about the referral/);
+  const policy = JSON.parse(fs.readFileSync('src/data/editorial.json', 'utf8'))['ST-014'];
+  const body = policy.sections.map(section => section.body).join('\n');
+  assert.equal(/Connection Cash/i.test(body), false);
+});

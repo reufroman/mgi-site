@@ -1,5 +1,5 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/_astro/*", "/assets/*", "/privacy-choices/*", "/schedule-service/*", "/robots.txt", "/sitemap.xml"]
+  "exclude": ["/_astro/*", "/assets/*", "/privacy-choices/*", "/schedule-service/*", "/connection-cash/*", "/robots.txt", "/sitemap.xml"]
 }
