@@ -24,7 +24,7 @@ const phone = site.phone ? String(site.phone) : '';
 const dial = phone.replace(/[^+0-9]/g, '');
 const phoneHref = 'tel:' + (dial.length === 10 ? '+1' : '') + dial;
 const canonical = new URL('/connection-cash/', Astro.site).href;
-const description = 'Refer a friend or family member to MGI. You can receive $200 or $300 when they buy and pay for a new system. Terms on this page.';
+const description = 'Refer a neighbor to MGI. You can receive $200 or $300 when they buy and pay for a new system. Terms on this page.';
 const robots = 'noindex, nofollow';
 ---
 <!doctype html>

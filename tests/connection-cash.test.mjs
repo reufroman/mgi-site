@@ -55,9 +55,11 @@ test('worker proxies only /api/referral/* with the public origin', () => {
 
 test('page uses neighbor wording to match card 07', () => {
   const page = fs.readFileSync('src/pages/connection-cash/index.astro', 'utf8');
+  const frame = fs.readFileSync('src/layouts/ReferralFrame.astro', 'utf8');
   assert.match(page, /Refer a neighbor to MGI/);
+  assert.match(frame, /Refer a neighbor to MGI/);
   assert.match(page, /Connect MGI with a neighbor/);
-  assert.equal(/friend or family/i.test(page), false);
+  assert.equal(/friend or family/i.test(page + frame), false);
   assert.match(card.headline, /neighbor/);
 });
 
