@@ -11,7 +11,12 @@ const file = (route) => `${out}${route}index.html`;
 const read = (route) => fs.readFileSync(file(route), 'utf8');
 
 test('every Spanish page builds with lang="es", es_US locale and a self canonical', () => {
-  assert.equal(esPages.length, fs.readdirSync('content/es/side-by-side').filter((f) => /^\d\d_.*\.md$/.test(f)).length);
+  const core = fs.readdirSync('content/es/side-by-side').filter((f) => /^\d\d_.*\.md$/.test(f)).length;
+  const local = JSON.parse(fs.readFileSync('src/data/es-local-pages.json', 'utf8')).length;
+  const answers = JSON.parse(fs.readFileSync('src/data/es-answer-pages.json', 'utf8')).length;
+  assert.equal(esPages.length, core + local + answers);
+  assert.equal(local, 357);
+  assert.equal(answers, 300);
   for (const page of esPages) {
     const html = read(page.esRoute);
     assert.match(html, /<html lang="es"[ >]/, page.esRoute);
@@ -46,11 +51,13 @@ test('approved vocabulary: calentón for the furnace, no "horno" or "puesta a pu
 
 test('no working notes, dealer financing numbers or English placeholders reach Spanish pages', () => {
   for (const page of esPages) {
-    const html = read(page.esRoute);
+    const html = read(page.esRoute).replace(/data-source-hash="[0-9a-f]+"/g, '');
     assert.doesNotMatch(html, /INTERNAL|UNREVIEWED|PLACEHOLDER|\bNone\b/, page.esRoute);
     assert.doesNotMatch(html, /4115|4155/, page.esRoute);
     // Live English states no rate anywhere since the Dec 2026 Specials change, so neither does Spanish.
-    assert.doesNotMatch(html, /\b0% APR|\bAPR\b|Wells Fargo plan|plan \d{4} de Wells Fargo/, page.esRoute);
+    // Answer articles explain APR in general terms, as their English sources do; no page names a promo plan.
+    if (page.kind !== 'answer') assert.doesNotMatch(html, /\b0% APR|\bAPR\b/, page.esRoute);
+    assert.doesNotMatch(html, /Wells Fargo plan|plan \d{4} de Wells Fargo/, page.esRoute);
   }
 });
 

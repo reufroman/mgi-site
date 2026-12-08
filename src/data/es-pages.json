@@ -8711,6 +8711,474 @@
     "faqs": []
   },
   {
+    "pageId": "ST-012",
+    "enRoute": "/answers/",
+    "esRoute": "/es/respuestas/",
+    "schema": "WebPage",
+    "metaTitle": "Respuestas de calefacción y aire acondicionado",
+    "metaDescription": "Respuestas claras sobre calefacción, aire acondicionado, agua caliente y el aire de su casa. Empiece por su equipo o su pregunta. {{phone}}.",
+    "eyebrow": "Respuestas para su hogar",
+    "title": "¿Con qué necesita ayuda?",
+    "summary": "Encuentre respuestas claras sobre calefacción, aire acondicionado, agua caliente y el aire de su casa. Empiece por su equipo o por la pregunta que tiene en mente.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Encuentre una respuesta para su casa.",
+        "body": "Elija su equipo, busque una pregunta o vea las respuestas de abajo."
+      },
+      {
+        "heading": "Un poco de claridad ayuda mucho.",
+        "body": "Encuentre la información que le ayuda con la decisión que tiene enfrente.",
+        "points": [
+          {
+            "title": "Algo cambió.",
+            "body": "Busque lo que nota: un ruido, una fuga o un cuarto que se siente distinto. Lea qué puede significar el síntoma y qué necesita revisarse más de cerca."
+          },
+          {
+            "title": "Quiere cuidar su casa.",
+            "body": "Entienda los filtros, el mantenimiento de rutina y los ajustes del equipo. Tenga juntos los datos útiles para la siguiente conversación."
+          }
+        ]
+      },
+      {
+        "heading": "Casa nueva. Unos primeros pasos útiles.",
+        "body": "No necesita aprender todo su sistema de una vez. Empiece con un registro sencillo de su casa.",
+        "points": [
+          {
+            "title": "Sepa qué equipo tiene.",
+            "body": "Junte los nombres de los equipos, los manuales y cualquier registro que haya dejado el vendedor."
+          },
+          {
+            "title": "Tenga sus preguntas juntas.",
+            "body": "Anote lo que falta y lo que nota en cada cuarto."
+          },
+          {
+            "title": "Elija un siguiente paso.",
+            "body": "Use la lista para separar un problema actual del mantenimiento de rutina."
+          }
+        ],
+        "links": [
+          {
+            "enRoute": "/new-homeowners/",
+            "label": "Use la lista para dueños de casa nueva"
+          }
+        ]
+      },
+      {
+        "heading": "Convierta su pregunta en un siguiente paso.",
+        "body": "Una guía le ayuda a prepararse. Cuando la pregunta necesita que alguien vea su equipo, empiece por el servicio que corresponde.",
+        "points": [
+          {
+            "title": "Díganos lo que nota.",
+            "body": "Aire tibio, un ruido nuevo o un sistema que no prende. No necesita saber qué pieza falló para buscar ayuda. Lea sobre el servicio y qué compartir antes de solicitar una visita."
+          }
+        ],
+        "links": [
+          {
+            "enRoute": "/services/",
+            "label": "Conozca los servicios para su casa"
+          }
+        ]
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-045",
+    "enRoute": "/answers/furnaces/",
+    "esRoute": "/es/respuestas/calentones/",
+    "schema": "WebPage",
+    "metaTitle": "Respuestas sobre calentones",
+    "metaDescription": "Preguntas sobre ruidos, controles, comodidad, mantenimiento y reparación del calentón. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Biblioteca de respuestas para su hogar",
+    "title": "Respuestas sobre calentones para su casa.",
+    "summary": "Encuentre preguntas sobre ruidos del calentón (furnace), controles, comodidad, mantenimiento y decisiones de reparación.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Empiece por su pregunta.",
+        "body": "Elija la pregunta que más se parezca a la suya. Lea la respuesta completa para ver los detalles y los siguientes pasos.",
+        "links": [
+          {
+            "enRoute": "/answers/",
+            "label": "Ver todos los temas de equipos"
+          }
+        ]
+      },
+      {
+        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
+        "links": [
+          {
+            "enRoute": "/services/furnace/",
+            "label": "Conozca los servicios de calentones"
+          }
+        ]
+      },
+      {
+        "heading": "Más respuestas para su hogar",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/answers/air-conditioning/",
+            "label": "Respuestas sobre aire acondicionado"
+          },
+          {
+            "enRoute": "/answers/heat-pumps/",
+            "label": "Respuestas sobre bombas de calor"
+          },
+          {
+            "enRoute": "/answers/water-heaters/",
+            "label": "Respuestas sobre calentadores de agua"
+          },
+          {
+            "enRoute": "/answers/indoor-air-quality/",
+            "label": "Respuestas sobre calidad del aire interior"
+          },
+          {
+            "enRoute": "/answers/mini-splits/",
+            "label": "Respuestas sobre minisplits"
+          }
+        ]
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-046",
+    "enRoute": "/answers/air-conditioning/",
+    "esRoute": "/es/respuestas/aire-acondicionado/",
+    "schema": "WebPage",
+    "metaTitle": "Respuestas sobre aire acondicionado",
+    "metaDescription": "Preguntas sobre enfriamiento, mantenimiento, cómo elegir equipo y reparaciones de aire acondicionado. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Biblioteca de respuestas para su hogar",
+    "title": "Respuestas sobre aire acondicionado para su casa.",
+    "summary": "Encuentre preguntas sobre problemas de enfriamiento, mantenimiento del aire acondicionado, cómo elegir equipo y lo que puede implicar una reparación.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Empiece por su pregunta.",
+        "body": "Elija la pregunta que más se parezca a la suya. Lea la respuesta completa para ver los detalles y los siguientes pasos.",
+        "links": [
+          {
+            "enRoute": "/answers/",
+            "label": "Ver todos los temas de equipos"
+          }
+        ]
+      },
+      {
+        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
+        "links": [
+          {
+            "enRoute": "/services/air-conditioning/",
+            "label": "Conozca los servicios de aire acondicionado"
+          }
+        ]
+      },
+      {
+        "heading": "Más respuestas para su hogar",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/answers/furnaces/",
+            "label": "Respuestas sobre calentones"
+          },
+          {
+            "enRoute": "/answers/heat-pumps/",
+            "label": "Respuestas sobre bombas de calor"
+          },
+          {
+            "enRoute": "/answers/water-heaters/",
+            "label": "Respuestas sobre calentadores de agua"
+          },
+          {
+            "enRoute": "/answers/indoor-air-quality/",
+            "label": "Respuestas sobre calidad del aire interior"
+          },
+          {
+            "enRoute": "/answers/mini-splits/",
+            "label": "Respuestas sobre minisplits"
+          }
+        ]
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-047",
+    "enRoute": "/answers/heat-pumps/",
+    "esRoute": "/es/respuestas/bombas-de-calor/",
+    "schema": "WebPage",
+    "metaTitle": "Respuestas sobre bombas de calor",
+    "metaDescription": "Preguntas sobre bombas de calor: calefacción y enfriamiento, controles, mantenimiento y cómo elegir un sistema. {{phone}}.",
+    "eyebrow": "Biblioteca de respuestas para su hogar",
+    "title": "Respuestas sobre bombas de calor para su casa.",
+    "summary": "Vea preguntas sobre calefacción y aire acondicionado en casa, controles de la bomba de calor, mantenimiento y cómo elegir un sistema.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Empiece por su pregunta.",
+        "body": "Elija la pregunta que más se parezca a la suya. Lea la respuesta completa para ver los detalles y los siguientes pasos.",
+        "links": [
+          {
+            "enRoute": "/answers/",
+            "label": "Ver todos los temas de equipos"
+          }
+        ]
+      },
+      {
+        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
+        "links": [
+          {
+            "enRoute": "/services/heat-pumps/",
+            "label": "Conozca los servicios de bombas de calor"
+          }
+        ]
+      },
+      {
+        "heading": "Más respuestas para su hogar",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/answers/furnaces/",
+            "label": "Respuestas sobre calentones"
+          },
+          {
+            "enRoute": "/answers/air-conditioning/",
+            "label": "Respuestas sobre aire acondicionado"
+          },
+          {
+            "enRoute": "/answers/water-heaters/",
+            "label": "Respuestas sobre calentadores de agua"
+          },
+          {
+            "enRoute": "/answers/indoor-air-quality/",
+            "label": "Respuestas sobre calidad del aire interior"
+          },
+          {
+            "enRoute": "/answers/mini-splits/",
+            "label": "Respuestas sobre minisplits"
+          }
+        ]
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-048",
+    "enRoute": "/answers/water-heaters/",
+    "esRoute": "/es/respuestas/calentadores-de-agua/",
+    "schema": "WebPage",
+    "metaTitle": "Respuestas sobre calentadores de agua",
+    "metaDescription": "Preguntas sobre calentadores de agua convencionales y con bomba de calor: agua caliente, mantenimiento y reemplazo. {{phone}}.",
+    "eyebrow": "Biblioteca de respuestas para su hogar",
+    "title": "Respuestas sobre calentadores de agua para su casa.",
+    "summary": "Vea preguntas sobre calentadores de agua convencionales y con bomba de calor, desde problemas con el agua caliente hasta mantenimiento y reemplazo.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Empiece por su pregunta.",
+        "body": "Elija la pregunta que más se parezca a la suya. Lea la respuesta completa para ver los detalles y los siguientes pasos.",
+        "links": [
+          {
+            "enRoute": "/answers/",
+            "label": "Ver todos los temas de equipos"
+          }
+        ]
+      },
+      {
+        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
+        "links": [
+          {
+            "enRoute": "/services/water-heaters/",
+            "label": "Conozca los servicios de calentadores de agua"
+          },
+          {
+            "enRoute": "/services/heat-pump-water-heaters/",
+            "label": "Conozca los calentadores de agua con bomba de calor"
+          }
+        ]
+      },
+      {
+        "heading": "Más respuestas para su hogar",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/answers/furnaces/",
+            "label": "Respuestas sobre calentones"
+          },
+          {
+            "enRoute": "/answers/air-conditioning/",
+            "label": "Respuestas sobre aire acondicionado"
+          },
+          {
+            "enRoute": "/answers/heat-pumps/",
+            "label": "Respuestas sobre bombas de calor"
+          },
+          {
+            "enRoute": "/answers/indoor-air-quality/",
+            "label": "Respuestas sobre calidad del aire interior"
+          },
+          {
+            "enRoute": "/answers/mini-splits/",
+            "label": "Respuestas sobre minisplits"
+          }
+        ]
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-049",
+    "enRoute": "/answers/indoor-air-quality/",
+    "esRoute": "/es/respuestas/calidad-del-aire/",
+    "schema": "WebPage",
+    "metaTitle": "Respuestas sobre calidad del aire interior",
+    "metaDescription": "Preguntas sobre filtros, humedad, ventilación y cómo buscar ayuda con el aire de su casa. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Biblioteca de respuestas para su hogar",
+    "title": "Respuestas sobre calidad del aire interior para su casa.",
+    "summary": "Encuentre preguntas sobre filtros, humedad, ventilación y cómo elegir ayuda para un problema con el aire.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Empiece por su pregunta.",
+        "body": "Elija la pregunta que más se parezca a la suya. Lea la respuesta completa para ver los detalles y los siguientes pasos.",
+        "links": [
+          {
+            "enRoute": "/answers/",
+            "label": "Ver todos los temas de equipos"
+          }
+        ]
+      },
+      {
+        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
+        "links": [
+          {
+            "enRoute": "/services/indoor-air-quality/",
+            "label": "Conozca los servicios de calidad del aire interior"
+          }
+        ]
+      },
+      {
+        "heading": "Más respuestas para su hogar",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/answers/furnaces/",
+            "label": "Respuestas sobre calentones"
+          },
+          {
+            "enRoute": "/answers/air-conditioning/",
+            "label": "Respuestas sobre aire acondicionado"
+          },
+          {
+            "enRoute": "/answers/heat-pumps/",
+            "label": "Respuestas sobre bombas de calor"
+          },
+          {
+            "enRoute": "/answers/water-heaters/",
+            "label": "Respuestas sobre calentadores de agua"
+          },
+          {
+            "enRoute": "/answers/mini-splits/",
+            "label": "Respuestas sobre minisplits"
+          }
+        ]
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-050",
+    "enRoute": "/answers/mini-splits/",
+    "esRoute": "/es/respuestas/minisplits/",
+    "schema": "WebPage",
+    "metaTitle": "Respuestas sobre minisplits",
+    "metaDescription": "Preguntas sobre minisplits: comodidad en cada cuarto, controles, mantenimiento e instalación. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Biblioteca de respuestas para su hogar",
+    "title": "Respuestas sobre minisplits para su casa.",
+    "summary": "Vea preguntas sobre calefacción y aire acondicionado con minisplits (sistemas sin ductos), comodidad en cada cuarto, controles, mantenimiento e instalación.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Empiece por su pregunta.",
+        "body": "Elija la pregunta que más se parezca a la suya. Lea la respuesta completa para ver los detalles y los siguientes pasos.",
+        "links": [
+          {
+            "enRoute": "/answers/",
+            "label": "Ver todos los temas de equipos"
+          }
+        ]
+      },
+      {
+        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
+        "links": [
+          {
+            "enRoute": "/services/mini-splits/",
+            "label": "Conozca los servicios de minisplits"
+          }
+        ]
+      },
+      {
+        "heading": "Más respuestas para su hogar",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/answers/furnaces/",
+            "label": "Respuestas sobre calentones"
+          },
+          {
+            "enRoute": "/answers/air-conditioning/",
+            "label": "Respuestas sobre aire acondicionado"
+          },
+          {
+            "enRoute": "/answers/heat-pumps/",
+            "label": "Respuestas sobre bombas de calor"
+          },
+          {
+            "enRoute": "/answers/water-heaters/",
+            "label": "Respuestas sobre calentadores de agua"
+          },
+          {
+            "enRoute": "/answers/indoor-air-quality/",
+            "label": "Respuestas sobre calidad del aire interior"
+          }
+        ]
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-013",
+    "enRoute": "/blog/",
+    "esRoute": "/es/blog/",
+    "schema": "WebPage",
+    "metaTitle": "Guías de calefacción y aire acondicionado",
+    "metaDescription": "Guías sobre calefacción, aire acondicionado y comodidad en casa. Empiece por la pregunta o decisión que tiene enfrente. {{phone}}.",
+    "eyebrow": "Conozca su casa",
+    "title": "Lecturas útiles para su próxima decisión en casa.",
+    "summary": "Explore temas de calefacción, aire acondicionado y comodidad en casa. Empiece por la pregunta o la decisión que tiene enfrente.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "¿Tiene una pregunta específica?",
+        "body": "Busque en la biblioteca de respuestas por equipo o por lo que nota.",
+        "links": [
+          {
+            "enRoute": "/answers/",
+            "label": "Vea las respuestas para su hogar"
+          }
+        ]
+      }
+    ],
+    "faqs": []
+  },
+  {
     "pageId": "ST-051",
     "enRoute": "/blog/most-common-ac-problems-in-colorado/",
     "esRoute": "/es/blog/problemas-comunes-de-aire-acondicionado-en-colorado/",
@@ -8813,6 +9281,1122 @@
       {
         "question": "¿Si enfría poco, necesito un aire acondicionado nuevo?",
         "answer": "No. Pueden influir los controles, el flujo de aire, fallas eléctricas o un problema de refrigerante. Compare lo que se encontró y el alcance de la reparación antes de decidir."
+      }
+    ]
+  },
+  {
+    "pageId": "ST-052",
+    "enRoute": "/blog/what-to-know-about-colorado-heat-pump-rebates/",
+    "esRoute": "/es/blog/reembolsos-para-bombas-de-calor-en-colorado/",
+    "schema": "Article",
+    "metaTitle": "Reembolsos para bombas de calor en Colorado: qué revisar",
+    "metaDescription": "Antes de contar con un reembolso, revise la cuenta, el equipo, el instalador y las fechas del programa. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Guía para su hogar",
+    "title": "Revise el programa antes de contar con el reembolso.",
+    "summary": "Los incentivos para bombas de calor en Colorado pueden tener condiciones distintas sobre la cuenta, el equipo, el contratista y las fechas. Confirme las reglas oficiales vigentes para su proyecto real.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "No cuente con el antiguo crédito federal en un proyecto nuevo de 2026",
+        "body": "La página actual del IRS sobre el Energy Efficient Home Improvement Credit dice que el crédito de la Sección 25C aplica a mejoras que califican hechas hasta el 31 de diciembre de 2025. No cuente con ese antiguo crédito para una instalación nueva en 2026. Presentar en 2026 la declaración de impuestos por un trabajo que califica de 2025 es otra pregunta. Consulte a un asesor de impuestos calificado sobre su año y su situación, y revise la guía actual del IRS en lugar de una página vieja de equipos o incentivos."
+      },
+      {
+        "heading": "Por qué importa más la cuenta que el nombre del pueblo",
+        "body": "Dos casas con direcciones parecidas pueden tener cuentas con distintas compañías de luz y gas. El pueblo o el código postal ayudan a ubicar la casa, pero no determinan qué programa aplica. Empiece por su recibo de luz real y, si aplica, por su recibo de gas. Mantenga separadas las compañías cuando el proyecto cambia el combustible que se usa para la calefacción. Luego relacione esas cuentas con el programa oficial vigente. Así evita comparar una propuesta con un pago que es para la zona de otra compañía. Comparta datos de la compañía de su cuenta solo cuando sirvan para la revisión. Una consulta general no necesita datos de pago ni registros financieros privados."
+      },
+      {
+        "heading": "Pregunte qué proyecto está evaluando el programa",
+        "body": "Una bomba de calor que calienta y enfría los cuartos es distinta de un calentador de agua con bomba de calor. Este último calienta el agua del tanque y tiene sus propias preguntas de equipo e instalación. Que ambos digan “bomba de calor” no significa que las mismas reglas cubran a los dos. Identifique el modelo exacto que se propone, qué reemplaza, el combustible actual y el trabajo incluido. Pregunte si el programa evalúa solo el equipo o si pide otros registros del proyecto. Otro modelo u otro plan de instalación puede cambiar la respuesta, así que guarde la versión revisada junto con la propuesta, en lugar de confiar en el nombre general de una línea de productos."
+      },
+      {
+        "heading": "Haga las preguntas de fechas antes de autorizar",
+        "body": "Algunos programas tienen condiciones que se deben cumplir antes de empezar el trabajo. Otros piden documentos al terminar, con sus propias fechas límite. Antes de aprobar un proyecto, pregunte si necesita aprobación previa, una reservación o un instalador que califique. Deje claro quién entrega cada documento y quién guarda la confirmación. No suponga que la cotización de un contratista ya es una aprobación del programa. Si una regla usa la fecha de compra y otra la fecha en que se terminó el trabajo, pregunte al programa qué fecha aplica a su solicitud. No confíe en una fecha límite copiada de una promoción vieja o de la página de otra compañía de luz y gas."
+      },
+      {
+        "heading": "Lleve un registro corto de cada programa posible",
+        "body": "Lleve un registro por programa con el nombre oficial y la fuente, la fecha en que lo revisó, las condiciones del proyecto y de la cuenta, los documentos requeridos, el siguiente paso y la persona responsable. Anote lo que ya se confirmó y lo que sigue pendiente. Por ejemplo, el equipo puede estar en la lista mientras falta revisar si el instalador participa. Eso es una revisión parcial, no un reembolso otorgado. Si está considerando varios programas, mantenga sus registros separados para no mezclar las reglas. Use esto como una lista para planear. Pregunte quién se encarga de cada solicitud y qué registros debe guardar usted."
+      },
+      {
+        "heading": "No sume los montos anunciados sin revisar si se pueden combinar",
+        "body": "Dos programas pueden describir cada uno un pago posible, pero eso no significa que el mismo proyecto pueda recibir los dos. Pregunte si los programas permiten combinar beneficios, si hay un tope según el costo y si un pago cambia el cálculo de otro. La frase “hasta” indica un límite, no el monto que le aprobaron. Los fondos disponibles y las condiciones reales del proyecto también pueden afectar la respuesta. Marque cualquier estimado combinado como condicional hasta terminar las revisiones necesarias. Un monto anunciado más grande no sirve si el equipo, el instalador o las fechas propuestas no cumplen una condición que se dejó fuera de la comparación."
+      },
+      {
+        "heading": "Compare lo que debe pagar con un posible pago posterior",
+        "body": "Mantenga separadas tres cifras: el precio completo del proyecto, lo que debe pagar según los términos acordados y cualquier pago posible de un programa más adelante. Un posible reembolso no es necesariamente dinero disponible el día de la instalación. Pregunte cómo se emite el pago y quién lo recibe. El financiamiento es otra decisión aparte, con su propia aprobación y sus propios términos de préstamo. Si una cotización muestra solo el precio después de un posible incentivo, pida también el precio completo y los supuestos. Usted debe poder evaluar el compromiso aunque la respuesta del programa siga pendiente, sin tratar un estimado como dinero recibido."
+      },
+      {
+        "heading": "Separe las preguntas sobre el equipo de las de impuestos",
+        "body": "Un incentivo puede ayudar a comparar proyectos, pero no puede determinar si un modelo le queda bien a su casa. Las necesidades de calefacción, el rendimiento en clima frío y el trabajo de instalación siguen necesitando una revisión calificada. Un beneficio fiscal también es distinto de un pago de la compañía de luz y gas. Consulte a un asesor de impuestos calificado sobre el año que aplica y su situación, en lugar de tomar una cotización de equipo como consejo fiscal. Para la siguiente conversación, traiga los nombres reales de sus compañías, el modelo propuesto y su pregunta sobre fechas. Pregunte qué se ha verificado con las reglas oficiales y qué sigue sin respuesta. Esta guía no determina si su hogar califica ni promete un monto."
+      },
+      {
+        "heading": "Asigne un responsable a cada requisito pendiente",
+        "body": "Antes de contar con un programa, identifique el siguiente requisito sin respuesta y quién lo va a revisar. Puede que una persona tenga que confirmar si el equipo está en la lista mientras otra pregunta al programa sobre la participación del instalador o las fechas. Guarde la respuesta con la fuente y la fecha, para no aplicar una respuesta vieja a un proyecto que cambió. Si el trabajo debe esperar la decisión de un programa, deje clara esa condición antes de acordar las fechas. Si decide seguir adelante sin contar con el beneficio, deje esa decisión clara también. El dueño de la casa no debería tener que adivinar quién entrega los documentos ni suponer que una solicitud pendiente será aceptada."
+      },
+      {
+        "heading": "Lea el registro del proyecto antes de juntar documentos",
+        "body": "Use el modelo propuesto y el trabajo detallado para identificar qué registros podría necesitar un programa. El número de modelo, la factura, el certificado del equipo o el registro de instalación pueden servir para cosas distintas. Pregunte al programa oficial qué se requiere antes de suponer que son intercambiables. No envíe información privada de pagos o finanzas en una consulta general sobre equipos. Si cambia el instalador o el modelo, revise si eso afecta la respuesta anterior. Guarde juntas la versión de la propuesta que se revisó y la respuesta del programa. Esto ayuda a separar una revisión del equipo de una solicitud completa y conserva la base de la comparación si el proyecto cambia. Antes de dar por terminado un paso pendiente, debe quedar claro qué documentos se requieren, quién los recibe y quién los entrega."
+      },
+      {
+        "heading": "Ponga en práctica lo que aprendió.",
+        "body": "Conozca el servicio y luego traiga los datos de su equipo, sus preguntas y cualquier hallazgo que ya tenga. El siguiente paso correcto depende de su casa.",
+        "links": [
+          {
+            "enRoute": "/services/heat-pumps/",
+            "label": "Bombas de calor"
+          }
+        ]
+      },
+      {
+        "heading": "Fuentes consultadas",
+        "body": "La información general no diagnostica su equipo ni reemplaza una evaluación calificada.",
+        "links": [
+          {
+            "enRoute": "https://efficiencyworks.org/for-your-home-rebates-and-incentives/",
+            "label": "efficiencyworks.org: reembolsos e incentivos para el hogar"
+          },
+          {
+            "enRoute": "https://www.irs.gov/credits-deductions/energy-efficient-home-improvement-credit",
+            "label": "irs.gov: Energy Efficient Home Improvement Credit"
+          },
+          {
+            "enRoute": "https://unitedpower.com/heat-pumps",
+            "label": "unitedpower.com: bombas de calor"
+          },
+          {
+            "enRoute": "https://pvrea.coop/for-members/rebates/heating-cooling-rebates/",
+            "label": "pvrea.coop: reembolsos de calefacción y aire acondicionado"
+          },
+          {
+            "enRoute": "https://www.mgimechanicalservices.com/blog/what-to-know-about-colorado-heat-pump-rebates/",
+            "label": "mgimechanicalservices.com: artículo original"
+          }
+        ]
+      },
+      {
+        "heading": "Siga leyendo.",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+            "label": "Por qué una bomba de calor puede convenir en Colorado"
+          },
+          {
+            "enRoute": "/blog/most-common-ac-problems-in-colorado/",
+            "label": "Problemas comunes de aire acondicionado en Colorado"
+          },
+          {
+            "enRoute": "/blog/furnace-will-not-start/",
+            "label": "El calentón no prende"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Puedo combinar incentivos?",
+        "answer": "Solo si los programas vigentes lo permiten. Revise si los programas se pueden combinar, si hay fondos disponibles y qué documentos necesita su proyecto."
+      },
+      {
+        "question": "¿Un estimado puede garantizarme el reembolso?",
+        "answer": "No. Si califica, la aprobación y el pago dependen del proceso vigente del programa. Mantenga un monto posible separado del precio y de lo que debe pagar."
+      }
+    ]
+  },
+  {
+    "pageId": "ST-053",
+    "enRoute": "/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+    "esRoute": "/es/blog/por-que-una-bomba-de-calor-puede-convenir-en-colorado/",
+    "schema": "Article",
+    "metaTitle": "¿Le conviene una bomba de calor? Empiece por su casa",
+    "metaDescription": "Lo que su casa necesita, el rendimiento en frío, la calefacción de respaldo y los costos reales antes de elegir una bomba de calor. {{phone}}.",
+    "eyebrow": "Guía para su hogar",
+    "title": "Una bomba de calor puede convenirle. Empiece por su casa.",
+    "summary": "Una bomba de calor para la casa puede calentar y enfriar. La opción correcta depende de cuánta calefacción necesita su casa, del rendimiento en clima frío, del alcance de la instalación y de los precios reales de la energía.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Entienda el equipo antes de elegir la oferta",
+        "body": "Una bomba de calor para los cuartos mete calor a la casa para calentar y lo saca para enfriar. En cambio, un calentador de agua con bomba de calor usa el calor del aire que lo rodea para calentar el agua del tanque. Empiece por decir qué necesidad está explorando. Si la pregunta empezó por un cuarto frío, un sistema que dejó de funcionar o un recibo más alto, dígalo. Que la tecnología tenga el mismo nombre no hace iguales esos problemas. Un equipo que ya falló necesita una evaluación de servicio. Si solo tiene curiosidad por cambiar de combustible en el futuro, puede empezar con una conversación para planear. No pierda de vista la necesidad actual antes de comparar equipos nuevos o posibles incentivos."
+      },
+      {
+        "heading": "Pregunte cuánta calefacción necesita su casa",
+        "body": "La capacidad que anuncia una bomba de calor se debe comparar con la casa a la que va a dar servicio. ENERGY STAR recomienda calcular las necesidades de calefacción y enfriamiento de la casa, un cálculo que comúnmente se llama Manual J, antes de elegir el tamaño del equipo. Pregunte qué información y qué condiciones locales se usaron y qué cuartos cubre la propuesta. Un cálculo rápido por pies cuadrados o el tamaño del equipo actual no explica toda la recomendación. La guía de ACCA para elegir equipos relaciona las necesidades de la casa, las condiciones de diseño y los datos de rendimiento del fabricante. La pregunta práctica es sencilla: “¿Qué muestra que este modelo puede dar el calor que necesita mi casa en las condiciones que se usaron en el plan?”."
+      },
+      {
+        "heading": "Lea en contexto lo que se dice sobre el clima frío",
+        "body": "La temperatura más baja a la que funciona un modelo dice algo sobre si puede operar, pero no si da suficiente calor para su casa a esa temperatura. La designación para clima frío (cold climate) incluye requisitos de rendimiento probados. Aun así, hay que comparar la capacidad en frío del modelo exacto con lo que necesita su casa. Pida la información de rendimiento que respalda el diseño propuesto, en lugar de un argumento basado solo en la etiqueta. Deje claro el modelo y la combinación de equipos. Una afirmación general sobre bombas de calor en Colorado no reemplaza una comparación hecha para su casa ni muestra cómo se comportará una instalación en particular en cada cuarto."
+      },
+      {
+        "heading": "Incluya la calefacción de respaldo en el plan",
+        "body": "Una bomba de calor se puede considerar junto con un calentón (furnace), una combinación que a menudo se llama dual fuel (dos combustibles), o en un diseño que use solo electricidad. Pregunte qué da la calefacción de respaldo, cuándo se usa y cómo eligen los controles entre una fuente y otra. Pida que la explicación incluya los ajustes propuestos y la combinación de equipos. Cada casa puede necesitar un respaldo distinto. Pregunte qué diseños hay para su equipo y su casa. Una propuesta útil deja ver el plan real. Si se necesita trabajo eléctrico o de otro oficio, pregunte quién lo hace, quién lo coordina y si su costo está incluido antes de comparar los totales."
+      },
+      {
+        "heading": "Compare con cuidado la eficiencia y el costo de operación",
+        "body": "La clasificación de un equipo se mide con un método de prueba definido. Sirve para comparar equipos, pero no es su recibo de la casa. Para estimar el costo de operación también se necesitan los precios actuales de la electricidad y del combustible, el rendimiento del modelo propuesto y el uso esperado. Pregunte qué supuestos usa la comparación y qué cambios la afectarían. Mantenga el precio completo de la instalación y el costo del préstamo separados del costo estimado de operación. Si alguien le habla de un periodo de recuperación de la inversión, pregunte qué pruebas respaldan ese cálculo. Una clasificación más alta por sí sola no garantiza recibos más bajos, un ahorro seguro ni una fecha en que el proyecto se pague solo."
+      },
+      {
+        "heading": "Incluya lo que quiere lograr en cada cuarto al comparar equipos",
+        "body": "Imagine a un dueño de casa que considera una bomba de calor porque el cuarto de atrás nunca se siente bien. Este es un ejemplo hipotético para planear, no un proyecto terminado. La propuesta debe explicar si se revisó el patrón que se reportó y qué se espera que resuelva el cambio de equipo. Pregunte qué podría seguir igual después del reemplazo. Un cambio de tecnología no demuestra por sí solo que desaparezcan todos los problemas de los cuartos. Si un cuarto necesita una revisión aparte, asigne esa pregunta a alguien, en lugar de esconderla dentro de una promesa de comodidad para toda la casa. El resultado útil de la primera conversación puede ser otra revisión antes de elegir un modelo."
+      },
+      {
+        "heading": "Traiga la pregunta que lo llevó a buscar",
+        "body": "Para una consulta de planeación, describa el equipo que tiene si lo sabe, los cuartos que le preocupan, el problema que quiere resolver y cualquier necesidad de fechas. Antes de programar la evaluación, pregunte para qué sirve, qué cargos tiene, si cubre su dirección y la disponibilidad. También puede pedir que le expliquen qué se quedaría y qué cambiaría, incluidos los controles y otros trabajos. Revise los posibles incentivos con las condiciones oficiales vigentes una vez que el proyecto real esté definido. Termine la conversación sabiendo qué comparación ya está lista y qué preguntas siguen pendientes. Una solicitud no es una cita, y puede tomarse su tiempo para comparar opciones sin tomar un artículo general como una recomendación para su casa."
+      },
+      {
+        "heading": "Vea qué se queda y qué cambia",
+        "body": "Una conversación sobre reemplazo debe identificar el equipo y los controles que se quedan, no solo la nueva unidad exterior. Pregunte si las piezas propuestas están aprobadas para funcionar juntas y qué pruebas confirman que todo opera bien después de la instalación. A esas pruebas de ajuste y funcionamiento a menudo se les llama puesta en servicio (commissioning). Deje claro cualquier trabajo eléctrico o de otro oficio, quién es responsable y si su costo está incluido. Si una propuesta deja pendiente alguno de esos puntos, pregunte cómo afecta el precio completo y las fechas. Así es más fácil comparar dos opciones sin suponer que cambiar de tecnología significa reemplazar cada pieza, o que el precio de una unidad nueva cubre todo el trabajo."
+      },
+      {
+        "heading": "Separe el rendimiento, el precio y sus prioridades",
+        "body": "Piense en un hogar hipotético que compara dos propuestas adecuadas de bomba de calor. Una tiene una clasificación de eficiencia más alta y la otra incluye otro trabajo eléctrico o de controles. La clasificación por sí sola no les dice qué proyecto terminado va con sus prioridades. Anote las preguntas que importan: los cuartos que cubre, la capacidad en clima frío, el respaldo, el trabajo de instalación incluido, el precio completo y los costos pendientes. Pregunte qué diferencias cambian el funcionamiento y cuáles cambian el compromiso. Si lo que le preocupa ahora es un recibo inesperadamente alto, compare los precios y el uso detrás de ese recibo antes de suponer que un equipo nuevo lo resuelve. Este ejemplo no clasifica modelos ni predice ahorros. Muestra cómo un registro claro del proyecto mantiene la elección de tecnología ligada al problema que la originó."
+      },
+      {
+        "heading": "Ponga en práctica lo que aprendió.",
+        "body": "Conozca el servicio y luego traiga los datos de su equipo, sus preguntas y cualquier hallazgo que ya tenga. El siguiente paso correcto depende de su casa.",
+        "links": [
+          {
+            "enRoute": "/services/heat-pumps/",
+            "label": "Bombas de calor"
+          }
+        ]
+      },
+      {
+        "heading": "Fuentes consultadas",
+        "body": "La información general no diagnostica su equipo ni reemplaza una evaluación calificada.",
+        "links": [
+          {
+            "enRoute": "https://www.energystar.gov/products/air_source_heat_pumps",
+            "label": "energystar.gov: bombas de calor de fuente de aire"
+          },
+          {
+            "enRoute": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria",
+            "label": "energystar.gov: criterios clave del producto"
+          },
+          {
+            "enRoute": "https://www.energystar.gov/sites/default/files/2024-12/ENERGY%20STAR%20Version%206.2%20Central%20Air%20Conditioner%20and%20Heat%20Pump%20Final%20Specification_1.pdf",
+            "label": "energystar.gov: especificación de aire acondicionado central y bombas de calor"
+          },
+          {
+            "enRoute": "https://www.acca.org/standards/technical-manuals/manual-s",
+            "label": "acca.org: Manual S"
+          },
+          {
+            "enRoute": "https://www.mgimechanicalservices.com/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+            "label": "mgimechanicalservices.com: artículo original"
+          }
+        ]
+      },
+      {
+        "heading": "Siga leyendo.",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/blog/what-to-know-about-colorado-heat-pump-rebates/",
+            "label": "Lo que debe saber sobre los reembolsos para bombas de calor en Colorado"
+          },
+          {
+            "enRoute": "/blog/most-common-ac-problems-in-colorado/",
+            "label": "Problemas comunes de aire acondicionado en Colorado"
+          },
+          {
+            "enRoute": "/blog/furnace-will-not-start/",
+            "label": "El calentón no prende"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Una bomba de calor puede calentar y enfriar?",
+        "answer": "Una bomba de calor para la casa mueve el calor en cualquiera de las dos direcciones. Confirme los modos del modelo exacto y cómo se controla la calefacción de respaldo."
+      },
+      {
+        "question": "¿Una etiqueta de clima frío prueba que calentará mi casa?",
+        "answer": "No. Todavía hay que comparar la pérdida de calor de la casa con la capacidad del modelo en condiciones de frío. Un límite de operación no prueba que dé suficiente calor."
+      }
+    ]
+  },
+  {
+    "pageId": "ST-054",
+    "enRoute": "/blog/furnace-will-not-start/",
+    "esRoute": "/es/blog/el-calenton-no-prende/",
+    "schema": "Article",
+    "metaTitle": "¿El calentón no prende? Primero, su seguridad",
+    "metaDescription": "Si huele a gas o sospecha monóxido de carbono, salga y llame al 911. Si solo no hay calefacción, describa el síntoma. MGI, {{phone}}.",
+    "eyebrow": "Guía para su hogar",
+    "title": "¿El calentón no prende? Primero, su seguridad.",
+    "summary": "Si huele a gas, salga del edificio y llame al 911 o a la compañía de gas desde un lugar seguro. Si sospecha que hay monóxido de carbono, salga de inmediato al aire libre y llame al 911. Si se quedó sin calefacción pero no hay peligro inmediato, describa el síntoma y pregunte por la disponibilidad de servicio.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Fíjese en lo que pasa sin abrir el calentón",
+        "body": "Describir con claridad lo que pasa ayuda más que adivinar el nombre de una pieza. ¿El calentón (furnace) se queda en silencio, arranca un momento y se apaga, o sigue moviendo aire sin calentar la casa? Anote la temperatura y el modo que muestra el termostato, cualquier error visible y la hora en que empezó el cambio. Si oye un ruido nuevo, describa cuándo pasa en lugar de buscarlo dentro del equipo. Puede pedir servicio aunque no tenga todos estos datos. La idea es darle un punto de partida a la evaluación, no hacer responsable al dueño de la casa de diagnosticar problemas de gas, eléctricos o internos del equipo."
+      },
+      {
+        "heading": "Separe un peligro inmediato de una solicitud de servicio",
+        "body": "Si huele a gas o sospecha un problema de monóxido de carbono, no espere la respuesta a un formulario del sitio web. Si huele a gas, salga del edificio y llame al 911 o a la compañía de gas desde un lugar seguro. No prenda ni apague interruptores ni intente volver a encender el calentón. Si sospecha que hay monóxido de carbono, salga de inmediato al aire libre y llame al 911. Una solicitud de servicio para el calentón es para hablar del equipo una vez que se atendió la seguridad. No confirma el envío de un técnico de emergencia. Si no hay peligro inmediato pero la calefacción dejó de funcionar, pregunte por la disponibilidad de servicio. Ningún artículo puede determinar si es seguro usar su equipo."
+      },
+      {
+        "heading": "La pantalla es una observación, no un diagnóstico completo",
+        "body": "Un termostato que muestra una temperatura o un error puede dar información útil. No prueba que el calentón tenga corriente, que sus controles funcionen bien ni que el combustible se esté quemando de forma segura. Lea la pantalla normal sin quitar tapas. Diga al equipo de servicio qué modo está seleccionado y si cambia la temperatura del cuarto. Si la pantalla está en blanco, dígalo en lugar de suponer que el calentón falló. Cada modelo muestra los errores de forma distinta, así que anote el código exacto si se ve alguno. Las instrucciones del modelo y las revisiones calificadas determinan qué significa esa información."
+      },
+      {
+        "heading": "El flujo de aire puede ser parte de un problema de calefacción",
+        "body": "La guía de Carrier sobre calentones menciona el flujo de aire restringido como una posible causa de que el equipo se apague. Un filtro tapado o una rejilla bloqueada pueden influir, pero eso no determina la causa en su casa. Si tiene un registro de cambios de filtro, compártalo. Siga las instrucciones del dueño del equipo para el cuidado normal y deje las revisiones internas a una persona calificada. Pregunte si la evaluación encontró un problema de flujo de aire, de controles u otra falla, y en qué se basa ese hallazgo. Cambiar el filtro no demuestra por sí solo que se resolvió un apagado repetido o un problema sin explicación en un cuarto."
+      },
+      {
+        "heading": "Si prende y se apaga, busque una explicación antes de reiniciarlo una y otra vez",
+        "body": "Un calentón que prende y se apaga una y otra vez muestra un patrón distinto al de uno que nunca prende. Describa con qué frecuencia lo nota y si la casa se calienta entre un arranque y otro. Un golpe fuerte al encender necesita atención profesional, no más intentos de hacer funcionar el calentón. No vuelva a encender el equipo, no abra paneles internos y no tome los reinicios repetidos como la reparación. Pregunte al técnico qué observó, qué revisiones respaldan la causa y qué sigue sin estar claro. Un calentón que se paró o que prende y apaga no le dice por sí solo si lo siguiente debe ser una reparación, más evaluación o un reemplazo."
+      },
+      {
+        "heading": "Pregunte qué resolvería la reparación",
+        "body": "Cuando se encuentre una falla, pida que le expliquen el trabajo en palabras sencillas: qué pieza o condición necesita atención, por qué esa acción corresponde a lo encontrado y qué incluye el precio. Mantenga la falla actual separada de las mejoras opcionales. Pregunte si hay piezas disponibles, qué cubre la garantía y cómo cambia el plan cualquier problema sin resolver. Si también se habla de reemplazo, compare una instalación completa con la reparación real, en lugar de comparar el precio de una pieza pequeña con el precio del equipo solo. La edad por sí sola no aporta la información que falta ni demuestra que la reparación no pueda ser una buena opción."
+      },
+      {
+        "heading": "Guarde el problema original para revisar el resultado",
+        "body": "Imagine un calentón que vuelve a funcionar después de una reparación, mientras una recámara de atrás sigue fría. Este es un ejemplo hipotético. Muestra por qué “el calentón prende” y “se resolvió el problema del cuarto” pueden ser preguntas distintas. Describa los dos problemas desde el principio para que lo encontrado explique cuál resuelve el trabajo. Pregunte qué se revisó después de la reparación y qué debería notar si el problema regresa. No suponga que un arranque exitoso prueba que funcionará bien en todas las condiciones. Una buena explicación al terminar identifica el trabajo hecho, el resultado que se observó y cualquier cosa que siga pendiente."
+      },
+      {
+        "heading": "Prepare una solicitud de servicio corta y útil",
+        "body": "Comparta su dirección, qué dejó de funcionar, cuándo cambió y cómo comunicarnos con usted. No necesita un número de modelo, un diagnóstico técnico ni una foto para pedir ayuda. Confirme si podemos hacer el trabajo en su dirección, para qué es la evaluación, cualquier cargo y los horarios disponibles. Si no se puede ofrecer una visita, pregunte qué significa eso para su solicitud, en lugar de suponer que alguien va en camino. Una cita necesita una confirmación aparte. Use estos datos para entender qué conversación necesita, no como prueba de que ya se programó una visita."
+      },
+      {
+        "heading": "Hable por separado de dos patrones distintos",
+        "body": "Un dueño de casa hipotético podría decir que hoy se paró el calentón y que un cuarto lleva meses frío. Al pedir servicio, mantenga separados la falla inmediata y el patrón de más tiempo. La primera pregunta es qué hizo que se parara el calentón. La segunda es si eso también explica lo del cuarto. Ninguna de las dos descripciones prueba la causa. Un técnico puede encontrar una reparación bien respaldada mientras el problema del cuarto todavía necesita atención. Pida que la explicación haga esa distinción, en lugar de tomar un arranque exitoso como la respuesta a los dos problemas. Anote cualquier pregunta pendiente sobre el cuarto o sobre arranques repetidos, junto con la siguiente revisión propuesta. Puede pedir esto con palabras comunes, sin tener que dar un diagnóstico técnico ni exigir un reemplazo más grande."
+      },
+      {
+        "heading": "Una vez atendido cualquier peligro inmediato, pida ayuda con el calentón.",
+        "body": "Primero siga los pasos de seguridad de arriba. Una vez atendido el problema inmediato, conozca el servicio de reparación de calentón y díganos qué dejó de funcionar.",
+        "links": [
+          {
+            "enRoute": "/services/furnace-repair/",
+            "label": "Reparación de calentón"
+          }
+        ]
+      },
+      {
+        "heading": "Fuentes consultadas",
+        "body": "La información general no diagnostica su equipo ni reemplaza una evaluación calificada.",
+        "links": [
+          {
+            "enRoute": "https://www.carrier.com/us/en/residential/hvac-resources/furnaces/troubleshooting-a-furnace/",
+            "label": "carrier.com: problemas comunes del calentón"
+          },
+          {
+            "enRoute": "https://www.carrier.com/us/en/residential/hvac-resources/furnaces/furnace-short-cycling/",
+            "label": "carrier.com: el calentón prende y se apaga seguido"
+          },
+          {
+            "enRoute": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center",
+            "label": "cpsc.gov: información sobre monóxido de carbono"
+          }
+        ]
+      },
+      {
+        "heading": "Siga leyendo.",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/blog/most-common-ac-problems-in-colorado/",
+            "label": "Problemas comunes de aire acondicionado en Colorado"
+          },
+          {
+            "enRoute": "/blog/what-to-know-about-colorado-heat-pump-rebates/",
+            "label": "Lo que debe saber sobre los reembolsos para bombas de calor en Colorado"
+          },
+          {
+            "enRoute": "/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+            "label": "Por qué una bomba de calor puede convenir en Colorado"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Qué hago si huele a gas o sospecho que hay monóxido de carbono?",
+        "answer": "Si huele a gas, salga del edificio y llame al 911 o a la compañía de gas desde un lugar seguro. No prenda ni apague interruptores ni intente volver a encender el equipo. Si sospecha que hay monóxido de carbono, salga de inmediato al aire libre y llame al 911. No espere la respuesta a una solicitud de servicio de calefacción y aire acondicionado."
+      },
+      {
+        "question": "¿Debo reemplazar un calentón que no prende?",
+        "answer": "No solo por ese síntoma. Identifique la causa, el alcance de la reparación y el estado del equipo antes de comparar con un reemplazo."
+      }
+    ]
+  },
+  {
+    "pageId": "ST-055",
+    "enRoute": "/blog/repair-or-replace-furnace/",
+    "esRoute": "/es/blog/reparar-o-reemplazar-el-calenton/",
+    "schema": "Article",
+    "metaTitle": "¿Reparar o reemplazar el calentón? Compare todo",
+    "metaDescription": "La edad del calentón no decide sola. Compare la causa, las reparaciones anteriores, las piezas y el trabajo completo. MGI, {{phone}}.",
+    "eyebrow": "Guía para su hogar",
+    "title": "¿Reparar o reemplazar? Compare lo que se encontró y el trabajo completo.",
+    "summary": "La edad de un calentón (furnace) por sí sola no decide. Compare la causa, las reparaciones anteriores, las piezas, lo que necesita su casa y todo el trabajo que implica.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Empiece por el problema que quiere resolver",
+        "body": "La decisión sobre un calentón puede empezar porque no hay calefacción, por fallas repetidas, por un cuarto que sigue frío o por un cambio planeado mientras el equipo todavía funciona. Diga cuál es el problema antes de comparar cotizaciones. Una reparación que hace que el equipo vuelva a funcionar puede no resolver todos los problemas de los cuartos, y una propuesta de reemplazo debe explicar qué se espera que cambie. Escriba el problema en una frase sencilla y téngala junto con las opciones. Por ejemplo, “queremos que el calentón deje de apagarse” es más claro que “queremos una mejora”. Este es un ejemplo para planear, no un diagnóstico ni un proyecto terminado de MGI."
+      },
+      {
+        "heading": "Separe un hallazgo de una suposición",
+        "body": "Un hallazgo debe explicar qué se observó o se midió y cómo respalda la causa propuesta. Pregunte qué revisiones se hicieron, qué mostraron y si falta revisar algo. Un error visible, la edad del equipo o un síntoma repetido pueden guiar la evaluación, pero no deciden el resultado por sí solos. Si dos recomendaciones son distintas, compare las pruebas detrás de cada una en lugar de suponer que una compañía tiene que estar equivocada. Una segunda revisión puede aclarar qué se confirmó y qué sigue sin estar claro. No promete una respuesta distinta, una visita gratis ni un motivo para rechazar un trabajo bien respaldado."
+      },
+      {
+        "heading": "Que la opción de reparación esté lo bastante completa para compararla",
+        "body": "Pregunte qué incluye la reparación, si hay las piezas necesarias y qué términos de garantía aplican. Tenga a la vista el precio completo de la reparación, incluido el trabajo que se detalla y cualquier costo pendiente. Pregunte qué se espera que vuelva a funcionar con la reparación y si deja otro problema para una revisión aparte. Si el problema ya había regresado antes, traiga el registro de servicio si lo tiene. Un problema repetido merece una explicación, pero no establece una regla general de reemplazo. Una buena comparación dice qué resuelve cada camino, en lugar de describir la reparación solo como algo temporal o el reemplazo solo como una mejora."
+      },
+      {
+        "heading": "Vea el reemplazo como un proyecto completo",
+        "body": "El calentón nuevo es solo una parte de la comparación. Pregunte por el modelo propuesto, cuánto calor da y por qué es adecuado para lo que necesita su casa. Incluya las conexiones de combustible existentes, la ventilación, los controles y cualquier trabajo necesario de otro oficio. Pregunte qué equipo se queda y qué cambia. La propuesta debe decir quién tramita los permisos y otros trabajos, si esos costos están incluidos y qué tiene que pasar antes de la instalación. Una nota de “por otros” sin explicación deja una responsabilidad sin asignar. Definir ese trabajo no significa que MGI haga todos los oficios ni pague todas las cuotas. El acuerdo real debe dejar claras las responsabilidades."
+      },
+      {
+        "heading": "Entienda lo que puede decirle la clasificación de eficiencia",
+        "body": "El AFUE compara la eficiencia de combustible de los calentones con un método definido. No predice el recibo completo de una casa, porque el precio del combustible, el uso del termostato y el calor que pierde la casa afectan el resultado. La clasificación tampoco decide si el calentón da la cantidad correcta de calor. Trate la eficiencia, si el equipo es adecuado y el precio del proyecto como preguntas relacionadas, pero separadas. Si le ofrecen un estimado del costo de operación, pregunte qué precios, qué uso y qué rendimiento supone. No tome una clasificación más alta como prueba de que un hogar en particular ahorrará cierta cantidad o recuperará lo que pagó para una fecha fija."
+      },
+      {
+        "heading": "Use la edad y las reparaciones anteriores como contexto",
+        "body": "La edad ayuda a describir el equipo, pero no reemplaza una revisión de su estado. Las reparaciones anteriores, lo que se encontró ahora, las piezas disponibles y lo que necesita su casa influyen en la comparación. No decida solo por los años del equipo o por un porcentaje fijo del precio de la reparación. Pregunte qué pruebas hacen viable una reparación, qué pruebas respaldan un reemplazo y qué preguntas podrían cambiar la recomendación. Si el calentón todavía funciona y está planeando el proyecto, dígalo. La conversación sobre fechas puede ser distinta a la de una casa que se quedó sin calefacción. Ninguna de las dos situaciones justifica inventar escasez ni decirle que debe decidir antes de entender el trabajo."
+      },
+      {
+        "heading": "Compare el dinero en los mismos términos",
+        "body": "Ponga el precio completo de la reparación junto al proyecto completo de reemplazo, mostrando lo que incluye cada uno y los costos pendientes. Mantenga los posibles incentivos separados de los descuentos confirmados y de lo que debe pagar. El financiamiento tiene su propia aprobación, cargos, plazo de pago y costo del préstamo, así que un pago mensual no es lo mismo que el precio del proyecto. La posibilidad de un reembolso no demuestra que el equipo sea adecuado, y un pago más bajo no demuestra un costo total más bajo. Si una cotización deja pendiente el trabajo de otro oficio y otra lo incluye, aclare esa diferencia antes de tratar los totales como equivalentes. Puede pedir aclaraciones antes de elegir."
+      },
+      {
+        "heading": "Termine con una siguiente decisión clara",
+        "body": "Un buen siguiente paso puede ser autorizar una reparación bien respaldada, programar una evaluación en casa, comparar opciones por escrito o esperar una respuesta pendiente. Pregunte qué tiene que decidir ahora y qué puede esperar. Si sigue adelante con una instalación, pregunte qué pruebas de ajuste y funcionamiento están incluidas y cómo aprenderá a usar los controles. Para una consulta, comparta el problema, su dirección y los trabajos anteriores que tengan relación, si los tiene. Confirme el alcance de la evaluación, los cargos y la disponibilidad antes de tomar una solicitud como una cita. La información general no puede determinar el estado de su calentón. Las pruebas y los términos reales del proyecto son los que deciden en su casa."
+      },
+      {
+        "heading": "Revise si dos propuestas responden a la misma pregunta",
+        "body": "Piense en una comparación hipotética en la que una propuesta atiende una pieza dañada que ya se confirmó y otra describe un calentón nuevo con otros controles. Esos totales todavía no responden a la misma pregunta. Pregunte qué cambia cada opción, qué se queda igual y qué no está incluido. Luego ponga junto a las dos opciones el problema pendiente del cuarto o el historial de fallas repetidas. El propósito no es forzar precios iguales ni suponer que la otra compañía dejó fuera algún trabajo. Es entender si las recomendaciones atienden la misma necesidad. Si las explicaciones se basan en hallazgos distintos, pregunte qué revisión aclararía la diferencia antes de tomar cualquiera de los precios como decisivo. El dueño de la casa puede comparar el alcance sin tener que adivinar medidas ni aceptar un proyecto más grande solo porque el equipo suena mejor."
+      },
+      {
+        "heading": "Ponga en práctica lo que aprendió.",
+        "body": "Conozca el servicio y luego traiga los datos de su equipo, sus preguntas y cualquier hallazgo que ya tenga. El siguiente paso correcto depende de su casa.",
+        "links": [
+          {
+            "enRoute": "/services/furnace/",
+            "label": "Calentones"
+          }
+        ]
+      },
+      {
+        "heading": "Fuentes consultadas",
+        "body": "La información general no diagnostica su equipo ni reemplaza una evaluación calificada.",
+        "links": [
+          {
+            "enRoute": "https://www.carrier.com/us/en/residential/hvac-resources/furnaces/afue/",
+            "label": "carrier.com: qué es el AFUE"
+          },
+          {
+            "enRoute": "https://www.carrier.com/us/en/residential/hvac-resources/furnaces/furnace-installation/",
+            "label": "carrier.com: instalación de calentones"
+          },
+          {
+            "enRoute": "https://www.acca.org/standards/technical-manuals/manual-s",
+            "label": "acca.org: Manual S"
+          }
+        ]
+      },
+      {
+        "heading": "Siga leyendo.",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/blog/most-common-ac-problems-in-colorado/",
+            "label": "Problemas comunes de aire acondicionado en Colorado"
+          },
+          {
+            "enRoute": "/blog/what-to-know-about-colorado-heat-pump-rebates/",
+            "label": "Lo que debe saber sobre los reembolsos para bombas de calor en Colorado"
+          },
+          {
+            "enRoute": "/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+            "label": "Por qué una bomba de calor puede convenir en Colorado"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿La edad del calentón me dice si debo reemplazarlo?",
+        "answer": "La edad es una pista, no una decisión por sí sola. Importan el estado del equipo, las reparaciones anteriores, las piezas disponibles, cuánta calefacción necesita su casa y el costo completo del proyecto."
+      },
+      {
+        "question": "¿Por qué el calentón prende y se apaga tan seguido?",
+        "answer": "Puede deberse a un flujo de aire restringido, a un problema de controles o a un equipo demasiado grande. Hay que revisar el patrón antes de elegir una reparación."
+      }
+    ]
+  },
+  {
+    "pageId": "ST-056",
+    "enRoute": "/blog/heat-pump-water-heater-guide/",
+    "esRoute": "/es/blog/guia-de-calentadores-de-agua-con-bomba-de-calor/",
+    "schema": "Article",
+    "metaTitle": "Calentador de agua con bomba de calor: revise el cuarto",
+    "metaDescription": "El espacio, la temperatura, el uso de agua caliente y el resto de la instalación deciden si le conviene. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Guía para su hogar",
+    "title": "Calentadores de agua con bomba de calor: revise el cuarto, no solo el tanque.",
+    "summary": "Un calentador de agua con bomba de calor usa el calor del aire que lo rodea para calentar el agua del tanque. El espacio, la temperatura, el uso de agua caliente y el resto del trabajo de instalación determinan si le conviene.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Decidir sobre el agua caliente tiene sus propias preguntas",
+        "body": "Un calentador de agua con bomba de calor calienta el agua del tanque usando el calor del aire que lo rodea. No calienta ni enfría la casa como lo hace una bomba de calor para los cuartos. Empiece por la pregunta sobre el agua caliente: ¿se le acaba, quiere comparar opciones a futuro o tiene ahora una falla en el equipo? Una guía para planear sirve para preguntas sobre si le conviene y sobre el proyecto. Una fuga actual, quedarse sin agua caliente o un error que se repite necesitan una evaluación de servicio, si el servicio está disponible para su equipo. Mencione el modelo exacto de su equipo, porque los requisitos del cuarto, los controles y las opciones de reparación cambian; no hay una sola regla para todos los calentadores."
+      },
+      {
+        "heading": "Compare el cuarto real con las instrucciones del modelo",
+        "body": "Las medidas del cuarto por sí solas no determinan si le conviene. Compare el espacio de aire, el rango de temperatura, los espacios libres y el acceso que pide el modelo propuesto con el lugar de instalación. Las cosas guardadas en un cuarto pueden reducir el espacio disponible, y no se puede suponer que un clóset pequeño y cerrado sirve solo por una referencia general. Las guías de compra y técnicas de ENERGY STAR dan información útil, pero lo que manda para el modelo propuesto son las instrucciones exactas del fabricante. Pregunte qué requisito se revisó y cómo lo cumple la instalación. Si se propone acomodar el cuarto de otra forma, pida que se vean el trabajo y el costo, en lugar de dejarlo como un detalle para decidir después de comprar."
+      },
+      {
+        "heading": "Piense en el ruido y en cómo afecta al cuarto",
+        "body": "Un calentador de agua con bomba de calor hace ruido al funcionar y enfría el espacio que lo rodea mientras pasa el calor al agua. Piense dónde duermen o descansan las personas cerca del lugar propuesto. Pida la información de ruido del modelo exacto y lo que significa esa ubicación para ese cuarto. Un rango general de ruido no puede prometer lo que escuchará un hogar en particular. La temperatura del cuarto también influye en cómo funciona. El aire frío o el agua fría que entra pueden aumentar el uso de la resistencia eléctrica de respaldo. Incluya esas condiciones al hablar de si le conviene, antes de suponer que esta tecnología usará la misma cantidad de electricidad en cualquier instalación."
+      },
+      {
+        "heading": "Compare cuánta agua caliente entrega con su hora de más uso",
+        "body": "El tamaño del tanque le dice cuánta agua puede guardar, pero no todo lo que puede entregar. La capacidad de la primera hora (first-hour rating) estima cuánta agua caliente puede dar un tanque totalmente caliente durante la primera hora. Diga a quien evalúa qué usos coinciden, como bañarse mientras se usa agua caliente para otra cosa, sin tomar esa lista como una fórmula para el tamaño. Pregunte cómo la entrega de agua caliente y el tiempo de recalentamiento del modelo propuesto se ajustan a lo que necesita su casa. La respuesta también depende de los modos de operación y de las condiciones. Un tanque más grande o una tecnología conocida no es, por sí sola, prueba de que cubrirá cada momento de mucho uso."
+      },
+      {
+        "heading": "Entienda los modos de operación",
+        "body": "Los modos del modelo propuesto pueden cambiar cómo calienta el agua y cómo usa la resistencia eléctrica de respaldo. Pregunte qué modo es para el uso normal, cuándo se necesita otro modo y cómo afecta un cambio al rendimiento. Pida que la explicación se refiera al modelo real, en lugar de suponer que todos los controles funcionan igual. Si compara costos de operación, incluya los precios actuales de la electricidad, el uso de agua caliente esperado y los supuestos de operación. Una clasificación de eficiencia sirve para comparar, no es un recibo garantizado. Pregunte qué podría cambiar el estimado, sobre todo si el cuarto de instalación o el uso de agua caliente son distintos a los supuestos."
+      },
+      {
+        "heading": "Deje a la vista el resto del trabajo de instalación",
+        "body": "El proyecto puede requerir revisar la alimentación eléctrica, el drenaje, las conexiones de agua, los permisos y el arranque. Pregunte quién hace cada tarea que aplique, quién la coordina, quién la paga y si está incluida en la cotización. El agua que se junta durante la operación necesita una ruta de drenaje planeada, y también importa el acceso para cuidar el filtro y el tanque en el futuro. El trabajo en el calentador de agua es distinto de la plomería en general. Pregunte quién se encarga de cualquier trabajo de plomería o eléctrico y si la cotización lo incluye. Antes de autorizar, deje claro quién hará cualquier trabajo que quede fuera del acuerdo. Una comparación del proyecto completo incluye esas responsabilidades, en lugar de usar el precio del tanque como si fuera la instalación terminada."
+      },
+      {
+        "heading": "Planee el cuidado y la solución de problemas según el modelo exacto",
+        "body": "Los calentadores de agua con bomba de calor necesitan cuidado del filtro de aire además del cuidado del tanque. Pregunte dónde está el filtro, qué piden las instrucciones del modelo y qué incluye la visita. El polvo y el uso pueden cambiar cada cuánto necesita atención. Un código que se repite o un cambio en el agua caliente necesita algo más que borrar un aviso una y otra vez. Anote el modelo y el código visible sin abrir el equipo. Algunos modelos tienen límites especiales para el servicio del compresor, así que ni un error ni una regla general de reparación deciden la respuesta. Las indicaciones del fabricante, las revisiones calificadas y los términos de la garantía determinan si el siguiente paso posible es mantenimiento, reparación o reemplazo."
+      },
+      {
+        "heading": "Elija la siguiente conversación antes de elegir el tanque",
+        "body": "Si su equipo todavía funciona, planear con tiempo le permite comparar modelos y lo que necesita la instalación. Pregunte por la evaluación, los horarios reales y cualquier cargo, en lugar de suponer un tiempo de pedido igual para todos. Revise cualquier programa posible con su cuenta de la compañía de luz y gas, el equipo exacto, el instalador y las reglas vigentes. Tenga a la vista el precio completo del proyecto hasta que se confirme un beneficio. Para una solicitud, comparta su dirección, el equipo actual si lo sabe, su problema con el agua caliente y sus necesidades de fechas. Confirme que podemos hacer el trabajo y que damos servicio en su zona antes de programar una visita. Enviar una solicitud no es tener una cita. El primer resultado correcto puede ser una revisión clara de si le conviene, no una compra."
+      },
+      {
+        "heading": "Tome en cuenta el acceso para mantenimiento al elegir el lugar",
+        "body": "Al planear, pregunte cómo permite el lugar propuesto llegar al filtro, al tanque y a cualquier drenaje que necesite cuidado. Los espacios libres que piden las instrucciones del modelo exacto importan tanto en la instalación como después. Un acomodo hipotético podría dejar lugar para el tanque, pero hacer difícil llegar a un punto de acceso cuando se guardan otras cosas cerca. Pregunte cómo se mantendrá libre el espacio de trabajo que pide el modelo, en lugar de suponer que, si hay espacio al principio, ya están resueltas todas las tareas futuras. Guarde la respuesta junto con la ubicación propuesta y el trabajo incluido. Es una pregunta de diseño, no un consejo para que usted cambie la plomería o el equipo eléctrico. Una buena propuesta le deja entender el acceso para mantenimiento y las condiciones de operación, además de dónde va a quedar el tanque nuevo."
+      },
+      {
+        "heading": "Ponga en práctica lo que aprendió.",
+        "body": "Conozca el servicio y luego traiga los datos de su equipo, sus preguntas y cualquier hallazgo que ya tenga. El siguiente paso correcto depende de su casa.",
+        "links": [
+          {
+            "enRoute": "/services/heat-pump-water-heaters/",
+            "label": "Calentadores de agua con bomba de calor"
+          }
+        ]
+      },
+      {
+        "heading": "Fuentes consultadas",
+        "body": "La información general no diagnostica su equipo ni reemplaza una evaluación calificada.",
+        "links": [
+          {
+            "enRoute": "https://www.energy.gov/cmei/femp/incorporate-minimum-efficiency-requirements-heating-and-cooling-products-federal",
+            "label": "energy.gov: requisitos mínimos de eficiencia"
+          },
+          {
+            "enRoute": "https://www.energystar.gov/products/heat_pump_water_heaters",
+            "label": "energystar.gov: calentadores de agua con bomba de calor"
+          },
+          {
+            "enRoute": "https://www.energystar.gov/partner-resources/residential_new/educational_resources/sup_program_guidance/heat_pump_water_heater_guide/frequently_asked_questions",
+            "label": "energystar.gov: preguntas frecuentes"
+          },
+          {
+            "enRoute": "https://www.energystar.gov/partner-resources/residential_new/educational_resources/sup_program_guidance/heat_pump_water_heater_guide/installation_best_practices",
+            "label": "energystar.gov: buenas prácticas de instalación"
+          },
+          {
+            "enRoute": "https://files.rheem.com/blobazrheem/wp-content/uploads/sites/2/Use-Care-Manual.pdf",
+            "label": "files.rheem.com: manual de uso y cuidado"
+          }
+        ]
+      },
+      {
+        "heading": "Siga leyendo.",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/blog/most-common-ac-problems-in-colorado/",
+            "label": "Problemas comunes de aire acondicionado en Colorado"
+          },
+          {
+            "enRoute": "/blog/what-to-know-about-colorado-heat-pump-rebates/",
+            "label": "Lo que debe saber sobre los reembolsos para bombas de calor en Colorado"
+          },
+          {
+            "enRoute": "/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+            "label": "Por qué una bomba de calor puede convenir en Colorado"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Es lo mismo que una bomba de calor que calienta la casa?",
+        "answer": "No. Un calentador de agua con bomba de calor calienta el agua del tanque. Una bomba de calor para la casa calienta y enfría los cuartos. Cada uno tiene sus propias preguntas de instalación y servicio."
+      },
+      {
+        "question": "¿Un calentador de agua con bomba de calor sirve en cualquier cuarto de servicio?",
+        "answer": "No. El espacio de aire, el rango de temperatura, los espacios libres, el ruido, el drenaje del agua y la alimentación eléctrica necesitan revisarse según el modelo."
+      }
+    ]
+  },
+  {
+    "pageId": "ST-057",
+    "enRoute": "/blog/mini-split-or-ducted-system/",
+    "esRoute": "/es/blog/minisplit-o-sistema-con-ductos/",
+    "schema": "Article",
+    "metaTitle": "¿Minisplit o sistema con ductos? Empiece por los cuartos",
+    "metaDescription": "Los cuartos, el acomodo de la casa y el equipo actual importan más que el nombre de la tecnología. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Guía para su hogar",
+    "title": "¿Minisplit o sistema con ductos? Empiece por los cuartos.",
+    "summary": "El acomodo de la casa, el equipo que ya tiene y los cuartos que quiere atender importan más que el nombre de una tecnología. Compare el alcance completo y los límites en cada cuarto.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Empiece por los cuartos que debe atender el proyecto",
+        "body": "Elegir una tecnología es más fácil cuando están claros los cuartos. Haga una lista de dónde quiere calefacción o aire acondicionado, cuándo se siente mal cada cuarto y si el proyecto cubre un área o toda la casa. Mantenga una falla actual separada de un cambio planeado. Un cuarto que se calienta demasiado cada tarde puede necesitar una revisión distinta a la de un equipo que ya no prende. No necesita un plano de la casa para hacer la primera pregunta. El punto de partida útil es describir los cuartos y el problema, y después una revisión calificada de lo que podría resolver el trabajo propuesto."
+      },
+      {
+        "heading": "Entienda qué significan una zona y varias zonas",
+        "body": "Un minisplit de una sola zona conecta una unidad interior con una unidad exterior. Un diseño de varias zonas atiende varias unidades interiores con una combinación aprobada por el fabricante. Esas descripciones explican las conexiones. No prueban que el equipo elegido pueda dar al mismo tiempo la calefacción y el enfriamiento que necesita cada cuarto. Pregunte qué unidad interior atiende cada cuarto y con qué equipo exterior va conectada. Lo que importa es la combinación real y su información de rendimiento. El número máximo de unidades interiores que se anuncia no es una recomendación de tamaño para su casa, y sumar lo que dicen sus etiquetas no demuestra que haya suficiente capacidad para toda la casa."
+      },
+      {
+        "heading": "Las puertas cerradas cambian la pregunta",
+        "body": "Una unidad interior no necesariamente calienta o enfría los cuartos que tienen la puerta cerrada. Describa cómo se usa la casa en realidad, en lugar de suponer que todas las puertas quedan abiertas. Como ejemplo hipotético, se podría proponer una unidad para la sala mientras la puerta de una recámara normalmente está cerrada. Pregunte cómo atiende el plan esa recámara, en lugar de suponer que la unidad de la sala la cubre. Este es un ejemplo para planear, no un proyecto de MGI ni una recomendación de equipo. Tenga a la vista los límites de cada cuarto para poder juzgar la propuesta según lo que usted necesita, y no por una promesa general de comodidad en toda la casa."
+      },
+      {
+        "heading": "Compare la capacidad con lo que realmente necesita cada cuarto",
+        "body": "El equipo se elige según la cantidad de calefacción y enfriamiento que se necesita, no solo por el nombre de la tecnología. Pregunte qué cálculo de la casa o de los cuartos respalda la propuesta y qué condiciones locales se usaron. Luego compare los datos de rendimiento del fabricante para la combinación real de unidades interiores y exterior. En una bomba de calor importa la capacidad en clima frío, además del enfriamiento. Un límite bajo de temperatura de operación que se anuncia muestra hasta dónde puede funcionar el equipo, pero no demuestra que dé suficiente calor a los cuartos. Pregunte qué capacidad hay en las condiciones usadas en el diseño y cómo se relaciona cualquier plan de respaldo con lo que necesita su casa."
+      },
+      {
+        "heading": "Vea dónde irán el equipo y las conexiones",
+        "body": "Una propuesta de minisplit (sistema sin ductos) debe dejar claro dónde van las unidades interiores, el equipo exterior, las rutas de la tubería, el drenaje y cómo se usan los controles. Pregunte cómo esas ubicaciones afectan el acceso para el mantenimiento y el flujo de aire que se busca en el cuarto. Los fabricantes ofrecen distintos tipos de unidades interiores, como las de pared y las de techo, pero que existan no significa que sirvan en cualquier espacio. Compare la ubicación real propuesta y el trabajo necesario, en lugar de elegir solo por una foto. Una opción con ductos también necesita un equipo compatible y una revisión de lo que necesita la casa. Los ductos o equipos que ya tiene son contexto para evaluar, no prueba de que una u otra opción sea adecuada automáticamente."
+      },
+      {
+        "heading": "Compare el proyecto completo y quién hace cada trabajo",
+        "body": "Incluya en la comparación el equipo interior y exterior, las conexiones, los drenajes, los controles, el trabajo eléctrico y las pruebas de funcionamiento. Pregunte qué se queda, qué cambia y quién coordina cualquier trabajo de otro oficio. Deje claros los costos incluidos y los no incluidos. MGI no ofrece trabajos de ductos ni limpieza de ductos. Pregunte qué trabajo en el equipo incluye la visita propuesta. Si algo necesario queda fuera del acuerdo, pregunte quién lo hará y quién lo coordinará antes de autorizar. Una buena comparación de precios describe el trabajo terminado y las responsabilidades pendientes, en lugar de poner lado a lado dos totales que solo cubren el equipo."
+      },
+      {
+        "heading": "Incluya los controles y el mantenimiento en la entrega",
+        "body": "Pregunte cómo va a elegir entre calefacción y enfriamiento, cómo entender las pantallas y cómo usar los controles propuestos. Identifique cada unidad interior que incluiría una visita de mantenimiento. Una visita solo al equipo exterior no es una revisión completa de cada unidad interior. El acceso, el cuidado del filtro, el drenaje y cualquier limpieza más profunda necesitan una explicación según el equipo. Un olor que no se quita, una fuga de agua o un cambio en el funcionamiento requieren una evaluación aparte, en lugar de suponer que la limpieza de rutina lo resuelve. Las instrucciones de cuidado deben seguir el modelo exacto, y lo que observa el dueño de la casa no debe convertirse en un tutorial para reparaciones eléctricas o de refrigerante."
+      },
+      {
+        "heading": "Si el sistema actual falla, vaya por el camino de la reparación",
+        "body": "Si un minisplit ya atiende los cuartos pero dejó de funcionar, empiece por lo que cambió, el modo seleccionado y cualquier error visible. Diga si está afectada una unidad interior o varias. Una fuga de agua y una fuga de refrigerante son preguntas distintas. Algunas bombas de calor pausan la calefacción para derretir el hielo del serpentín exterior, pero si el hielo no se quita o un cuarto sigue frío, se necesita una revisión calificada. No le quite el hielo a la unidad a golpes. Para planear o reparar, confirme que damos servicio en su dirección, para qué es la visita, los cargos y la disponibilidad. Una solicitud necesita una confirmación de cita aparte. No significa que ya se eligió una tecnología para su casa."
+      },
+      {
+        "heading": "Compare dos planes por cuarto en papel",
+        "body": "Para una elección hipotética entre una propuesta de minisplit y otra con ductos, haga una lista de los cuartos que atiende cada una y marque qué puertas normalmente están cerradas. Junto a cada cuarto, anote el equipo propuesto, si debe calentar, enfriar o ambas cosas, dónde va el control y cualquier límite que se mencione. Ponga en otra lista del proyecto el equipo exterior, el trabajo eléctrico, la tubería o los drenajes y el trabajo de otros oficios. Pregunte qué incluye el precio y qué queda pendiente. Esto es una herramienta para comparar, no un cálculo de tamaño ni una recomendación de una u otra tecnología. Ayuda a ver si una cotización describe toda la casa mientras otra cubre solo algunos cuartos. Aclare esa diferencia antes de usar los totales o el número de unidades interiores para elegir."
+      },
+      {
+        "heading": "Ponga en práctica lo que aprendió.",
+        "body": "Conozca el servicio y luego traiga los datos de su equipo, sus preguntas y cualquier hallazgo que ya tenga. El siguiente paso correcto depende de su casa.",
+        "links": [
+          {
+            "enRoute": "/services/mini-splits/",
+            "label": "Minisplits"
+          }
+        ]
+      },
+      {
+        "heading": "Fuentes consultadas",
+        "body": "La información general no diagnostica su equipo ni reemplaza una evaluación calificada.",
+        "links": [
+          {
+            "enRoute": "https://www.mitsubishicomfort.com/products/heat-pumps",
+            "label": "mitsubishicomfort.com: bombas de calor"
+          },
+          {
+            "enRoute": "https://www.energystar.gov/products/air_source_heat_pumps",
+            "label": "energystar.gov: bombas de calor de fuente de aire"
+          },
+          {
+            "enRoute": "https://www.acca.org/standards/technical-manuals/manual-s",
+            "label": "acca.org: Manual S"
+          },
+          {
+            "enRoute": "https://www.energystar.gov/sites/default/files/2024-12/ENERGY%20STAR%20Version%206.2%20Central%20Air%20Conditioner%20and%20Heat%20Pump%20Final%20Specification_1.pdf",
+            "label": "energystar.gov: especificación de aire acondicionado central y bombas de calor"
+          },
+          {
+            "enRoute": "https://www.carrier.com/us/en/residential/hvac-resources/ductless-mini-splits/mini-split-repairs/",
+            "label": "carrier.com: reparación de minisplits"
+          }
+        ]
+      },
+      {
+        "heading": "Siga leyendo.",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/blog/most-common-ac-problems-in-colorado/",
+            "label": "Problemas comunes de aire acondicionado en Colorado"
+          },
+          {
+            "enRoute": "/blog/what-to-know-about-colorado-heat-pump-rebates/",
+            "label": "Lo que debe saber sobre los reembolsos para bombas de calor en Colorado"
+          },
+          {
+            "enRoute": "/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+            "label": "Por qué una bomba de calor puede convenir en Colorado"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Una sola unidad interior atiende todos los cuartos?",
+        "answer": "No necesariamente. Las puertas cerradas y el acomodo de la casa cambian cómo se mueve el aire. Planee para los cuartos reales en lugar de suponer que una unidad interior cubre toda la casa."
+      },
+      {
+        "question": "¿Una pausa en la calefacción siempre es una falla?",
+        "answer": "Algunas bombas de calor pausan la calefacción mientras derriten el hielo del serpentín exterior, un ciclo que se llama deshielo (defrost). Si el hielo no se quita, aparece un error o un cuarto sigue frío, se necesita una revisión calificada. No le quite el hielo a la unidad a golpes."
+      }
+    ]
+  },
+  {
+    "pageId": "ST-058",
+    "enRoute": "/blog/indoor-air-quality-observations/",
+    "esRoute": "/es/blog/calidad-del-aire-interior-describa-lo-que-nota/",
+    "schema": "Article",
+    "metaTitle": "¿Polvo, aire seco o encerrado? Describa el patrón",
+    "metaDescription": "Un problema con el aire no es un diagnóstico. Lo que nota, dónde y cuándo ayuda a elegir la siguiente revisión. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Guía para su hogar",
+    "title": "¿Polvo, aire seco o aire encerrado? Primero describa el patrón.",
+    "summary": "Un problema con el aire no es un diagnóstico. Lo que usted nota, dónde pasa y cuándo cambia puede ayudar a identificar una siguiente revisión útil.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Describa el problema con palabras sencillas",
+        "body": "Empiece por lo que nota: el polvo regresa rápido, un cuarto huele a encerrado, el aire se siente seco o aparece humedad en un lugar en particular. Agregue dónde pasa, cuándo cambia y cualquier fuente visible que pueda describir. Mantenga separadas esas observaciones, en lugar de juntarlo todo como “aire malo”. Llevan a preguntas distintas y por sí solas no identifican un contaminante ni una causa médica. No necesita comprar un monitor ni saber qué tratamiento pedir antes de buscar ayuda. Una buena primera conversación precisa el problema y explica qué evaluación, si alguna, puede atenderlo."
+      },
+      {
+        "heading": "Un patrón puede guiar una revisión sin probar la causa",
+        "body": "Anote el cuarto y el horario sin convertir la observación en un diagnóstico. Como ejemplo hipotético, un olor que se nota después de cierta actividad en la casa le da a quien evalúa un punto de partida distinto al de una humedad que se queda visible en un solo lugar. Ningún patrón prueba una causa ni demuestra que se necesite un producto. Pregunte cómo usará la evaluación su descripción y qué puede establecer. Si la pregunta le corresponde a un especialista fuera de los servicios que da MGI, deje claro ese límite. Hablar de un servicio de calidad del aire interior no incluye diagnóstico médico, tratamiento de moho ni todo tipo de inspección del edificio."
+      },
+      {
+        "heading": "Quitar la fuente y limpiar el aire son trabajos distintos",
+        "body": "La EPA da prioridad a reducir o quitar las fuentes de contaminación y a meter aire limpio de afuera, con la filtración como apoyo. Pregunte si una posible acción atiende la fuente, el intercambio de aire o las partículas que ya están en el aire. Son trabajos relacionados, pero distintos. Un filtro puede servir para algunas partículas en el aire sin resolver lo que las produce. Controlar la fuente es un principio general, no una oferta de MGI para hacer todas las tareas que podría requerir. Mantenga el trabajo propuesto dentro de límites claros y mencione a un especialista externo o una acción aparte solo cuando se haya verificado. No elija un solo aparato como la respuesta automática a cualquier problema."
+      },
+      {
+        "heading": "Revise las condiciones de afuera antes de ventilar",
+        "body": "Abrir una ventana puede cambiar el intercambio de aire, pero el aire de afuera no siempre es la respuesta. Revise las condiciones actuales, incluidas las alertas de humo, antes de depender del aire de afuera. La guía de la EPA sobre el humo incluye cuartos con aire más limpio y una filtración adecuada, sin descuidar la seguridad ante el calor ni las indicaciones de emergencia. Un problema del aire de temporada o de la región no determina las condiciones en su casa hoy. La pregunta es si la acción propuesta es adecuada para la situación actual. No tome una sugerencia de ventilación como garantía de aire seguro, y no deje que hablar de un producto retrase una evacuación o la ayuda urgente cuando la situación lo requiera."
+      },
+      {
+        "heading": "Elija un filtro de partículas que vaya con el equipo",
+        "body": "Los filtros tienen distintas clasificaciones y requisitos de tamaño. Para el humo, la EPA recomienda una filtración central MERV 13 o más alta, si el equipo la soporta. MERV es una clasificación que sirve para comparar cuántas partículas atrapa un filtro. Un número más alto no es automáticamente adecuado para cualquier sistema. Pregunte si el filtro propuesto le queda al equipo y deja pasar el flujo de aire necesario. Importan el modelo real y la instalación. En cambio, los purificadores de aire portátiles se deben comparar con el cuarto que van a atender. Tome en cuenta juntos su tasa de entrega de aire limpio para humo (CADR), el tamaño del cuarto y las instrucciones del fabricante, en lugar de suponer que una unidad pequeña limpia toda la casa."
+      },
+      {
+        "heading": "Separe las partículas, los gases y la humedad",
+        "body": "Un filtro de partículas atrapa partículas en el aire. Para quitar gases se usa otro material, y tiene sus propios límites. La humedad abre otras preguntas sobre las condiciones reales y las posibles fuentes. Que un producto se llame purificador de aire no prueba que funcione igual para las tres cosas. Pregunte qué contaminante atiende el producto, qué pruebas respaldan ese uso y qué queda fuera de su alcance. Tome en cuenta el flujo de aire, el tamaño del cuarto, si le queda al equipo, el cambio de filtro, el ruido y la información sobre ozono u otras sustancias. Los purificadores de aire y los filtros de calefacción y aire acondicionado no pueden quitar todos los contaminantes, y un resultado de laboratorio no garantiza el mismo resultado en toda la casa."
+      },
+      {
+        "heading": "Entienda lo que una medición puede y no puede mostrar",
+        "body": "Una lectura rápida de un aparato en un solo lugar no describe todos los contaminantes de la casa. Pregunte qué mide el aparato, sus límites, dónde se usó, por cuánto tiempo y en qué condiciones. Mantenga lo que se midió separado de una posible fuente o de un hallazgo confirmado. Si se propone otra revisión, pregunte qué pregunta pendiente va a responder y si está incluida en la visita. Una lectura tranquilizadora no garantiza la salud en toda la casa. Una lectura fuera de lo normal también necesita interpretarse antes de convertirse en un diagnóstico, en una afirmación de seguridad o en un motivo para comprar equipo."
+      },
+      {
+        "heading": "Elija una acción que pueda juzgar según el problema original",
+        "body": "Antes de elegir un producto o una visita, pregunte qué se busca resolver, qué incluye y qué faltaría revisar después. Tenga a la mano el cuarto, el horario y la observación original, para que la siguiente conversación no empiece otra vez con una etiqueta general de “calidad del aire”. Un síntoma de salud necesita una conversación con un profesional de la salud. Un purificador de aire no es un tratamiento médico. Para una consulta de servicio, comparta el problema y su dirección, y luego confirme el alcance de la evaluación, los cargos, si damos servicio en su zona y la disponibilidad. Una solicitud no es una cita confirmada. El primer resultado útil puede ser una pregunta más clara o saber que necesita a otro especialista, no la compra de un equipo."
+      },
+      {
+        "heading": "Compare una acción propuesta con un problema específico",
+        "body": "Imagine a un dueño de casa hipotético que pregunta por polvo en un cuarto y un olor en otro. Lleve dos renglones en su registro del problema. Pregunte qué se busca resolver con un filtro de partículas propuesto y si el olor necesita otra revisión. Agregue en el renglón que corresponda el lugar, el horario, la posible fuente y cualquier medición, sin tratarlos como causas confirmadas. Si se propone un producto, anote junto a ese problema para qué es, si le queda al cuarto o al sistema, qué cuidado necesita y sus límites. Así evita tomar un solo aparato como prueba de que se respondieron las dos preguntas. El registro también puede mostrar que un problema queda fuera del alcance de la visita. Una pregunta más clara es un buen resultado, incluso antes de elegir un producto o una revisión más a fondo."
+      },
+      {
+        "heading": "Ponga en práctica lo que aprendió.",
+        "body": "Conozca el servicio y luego traiga los datos de su equipo, sus preguntas y cualquier hallazgo que ya tenga. El siguiente paso correcto depende de su casa.",
+        "links": [
+          {
+            "enRoute": "/services/indoor-air-quality/",
+            "label": "Calidad del aire interior"
+          }
+        ]
+      },
+      {
+        "heading": "Fuentes consultadas",
+        "body": "La información general no diagnostica su equipo ni reemplaza una evaluación calificada.",
+        "links": [
+          {
+            "enRoute": "https://www.epa.gov/indoor-air-quality-iaq/air-cleaners-and-air-filters-home",
+            "label": "epa.gov: purificadores y filtros de aire en casa"
+          },
+          {
+            "enRoute": "https://www.epa.gov/indoor-air-quality-iaq/what-can-i-do-improve-indoor-air-quality-my-home",
+            "label": "epa.gov: cómo mejorar el aire dentro de su casa"
+          },
+          {
+            "enRoute": "https://www.epa.gov/wildfires/indoor-air-filtration",
+            "label": "epa.gov: filtración del aire interior durante incendios forestales"
+          },
+          {
+            "enRoute": "https://www.epa.gov/sites/default/files/2018-07/documents/guide_to_air_cleaners_in_the_home_2nd_edition.pdf",
+            "label": "epa.gov: guía de purificadores de aire para el hogar"
+          },
+          {
+            "enRoute": "https://www.epa.gov/emergencies-iaq/create-clean-room-protect-indoor-air-quality-during-wildfire",
+            "label": "epa.gov: cómo preparar un cuarto con aire limpio durante un incendio forestal"
+          }
+        ]
+      },
+      {
+        "heading": "Siga leyendo.",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/blog/most-common-ac-problems-in-colorado/",
+            "label": "Problemas comunes de aire acondicionado en Colorado"
+          },
+          {
+            "enRoute": "/blog/what-to-know-about-colorado-heat-pump-rebates/",
+            "label": "Lo que debe saber sobre los reembolsos para bombas de calor en Colorado"
+          },
+          {
+            "enRoute": "/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+            "label": "Por qué una bomba de calor puede convenir en Colorado"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Un filtro de partículas también quita gases?",
+        "answer": "Un filtro de partículas atrapa partículas en el aire. Para quitar gases se usa otro material de filtro, y tiene sus propios límites. Elija el producto según un problema específico."
+      },
+      {
+        "question": "¿Un purificador de aire puede garantizar un resultado de salud?",
+        "answer": "No. Lo que logra un purificador de aire depende del contaminante, el flujo de aire, las condiciones del cuarto y el producto. Un aparato no es un diagnóstico ni un tratamiento médico."
+      }
+    ]
+  },
+  {
+    "pageId": "ST-080",
+    "enRoute": "/blog/repair-or-replace-air-conditioner/",
+    "esRoute": "/es/blog/reparar-o-reemplazar-el-aire-acondicionado/",
+    "schema": "Article",
+    "metaTitle": "¿Reparar o reemplazar su aire acondicionado?",
+    "metaDescription": "El síntoma o la edad no deciden solos. Encuentre la causa y compare la reparación con el reemplazo completo. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Guía para su hogar",
+    "title": "¿Reparar o reemplazar su aire acondicionado?",
+    "summary": "Un síntoma del aire acondicionado o su edad por sí solos no deciden. Encuentre la causa y luego compare el alcance de la reparación, las piezas, el estado del equipo y el trabajo completo de un reemplazo.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Empiece por el problema de enfriamiento que quiere resolver",
+        "body": "La casa está caliente, el aire acondicionado se volvió a parar o una cotización de reparación lo tiene pensando en un sistema nuevo. Empiece por esa preocupación. Escriba una frase sobre qué cambió, qué cuartos están afectados y cuándo pasa. “El segundo piso se queda caliente todas las tardes” es una pregunta distinta a “ayer dejó de enfriar toda la casa”. Ninguna de las dos descripciones prueba que se necesite un reemplazo. Tenga el problema original junto a las opciones para preguntar qué resolvería cada una. Si el sistema todavía funciona y está planeando con tiempo, dígalo también. Una comparación planeada y una falla actual pueden necesitar pasos distintos."
+      },
+      {
+        "heading": "Pregunte qué respalda el diagnóstico",
+        "body": "Antes de comparar precios, pregunte qué se revisó y qué mostraron los resultados. El aire tibio, el hielo y el agua pueden tener causas distintas. Tanto un flujo de aire restringido como un problema de refrigerante pueden formar hielo en el serpentín interior. El mismo síntoma no significa la misma reparación en todas las casas. Si aparece hielo, apague el enfriamiento y programe una evaluación calificada. Que el hielo se derrita no explica la causa. No abra paneles eléctricos, no reinicie una y otra vez un breaker que se bota ni intente agregar refrigerante. Una buena explicación separa lo que se confirmó, lo que podría estar influyendo y lo que todavía falta revisar."
+      },
+      {
+        "heading": "Aclare la opción de reparación",
+        "body": "Pregunte exactamente qué incluye la reparación propuesta y qué se espera que vuelva a funcionar. ¿Qué pieza o problema se está atendiendo? ¿Hay las piezas necesarias? ¿Hace falta revisar más antes de saber el precio completo? Revise la garantía real del equipo y los términos de la reparación propuesta, en lugar de suponer que cubren todas las piezas o cualquier visita de regreso. Guarde esas preguntas con el alcance de la reparación por escrito. Si el problema ya pasó antes, comparta el registro de servicio anterior si lo tiene. Un problema que se repite merece una explicación, pero el número de visitas por sí solo no le dice si reparar o reemplazar es la decisión correcta."
+      },
+      {
+        "heading": "El tipo de refrigerante es un factor, no una orden de reemplazo",
+        "body": "Si su aire acondicionado usa R-22, pregunte cómo afecta eso a la reparación real. La EPA dice que la eliminación gradual por sí sola no obliga a reemplazar ni a convertir un sistema R-22 existente. Eso no promete que una reparación vaya a ser práctica: siguen importando la disponibilidad del refrigerante, dónde está la fuga y qué tan grande es, las piezas, el estado del equipo y el costo. Pregunte cuáles de esos factores se revisaron. Deje el manejo del refrigerante a un técnico calificado. No tome la etiqueta del refrigerante como prueba de que se necesita un reemplazo que no se ha explicado de otra forma, ni como prueba de que quedarse con el sistema viejo tiene que ser la mejor opción."
+      },
+      {
+        "heading": "Compare un sistema de reemplazo completo",
+        "body": "La unidad exterior es solo una parte de una propuesta de reemplazo. Pregunte qué equipo interior va con ella, qué calentón y qué ventilador se quedan y si cambian los controles o el cableado. La capacidad de enfriamiento adecuada debe basarse en lo que necesita su casa y en los datos de rendimiento del modelo. El Manual S de ACCA describe cómo elegir el equipo según las cargas de la casa y las condiciones de diseño. Pregunte cómo aplica la propuesta ese razonamiento a su casa. Una unidad más grande no es automáticamente la respuesta a un cuarto caliente. No pierda de vista el problema del cuarto y pregunte qué revisiones respaldan el tamaño propuesto y qué queda fuera del alcance del reemplazo."
+      },
+      {
+        "heading": "No confunda la eficiencia con una promesa de ahorro",
+        "body": "El SEER2 es una clasificación de eficiencia de enfriamiento que se mide con un método de prueba. Ayuda a comparar equipos, pero no predice el recibo de su casa. Lo adecuado que sea el equipo, el uso real, los precios de la energía y la casa misma afectan el costo de operación. Si recibe un estimado de costo, pregunte qué supuestos usa y cómo muestra la incertidumbre. No compare un número SEER viejo con uno SEER2 como si los métodos de prueba fueran iguales. Una clasificación anunciada más alta no garantiza un ahorro fijo ni una fecha en que recupere la inversión. Pida la clasificación de la combinación exacta de equipos propuesta, no solo una cifra de “hasta”."
+      },
+      {
+        "heading": "Ponga las dos opciones lado a lado",
+        "body": "Ponga el alcance completo de la reparación junto al alcance completo del reemplazo. Para cada uno, anote el precio, el trabajo no incluido, los costos pendientes, la disponibilidad de piezas o equipo y qué problema se espera que resuelva. Pregunte quién tramita los permisos, el trabajo eléctrico y la inspección final, y si están incluidos. Mantenga los posibles incentivos separados de los descuentos confirmados y de lo que debe pagar. El financiamiento tiene su propia aprobación, sus propios pagos y sus propios costos. Un pago mensual no es el precio del proyecto. Si una propuesta deja trabajo para otro oficio, aclare quién es responsable y cuánto cuesta antes de comparar su total directamente con otra propuesta."
+      },
+      {
+        "heading": "La edad y las reparaciones anteriores ayudan a describir la situación",
+        "body": "Un sistema más viejo puede tener una reparación que valga la pena considerar, y un sistema más nuevo puede tener un problema que merece una evaluación cuidadosa. No base toda la decisión en los años del equipo ni en un porcentaje fijo del precio de la reparación. Pregunte qué significan el estado actual, las reparaciones anteriores y el soporte disponible para estas opciones en particular. En un ejemplo hipotético, reparar un control para que vuelva a enfriar y un reemplazo pensado para resolver una queja de un cuarto que no se quita todavía no son opciones equivalentes. Pregunte si responden a la misma pregunta. Ese ejemplo es una ayuda para comparar, no la historia de un cliente de MGI ni prueba de un resultado esperado."
+      },
+      {
+        "heading": "Elija el siguiente paso útil",
+        "body": "Puede que ya tenga suficiente información para autorizar una reparación bien respaldada, comparar un reemplazo completo, pedir una segunda evaluación o esperar una respuesta que falta. Pregunte qué podría cambiar la recomendación y qué pregunta necesita respuesta antes de decidir. Si elige el reemplazo, pregunte por las pruebas de arranque, la explicación de los controles y quién se encarga de cualquier pendiente. Si necesita una visita, comparta su dirección, el problema principal y cualquier registro útil de trabajos anteriores. Confirme el servicio disponible, el alcance de la evaluación, los cargos y los horarios. Una solicitud no confirma una cita, y la información general no diagnostica su aire acondicionado."
+      },
+      {
+        "heading": "Ponga en práctica lo que aprendió.",
+        "body": "Conozca el servicio y luego traiga los datos de su equipo, sus preguntas y cualquier hallazgo que ya tenga. El siguiente paso correcto depende de su casa.",
+        "links": [
+          {
+            "enRoute": "/services/air-conditioning/",
+            "label": "Aire acondicionado"
+          }
+        ]
+      },
+      {
+        "heading": "Fuentes consultadas",
+        "body": "La información general no diagnostica su equipo ni reemplaza una evaluación calificada.",
+        "links": [
+          {
+            "enRoute": "https://www.carrier.com/us/en/residential/hvac-resources/air-conditioners/troubleshoot-an-ac-not-working/",
+            "label": "carrier.com: cuando el aire acondicionado no funciona"
+          },
+          {
+            "enRoute": "https://www.epa.gov/ods-phaseout/purchasing-and-repairing-home-air-conditioners-or-heat-pumps",
+            "label": "epa.gov: comprar y reparar aires acondicionados y bombas de calor"
+          },
+          {
+            "enRoute": "https://www.acca.org/standards/technical-manuals/manual-s",
+            "label": "acca.org: Manual S"
+          },
+          {
+            "enRoute": "https://www.energystar.gov/sites/default/files/2024-12/ENERGY%20STAR%20Version%206.2%20Central%20Air%20Conditioner%20and%20Heat%20Pump%20Final%20Specification_1.pdf",
+            "label": "energystar.gov: especificación de aire acondicionado central y bombas de calor"
+          }
+        ]
+      },
+      {
+        "heading": "Siga leyendo.",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/blog/most-common-ac-problems-in-colorado/",
+            "label": "Problemas comunes de aire acondicionado en Colorado"
+          },
+          {
+            "enRoute": "/blog/what-to-know-about-colorado-heat-pump-rebates/",
+            "label": "Lo que debe saber sobre los reembolsos para bombas de calor en Colorado"
+          },
+          {
+            "enRoute": "/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+            "label": "Por qué una bomba de calor puede convenir en Colorado"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Hay que reemplazar un aire acondicionado viejo?",
+        "answer": "No hay una regla de edad que decida por todos. Importan lo que realmente se encontró, el estado del equipo, la disponibilidad de piezas, lo que necesita su casa y los costos completos."
+      },
+      {
+        "question": "¿Tener R-22 significa que hay que reemplazarlo?",
+        "answer": "La EPA dice que la eliminación gradual por sí sola no obliga a reemplazar ni a convertir un sistema R-22 existente. Aun así, hay que revisar si la reparación es posible, si hay refrigerante y cuánto cuesta."
+      },
+      {
+        "question": "¿Un aire acondicionado nuevo puede arreglar un cuarto caliente?",
+        "answer": "Puede resolver un problema del equipo que esté bien respaldado, pero la queja de un cuarto por sí sola no demuestra que la respuesta sea un reemplazo o una unidad más grande. Pregunte qué explica la evaluación."
+      }
+    ]
+  },
+  {
+    "pageId": "ST-081",
+    "enRoute": "/blog/repair-or-replace-water-heater/",
+    "esRoute": "/es/blog/reparar-o-reemplazar-el-calentador-de-agua/",
+    "schema": "Article",
+    "metaTitle": "¿Reparar o reemplazar su calentador de agua?",
+    "metaDescription": "Averigüe por qué cambió el agua caliente o de dónde viene la fuga, y luego compare reparar con reemplazar. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Guía para su hogar",
+    "title": "¿Reparar o reemplazar su calentador de agua?",
+    "summary": "Identifique por qué cambió el agua caliente o dónde empieza una fuga. Luego compare una reparación bien respaldada con un reemplazo que se ajuste a lo que necesita su casa de agua caliente y a los requisitos de instalación.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Empiece por lo que cambió en la llave",
+        "body": "No tener agua caliente, que alcance para baños más cortos o ver agua junto al calentador puede hacerle preguntarse si reparar o reemplazar. Anote qué cambió y si afecta todas las llaves y regaderas o solo una. Anote si el problema apareció de repente o se ha ido notando más con el tiempo. No necesita saber qué pieza falló antes de pedir ayuda. Si huele a gas o sospecha una emergencia de monóxido de carbono, salga y llame a los servicios de emergencia o a la compañía de gas desde un lugar seguro. No espere la respuesta a una solicitud de servicio. Si tiene un problema con el agua caliente sin peligro inmediato, use lo que observó para empezar una evaluación de su calentador."
+      },
+      {
+        "heading": "Distinga el síntoma de la causa",
+        "body": "Que un calentador dé menos agua caliente no significa automáticamente que el tanque falló. En algunos tanques eléctricos con dos resistencias, una resistencia dañada puede reducir el agua caliente disponible. Los controles, el gas o la electricidad y cuánta agua caliente se usa en la casa también pueden influir. Pregunte qué revisiones confirman el problema en su modelo. Deje el trabajo eléctrico interno, del quemador y del gas a una persona calificada. No cambie ajustes ni abra el equipo para probar una suposición. Un buen hallazgo explica qué se revisó, qué se encontró y por qué el trabajo propuesto atiende el síntoma reportado."
+      },
+      {
+        "heading": "Una zona mojada necesita su propia explicación",
+        "body": "El agua junto a un calentador puede venir de una conexión, de la válvula de alivio de temperatura y presión o del tanque mismo. Cada hallazgo puede llevar a decisiones distintas. Pregunte dónde empieza la humedad y qué prueba distingue la fuente. La válvula de alivio tiene la función de proteger dejando salir agua. No tape su salida ni trate esa descarga como algo que hay que esconder. Un piso mojado por sí solo no le dice si una conexión se puede reparar o si el estado del tanque justifica un reemplazo. Describa el lugar y cuándo pasa sin meter la mano en el equipo. Deje que una evaluación calificada explique la fuga y el trabajo adecuado antes de comparar opciones."
+      },
+      {
+        "heading": "Entienda qué cambiaría una reparación",
+        "body": "Pida el alcance específico de la reparación, la disponibilidad de piezas y cualquier pregunta que siga pendiente. ¿Qué volvería a funcionar con el trabajo y cómo se revisaría el resultado? ¿Qué garantía o términos de servicio aplican en realidad? No suponga que la garantía de piezas incluye toda la mano de obra ni que una reparación incluye trabajos que no tienen relación. Si el problema regresó, comparta el registro anterior y pregunte si lo que se encontró ahora explica por qué volvió. Reparar puede ser una buena opción cuando la causa y el estado del equipo lo respaldan. Cuando no, puede valer la pena comparar con un reemplazo. Ninguna de las dos conclusiones sale solo de la palabra “fuga” o de la edad del calentador."
+      },
+      {
+        "heading": "Ajuste el agua caliente del reemplazo a su hora de más uso",
+        "body": "En un calentador de agua convencional con tanque, el volumen del tanque solo cuenta parte de cuánta agua caliente entrega. La capacidad de la primera hora (first-hour rating) estima el agua caliente que se entrega en la primera hora cuando el tanque empieza totalmente caliente. Compare esa información con los momentos en que se usa agua caliente en su casa: baños seguidos, lavar ropa u otros usos al mismo tiempo. Pregunte cómo se ajusta a ese patrón el agua caliente que entrega el modelo propuesto. Un tanque más grande no es automáticamente la respuesta, y que falte agua caliente seguido no prueba que la causa sea solo el tamaño. El combustible, la recuperación, el espacio y lo que se encontró en el calentador actual también entran en la comparación."
+      },
+      {
+        "heading": "Compare todo el trabajo de instalación",
+        "body": "Pregunte qué incluye la propuesta: quitar el equipo viejo, el equipo nuevo, las conexiones y las pruebas finales. Si cambia el combustible, la alimentación eléctrica, la ventilación o el lugar de instalación, aclare el trabajo adicional y quién lo hace. Defina quién se encarga de los permisos y la inspección y cualquier costo que quede fuera de la cotización. Una nota de “por otros” sin explicación deja abierta una pregunta importante. Pregunte qué tiene que pasar antes de instalar el calentador y quién confirma que el trabajo quedó terminado. Identificar que se necesita trabajo de plomería o eléctrico no significa que MGI ofrezca plomería en general ni todos los oficios. El alcance real del servicio y el acuerdo del proyecto deben definir el trabajo que se hará."
+      },
+      {
+        "heading": "Trate la eficiencia y las alternativas como preguntas separadas",
+        "body": "El Uniform Energy Factor, o UEF, es una medida de eficiencia de los calentadores de agua. Compare equipos usando las categorías de producto y de uso de agua caliente que correspondan. La clasificación no garantiza el recibo de la casa. Al comparar costos de operación importan los precios del combustible, el uso y las condiciones de instalación. Si alguien propone un calentador sin tanque o un calentador de agua con bomba de calor en lugar de un tanque convencional, pida una comparación aparte de si le conviene y del proyecto. Cada tecnología puede tener requisitos distintos de espacio, electricidad, drenaje y mantenimiento. No suponga que el nombre de una tecnología, la posibilidad de un incentivo o una cifra de eficiencia prueban que le conviene a su casa ni que MGI da servicio a todos los modelos."
+      },
+      {
+        "heading": "Use juntos el estado del equipo, los registros y los costos",
+        "body": "Junte la información del modelo y el historial de servicio si los tiene. La edad del equipo ayuda a describir la situación, pero no reemplaza una revisión de su estado. Ponga la reparación completa junto al proyecto completo de reemplazo, incluidas las exclusiones y los costos pendientes. Mantenga el financiamiento, cualquier posible incentivo y lo que debe pagar como cosas separadas hasta que se confirmen los términos reales. Un pago mensual más barato no es necesariamente un compromiso total más pequeño. Pregunte qué hallazgos hacen viable la reparación, cuáles respaldan el reemplazo y qué cambiaría la respuesta. Puede pedir aclaraciones antes de elegir, sin depender de un límite de edad general ni de una regla sobre el precio de la reparación."
+      },
+      {
+        "heading": "Termine con una decisión clara y un responsable",
+        "body": "El siguiente paso útil puede ser una reparación bien respaldada, una evaluación para reemplazo o una respuesta sobre una fuga pendiente o algo que necesita la instalación. Pregunte qué necesita atención ahora y qué se puede planear después. Antes de autorizar una instalación, pregunte por los controles del modelo real, la temperatura adecuada, las instrucciones de cuidado y las pruebas de funcionamiento. La temperatura del agua tiene que ver con la seguridad. Siga los consejos de una persona calificada para su sistema, en lugar de tomar un ajuste general como una indicación para usted. Para una consulta de servicio, describa el problema y su dirección, y luego confirme el alcance, los cargos y la disponibilidad. Una consulta no es una cita. Guarde lo que se encontró y el acuerdo para comparar el resultado con el problema original del agua caliente."
+      },
+      {
+        "heading": "Ponga en práctica lo que aprendió.",
+        "body": "Conozca el servicio y luego traiga los datos de su equipo, sus preguntas y cualquier hallazgo que ya tenga. El siguiente paso correcto depende de su casa.",
+        "links": [
+          {
+            "enRoute": "/services/water-heaters/",
+            "label": "Calentadores de agua"
+          }
+        ]
+      },
+      {
+        "heading": "Fuentes consultadas",
+        "body": "La información general no diagnostica su equipo ni reemplaza una evaluación calificada.",
+        "links": [
+          {
+            "enRoute": "https://www.hotwater.com/info-center/water-heater-maintenance-checklist.html",
+            "label": "hotwater.com: lista de mantenimiento del calentador de agua"
+          },
+          {
+            "enRoute": "https://www.energy.gov/cmei/femp/incorporate-minimum-efficiency-requirements-heating-and-cooling-products-federal",
+            "label": "energy.gov: requisitos mínimos de eficiencia"
+          },
+          {
+            "enRoute": "https://www.energy.gov/cmei/femp/purchasing-energy-efficient-residential-water-heaters",
+            "label": "energy.gov: cómo comprar calentadores de agua eficientes"
+          }
+        ]
+      },
+      {
+        "heading": "Siga leyendo.",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/blog/most-common-ac-problems-in-colorado/",
+            "label": "Problemas comunes de aire acondicionado en Colorado"
+          },
+          {
+            "enRoute": "/blog/what-to-know-about-colorado-heat-pump-rebates/",
+            "label": "Lo que debe saber sobre los reembolsos para bombas de calor en Colorado"
+          },
+          {
+            "enRoute": "/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+            "label": "Por qué una bomba de calor puede convenir en Colorado"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Si no tengo agua caliente, necesito un tanque nuevo?",
+        "answer": "No necesariamente. Pueden influir los controles, el gas o la electricidad, las piezas de calentamiento y cuánta agua caliente se usa. Una evaluación calificada debe establecer la causa."
+      },
+      {
+        "question": "¿Toda fuga del calentador de agua significa que el tanque falló?",
+        "answer": "No. La humedad puede venir de las conexiones, de una válvula de alivio o del tanque. Hay que revisar de dónde viene antes de elegir entre reparar o reemplazar."
+      },
+      {
+        "question": "¿Debo comprar otra vez un tanque del mismo tamaño?",
+        "answer": "Compare el uso de agua caliente y lo que entrega en la primera hora, además del volumen del tanque. El tamaño actual por sí solo no prueba que el siguiente modelo cubrirá lo que necesita su casa."
+      }
+    ]
+  },
+  {
+    "pageId": "BLOG-MANUAL-J",
+    "enRoute": "/blog/what-is-a-manual-j-calculation-and-why-is-it-important/",
+    "esRoute": "/es/blog/que-es-un-calculo-manual-j-y-por-que-importa/",
+    "schema": "Article",
+    "metaTitle": "¿Qué es un cálculo Manual J y por qué importa?",
+    "metaDescription": "El Manual J estima cuánta calefacción y enfriamiento necesita su casa y ayuda a elegir el equipo. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Guía para su hogar",
+    "title": "¿Qué es un cálculo Manual J y por qué es importante?",
+    "summary": "El Manual J es un método para estimar cuánta calefacción y enfriamiento necesita una casa. Ese cálculo ayuda a elegir el equipo. Es más útil que escoger un sistema nuevo solo por el tamaño del anterior o por los pies cuadrados de la casa.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Empiece por su casa y luego elija el equipo.",
+        "body": "Una cotización de reemplazo debe ayudarle a entender por qué un sistema es el adecuado. Empiece por la casa que tiene ahora, no solo por el equipo que se va a quitar. Dígale a quien prepara la propuesta qué cuartos son difíciles de calentar o enfriar, qué trabajos se han hecho en la casa hace poco y qué cambios está planeando. Mantenga esas observaciones separadas de un diagnóstico. Un cuarto incómodo no prueba por sí solo que el equipo principal sea demasiado pequeño. Pregunte qué información respalda la recomendación y qué preguntas necesitan revisarse más de cerca. Haga una lista corta de los problemas que quiere que resuelva el trabajo propuesto."
+      },
+      {
+        "heading": "¿Qué calcula el Manual J?",
+        "body": "ACCA, la Air Conditioning Contractors of America, publica el Manual J para calcular las cargas de calefacción y enfriamiento de las casas. El método toma en cuenta cómo una casa gana y pierde calor. Los datos incluyen las superficies de la construcción, las ventanas, las fugas de aire, la ventilación, el efecto de los ductos y las condiciones de adentro y de afuera que se eligen. Un cálculo puede describir toda la casa y cada cuarto. Es una herramienta de diseño, no una medida del recibo del próximo mes. El resultado depende de la información que se usa. Pregunte si el reporte refleja su casa real y qué se supuso cuando no se pudo revisar un detalle. Guarde el reporte con los registros de su equipo, para que las conversaciones futuras tengan el mismo punto de partida."
+      },
+      {
+        "heading": "Dele a la evaluación un buen punto de partida.",
+        "body": "No necesita hacer un reporte técnico antes de pedir ayuda. Unas notas cortas por escrito bastan para empezar la conversación. Anote qué cuartos se sienten distintos, cuándo aparece el problema y si cambió después de algún trabajo en la casa. Junte los registros que ya tiene, en lugar de adivinar detalles de construcción que no se ven. Diga cuando no conoce un detalle. Así quien hace la evaluación puede identificar lo que hay que confirmar. No se meta al ático, no abra el equipo ni corra riesgos para conseguir información para una cotización. La evaluación debe llenar los huecos técnicos, no depender de que usted los investigue."
+      },
+      {
+        "heading": "Pregunte cómo afecta el plan lo que pasa en cada cuarto.",
+        "body": "Un solo total no cuenta toda la historia de cómo llega el aire a cada cuarto. Si un cuarto es la razón por la que está pensando en hacer un trabajo, déjelo claro antes de elegir el equipo. Pregunte cómo atiende ese cuarto el plan propuesto y qué queda fuera del trabajo. Una buena conversación puede incluir cómo se reparte el aire, además de la capacidad del equipo. No suponga que una unidad más grande va a resolver cualquier cuarto disparejo. Pida al contratista que relacione la recomendación con la evaluación y que explique qué partes del trabajo propuesto atienden el problema que usted reportó. Deje por escrito cualquier problema de un cuarto que quede pendiente."
+      },
+      {
+        "heading": "El Manual J, el Manual S y el Manual D tienen funciones distintas.",
+        "body": "El Manual J estima la carga. El Manual S de ACCA trata sobre cómo elegir el equipo, usando la carga y la información de rendimiento del equipo. El Manual D trata sobre el diseño de ductos en casas. Son tareas relacionadas, pero no son reportes intercambiables. Un cálculo de carga no elige un modelo por sí solo ni demuestra que los ductos actuales sirvan para cualquier opción de reemplazo. Al comparar propuestas, pregunte cómo se eligió el equipo y cómo se tomó en cuenta el plan para repartir el aire. Lo que busca es una explicación de todo el sistema propuesto, no solo los nombres de tres manuales impresos en una cotización. Pida a quien la prepara que le explique con palabras sencillas los términos que no conozca."
+      },
+      {
+        "heading": "Compare el razonamiento detrás de cada recomendación.",
+        "body": "Dos propuestas pueden recomendar equipos distintos. Empiece por pedir a cada contratista que explique los datos que usó, el equipo elegido y el trabajo incluido. Guarde una copia del cálculo o del resumen que acepten darle. Pregunte por cualquier diferencia en cómo se tomaron en cuenta los cuartos, los cambios planeados en la casa o los ductos actuales. Un precio más bajo y un modelo más grande son comparaciones incompletas sin ese contexto. Si una explicación no es clara, pida que se la den con palabras sencillas. Puede detener la decisión mientras se resuelve una duda, en lugar de elegir solo por números de modelo. Asegúrese de que las dos propuestas busquen el mismo resultado."
+      },
+      {
+        "heading": "Separe el cálculo de la cotización.",
+        "body": "Confirme qué incluye la evaluación propuesta, si tiene un cargo y qué documentos va a recibir. Luego compare por separado el alcance de la instalación. Pregunte quién se encarga de cualquier trabajo necesario eléctrico, de ductos, de controles, de permisos u otro, y si está incluido en el precio. Pida por escrito lo que no está incluido. Un cálculo no establece el costo final del proyecto, si califica para un reembolso ni la fecha en que se termina. Esas preguntas necesitan sus propias respuestas. Así puede ver qué está comprando y quién es responsable de cada parte antes de aprobar el trabajo. Guarde cualquier cambio acordado junto con la propuesta final, no solo en lo que se habló."
+      },
+      {
+        "heading": "Use lo que se encontró para tomar una siguiente decisión clara.",
+        "body": "Regrese la conversación a lo que necesita su casa. Pregunte por qué el sistema recomendado es el adecuado, cómo atiende la propuesta el problema que lo trajo aquí y qué podría cambiar la recomendación. Deje a la vista en el plan escrito los puntos pendientes. Si todavía está planeando mejoras en la casa, dígalo antes de que la elección sea definitiva. La meta es una decisión de equipo bien respaldada con un alcance claro. Pregunte a MGI sobre cómo planear el reemplazo en la casa que tiene ahora y confirme la evaluación, los términos de la visita y el siguiente paso antes de programar el trabajo. Un buen plan le da suficiente información para elegir sin prometer un recibo en particular ni una temperatura perfecta."
+      },
+      {
+        "heading": "Ponga en práctica lo que aprendió.",
+        "body": "Conozca el servicio y luego traiga los datos de su equipo, sus preguntas y cualquier hallazgo que ya tenga. El siguiente paso correcto depende de su casa.",
+        "links": [
+          {
+            "enRoute": "/services/furnace-replacement/",
+            "label": "Reemplazo de calentón"
+          }
+        ]
+      },
+      {
+        "heading": "Fuentes consultadas",
+        "body": "La información general no diagnostica su equipo ni reemplaza una evaluación calificada.",
+        "links": [
+          {
+            "enRoute": "https://www.mgimechanicalservices.com/blog/what-is-a-manual-j-calculation-and-why-is-it-important/",
+            "label": "mgimechanicalservices.com: artículo original"
+          },
+          {
+            "enRoute": "https://www.acca.org/standards/technical-manuals/manual-j",
+            "label": "acca.org: Manual J"
+          },
+          {
+            "enRoute": "https://www.acca.org/standards/technical-manuals/manual-s",
+            "label": "acca.org: Manual S"
+          },
+          {
+            "enRoute": "https://www.acca.org/standards/technical-manuals/manual-d",
+            "label": "acca.org: Manual D"
+          }
+        ]
+      },
+      {
+        "heading": "Siga leyendo.",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/blog/most-common-ac-problems-in-colorado/",
+            "label": "Problemas comunes de aire acondicionado en Colorado"
+          },
+          {
+            "enRoute": "/blog/what-to-know-about-colorado-heat-pump-rebates/",
+            "label": "Lo que debe saber sobre los reembolsos para bombas de calor en Colorado"
+          },
+          {
+            "enRoute": "/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+            "label": "Por qué una bomba de calor puede convenir en Colorado"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Puedo elegir el equipo de reemplazo solo por los pies cuadrados?",
+        "answer": "Los pies cuadrados son solo un dato. Pida una evaluación de su casa y el razonamiento detrás de la elección del equipo, en lugar de basarse solo en el área."
+      },
+      {
+        "question": "¿Un cálculo Manual J garantiza recibos más bajos?",
+        "answer": "No. Un cálculo de carga apoya el diseño. No promete un recibo, una temperatura ni un ahorro en particular."
       }
     ]
   }
