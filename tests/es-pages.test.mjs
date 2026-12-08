@@ -11,7 +11,12 @@ const file = (route) => `${out}${route}index.html`;
 const read = (route) => fs.readFileSync(file(route), 'utf8');
 
 test('every Spanish page builds with lang="es", es_US locale and a self canonical', () => {
-  assert.equal(esPages.length, 10);
+  const core = fs.readdirSync('content/es/side-by-side').filter((f) => /^\d\d_.*\.md$/.test(f)).length;
+  const local = JSON.parse(fs.readFileSync('src/data/es-local-pages.json', 'utf8')).length;
+  const answers = JSON.parse(fs.readFileSync('src/data/es-answer-pages.json', 'utf8')).length;
+  assert.equal(esPages.length, core + local + answers);
+  assert.equal(local, 357);
+  assert.equal(answers, 300);
   for (const page of esPages) {
     const html = read(page.esRoute);
     assert.match(html, /<html lang="es"[ >]/, page.esRoute);
@@ -46,9 +51,36 @@ test('approved vocabulary: calentón for the furnace, no "horno" or "puesta a pu
 
 test('no working notes, dealer financing numbers or English placeholders reach Spanish pages', () => {
   for (const page of esPages) {
-    const html = read(page.esRoute);
+    const html = read(page.esRoute).replace(/data-source-hash="[0-9a-f]+"/g, '');
     assert.doesNotMatch(html, /INTERNAL|UNREVIEWED|PLACEHOLDER|\bNone\b/, page.esRoute);
-    assert.doesNotMatch(html, /4115|4155|\b0% APR|\bAPR\b/, page.esRoute);
+    assert.doesNotMatch(html, /4115|4155/, page.esRoute);
+    // Live English states no rate anywhere since the Dec 2026 Specials change, so neither does Spanish.
+    // Answer articles explain APR in general terms, as their English sources do; no page names a promo plan.
+    if (page.kind !== 'answer') assert.doesNotMatch(html, /\b0% APR|\bAPR\b/, page.esRoute);
+    assert.doesNotMatch(html, /Wells Fargo plan|plan \d{4} de Wells Fargo/, page.esRoute);
+  }
+});
+
+test('Spanish Specials states the same financing disclosure as the live English Specials', () => {
+  const es = read('/es/ofertas/');
+  assert.match(es, /El financiamiento está sujeto a aprobación de crédito\. Pregunte a MGI por los planes y términos disponibles\./);
+  assert.match(es, new RegExp(`Hasta \\${esFacts.rebateTotal} en reembolsos`));
+});
+
+test('Spanish copy has no dashes as punctuation and uses the approved product words', () => {
+  for (const page of esPages) {
+    const main = read(page.esRoute).match(/<main[^>]*>([\s\S]*)<\/main>/)[1].replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(main, /[\u2013\u2014]/, `${page.esRoute} has an en or em dash`);
+    assert.doesNotMatch(main, /\bductless\b/i, page.esRoute);
+  }
+});
+
+test('internal links on Spanish pages lead to pages that exist', () => {
+  for (const page of esPages) {
+    const main = read(page.esRoute).match(/<main[^>]*>([\s\S]*)<\/main>/)[1];
+    for (const [, href] of main.matchAll(/href="(\/[^"#?]*)/g)) {
+      assert.ok(fs.existsSync(`${out}${href}${href.endsWith('/') ? 'index.html' : ''}`), `${page.esRoute} links to missing ${href}`);
+    }
   }
 });
 
@@ -61,10 +93,20 @@ test('phone number is exact and Spanish office-hours note is present', () => {
   }
 });
 
-test('Spanish pages load no Tag Manager, call-number swap or scheduler script', () => {
+test('Spanish pages carry the same measurement as English, without the scheduler widget', () => {
+  const english = fs.readFileSync(file('/'), 'utf8');
+  const attr = (html, name) => (html.match(new RegExp(`${name}="([^"]*)"`)) || [])[1];
+  const enTag = attr(english, 'data-tag-manager');
+  const enConfig = attr(english, 'data-config');
+  assert.ok(enTag && enConfig, 'English home carries the measurement panel');
   for (const page of esPages) {
     const html = read(page.esRoute);
-    assert.doesNotMatch(html, /googletagmanager|data-google-call-measurement|STWidgetManager|webscheduler/, page.esRoute);
+    assert.match(html, /data-google-call-measurement/, page.esRoute);
+    assert.equal(attr(html, 'data-tag-manager'), enTag, page.esRoute);
+    assert.equal(attr(html, 'data-config'), enConfig, page.esRoute);
+    assert.match(html, /data-sitewide="true"/, page.esRoute);
+    assert.match(html, /href="\/es\/opciones-de-privacidad\/"/, page.esRoute);
+    assert.doesNotMatch(html, /STWidgetManager|webscheduler/, page.esRoute);
   }
 });
 
