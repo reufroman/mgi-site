@@ -58,6 +58,10 @@ if(cmd==='build'){
     fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(dist,f),dest);added.push(f);}
   // Every static file a Spanish page points at (images, fonts) must already be live.
   for(const f of files.filter(f=>f.endsWith('.html')))for(const m of fs.readFileSync(path.join(dist,f),'utf8').matchAll(/\/assets\/[\w.\/-]+\.\w+/g))if(!fs.existsSync(path.join(out,m[0])))throw Error('Spanish page needs a file that is not live: '+m[0]+' ('+f+')');
+  // Every English page a Spanish page names (hreflang, language switch, '(en inglés)' links) must be live.
+  const missingEn=new Set();
+  for(const f of files.filter(f=>f.endsWith('.html')))for(const m of fs.readFileSync(path.join(dist,f),'utf8').matchAll(/href="(?:https:\/\/mgiheatingandair\.com)?(\/(?!es\/|_astro\/|assets\/)[^"#?]*\/)(?:[#?][^"]*)?"/g))if(!fs.existsSync(path.join(out,m[1],'index.html')))missingEn.add(m[1]+' <- '+f);
+  if(missingEn.size)throw Error('Spanish pages link to English pages that are not live:\n'+[...missingEn].slice(0,40).join('\n'));
   for(const [f,h] of Object.entries(before))if(sha(fs.readFileSync(path.join(out,f)))!==h)throw Error('Live file changed '+f);
   const verify={at:new Date().toISOString(),esOutputSha256:hash,authorization:auth,liveFiles:Object.keys(before).length,added:added.length,alreadyLiveIdentical:shared.length,addedFiles:added,existingFilesChanged:0};
   fs.writeFileSync(path.join(path.dirname(path.resolve(out)),'es-verify.json'),JSON.stringify(verify,null,2));
