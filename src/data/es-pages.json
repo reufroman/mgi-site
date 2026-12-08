@@ -418,11 +418,11 @@
       },
       {
         "heading": "Programe las visitas de cuidado.",
-        "body": "El plan pone el mantenimiento en el calendario para que no dependa de recordarlo usted solo."
+        "body": "Coordine con la oficina las fechas y el acceso. Confirme cada cita. El plan publicado incluye un mantenimiento del aire acondicionado y uno del calentón cada año."
       },
       {
         "heading": "Entienda los hallazgos.",
-        "body": "Si la visita encuentra un problema, la reparación se cotiza aparte. El VIP no reemplaza el diagnóstico de emergencia. Un mantenimiento no garantiza que el equipo no se descomponga."
+        "body": "Revise lo que se revisó y el trabajo que se recomienda. Si la visita encuentra un problema, la reparación se cotiza aparte: pida el alcance y el precio antes de aprobarla. Un mantenimiento no garantiza que el equipo no se descomponga."
       }
     ],
     "faqs": [
@@ -440,7 +440,7 @@
       },
       {
         "question": "¿Ser miembro significa que alguien llegará de inmediato?",
-        "answer": "No tome la membresía como una cita confirmada. Si su equipo dejó de funcionar, llame. La oficina tiene que confirmar la disponibilidad y la hora de llegada."
+        "answer": "No tome la membresía como una cita confirmada. Si su equipo dejó de funcionar, llame. La oficina tiene que confirmar la disponibilidad y la hora de llegada. El plan publicado también incluye programación prioritaria y ningún cargo por emergencia o fuera de horario; confirme la disponibilidad y qué cargos cubre."
       },
       {
         "question": "¿El plan se renueva automáticamente?",
@@ -8528,7 +8528,7 @@
     "metaDescription": "Términos de uso del sitio: citas, precios, programas y mensajes de texto. MGI Heating and Air, {{phone}}.",
     "eyebrow": "Información del sitio",
     "title": "El uso de este sitio web.",
-    "summary": "Use estas páginas para informarse sobre calefacción y aire acondicionado y para pedir servicio. Una solicitud no es una cita confirmada.",
+    "summary": "Use estas páginas para informarse sobre calefacción y aire acondicionado y para preguntar por el servicio. Una solicitud no es una cita confirmada.",
     "cta": "Solicite servicio",
     "sections": [
       {
@@ -8625,8 +8625,8 @@
         "body": "Comparta la dirección de la página y lo que estaba tratando de hacer. Si sabe qué navegador o dispositivo usa, eso puede ayudar a explicar el problema."
       },
       {
-        "heading": "Otra forma de pedir servicio",
-        "body": "Si no puede usar el programador en línea, llame al {{phone}} para pedir servicio. Este sitio web no afirma tener una certificación de accesibilidad ni que todas sus funciones sirvan para todos los visitantes."
+        "heading": "Otra forma de preguntar por el servicio",
+        "body": "Si no puede usar el programador en línea, llame al {{phone}} para preguntar por el servicio. Este sitio web no afirma tener una certificación de accesibilidad ni que todas sus funciones sirvan para todos los visitantes."
       },
       {
         "heading": "Información relacionada",
@@ -8806,7 +8806,7 @@
         ]
       },
       {
-        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "heading": "Cuando su pregunta necesita una revisión más a fondo.",
         "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
         "links": [
           {
@@ -8867,7 +8867,7 @@
         ]
       },
       {
-        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "heading": "Cuando su pregunta necesita una revisión más a fondo.",
         "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
         "links": [
           {
@@ -8928,7 +8928,7 @@
         ]
       },
       {
-        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "heading": "Cuando su pregunta necesita una revisión más a fondo.",
         "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
         "links": [
           {
@@ -8989,7 +8989,7 @@
         ]
       },
       {
-        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "heading": "Cuando su pregunta necesita una revisión más a fondo.",
         "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
         "links": [
           {
@@ -9054,7 +9054,7 @@
         ]
       },
       {
-        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "heading": "Cuando su pregunta necesita una revisión más a fondo.",
         "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
         "links": [
           {
@@ -9115,7 +9115,7 @@
         ]
       },
       {
-        "heading": "Cuando su pregunta necesita una revisión más de cerca.",
+        "heading": "Cuando su pregunta necesita una revisión más a fondo.",
         "body": "Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita.",
         "links": [
           {
@@ -9224,7 +9224,7 @@
       },
       {
         "heading": "Use una nota de síntomas que pueda compartir",
-        "body": "Escriba una nota corta con cuatro partes: qué cambió, dónde lo notó, cuándo pasa y qué muestra la pantalla. Un ejemplo hipotético: “La sala y la recámara siguen calientes. Empezó ayer en la tarde. Sale aire, pero no he visto que baje la temperatura del cuarto. El termostato está en enfriamiento”. Eso da un buen punto de partida sin nombrar una pieza dañada. Si la siguiente duda es sobre agua o hielo, descríbala aparte, en lugar de convertir toda la nota en un diagnóstico de fuga. Después, pregunte qué observación explica lo que se encontró y cuál sigue sin respuesta. Guarde esta nota para la conversación sobre la reparación, para poder comparar el resultado propuesto con el problema original, aunque la siguiente conversación sea con otra persona."
+        "body": "Escriba una nota corta con cuatro partes: qué cambió, dónde lo notó, cuándo pasa y qué muestra la pantalla. Un ejemplo hipotético: “La sala y la recámara siguen calientes. Empezó ayer en la tarde. Sale aire, pero no he visto que baje la temperatura del cuarto. El termostato está en enfriamiento”. Eso da un buen punto de partida sin nombrar una pieza dañada. Si la siguiente duda es sobre agua o hielo, descríbala aparte, en lugar de convertir toda la nota en un diagnóstico de fuga. Después, pregunte qué observación explican los hallazgos y cuál sigue sin respuesta. Guarde esta nota para la conversación sobre la reparación, para poder comparar el resultado propuesto con el problema original, aunque la siguiente conversación sea con otra persona."
       },
       {
         "heading": "Ponga en práctica lo que aprendió.",
@@ -9279,7 +9279,7 @@
         "answer": "Tanto el poco flujo de aire como los problemas de refrigerante pueden causar hielo. Apague el enfriamiento y programe una revisión calificada. Que se derrita el hielo no identifica ni arregla la causa."
       },
       {
-        "question": "¿Si enfría poco, necesito un aire acondicionado nuevo?",
+        "question": "Si enfría poco, ¿necesito un aire acondicionado nuevo?",
         "answer": "No. Pueden influir los controles, el flujo de aire, fallas eléctricas o un problema de refrigerante. Compare lo que se encontró y el alcance de la reparación antes de decidir."
       }
     ]
@@ -9542,7 +9542,7 @@
       },
       {
         "heading": "El flujo de aire puede ser parte de un problema de calefacción",
-        "body": "La guía de Carrier sobre calentones menciona el flujo de aire restringido como una posible causa de que el equipo se apague. Un filtro tapado o una rejilla bloqueada pueden influir, pero eso no determina la causa en su casa. Si tiene un registro de cambios de filtro, compártalo. Siga las instrucciones del dueño del equipo para el cuidado normal y deje las revisiones internas a una persona calificada. Pregunte si la evaluación encontró un problema de flujo de aire, de controles u otra falla, y en qué se basa ese hallazgo. Cambiar el filtro no demuestra por sí solo que se resolvió un apagado repetido o un problema sin explicación en un cuarto."
+        "body": "La guía de Carrier sobre calentones menciona el flujo de aire restringido como una posible causa de que el equipo se apague. Un filtro tapado o una rejilla bloqueada pueden influir, pero eso no determina la causa en su casa. Si tiene un registro de cambios de filtro, compártalo. Siga las instrucciones del manual del propietario del equipo para el cuidado normal y deje las revisiones internas a una persona calificada. Pregunte si la evaluación encontró un problema de flujo de aire, de controles u otra falla, y en qué se basa ese hallazgo. Cambiar el filtro no demuestra por sí solo que se resolvió un apagado repetido o un problema sin explicación en un cuarto."
       },
       {
         "heading": "Si prende y se apaga, busque una explicación antes de reiniciarlo una y otra vez",
@@ -9644,7 +9644,7 @@
       },
       {
         "heading": "Que la opción de reparación esté lo bastante completa para compararla",
-        "body": "Pregunte qué incluye la reparación, si hay las piezas necesarias y qué términos de garantía aplican. Tenga a la vista el precio completo de la reparación, incluido el trabajo que se detalla y cualquier costo pendiente. Pregunte qué se espera que vuelva a funcionar con la reparación y si deja otro problema para una revisión aparte. Si el problema ya había regresado antes, traiga el registro de servicio si lo tiene. Un problema repetido merece una explicación, pero no establece una regla general de reemplazo. Una buena comparación dice qué resuelve cada camino, en lugar de describir la reparación solo como algo temporal o el reemplazo solo como una mejora."
+        "body": "Pregunte qué incluye la reparación, si se consiguen las piezas necesarias y qué términos de garantía aplican. Tenga a la vista el precio completo de la reparación, incluido el trabajo que se detalla y cualquier costo pendiente. Pregunte qué se espera que vuelva a funcionar con la reparación y si deja otro problema para una revisión aparte. Si el problema ya había regresado antes, traiga el registro de servicio si lo tiene. Un problema repetido merece una explicación, pero no establece una regla general de reemplazo. Una buena comparación dice qué resuelve cada camino, en lugar de describir la reparación solo como algo temporal o el reemplazo solo como una mejora."
       },
       {
         "heading": "Vea el reemplazo como un proyecto completo",
@@ -9754,7 +9754,7 @@
       },
       {
         "heading": "Compare cuánta agua caliente entrega con su hora de más uso",
-        "body": "El tamaño del tanque le dice cuánta agua puede guardar, pero no todo lo que puede entregar. La capacidad de la primera hora (first-hour rating) estima cuánta agua caliente puede dar un tanque totalmente caliente durante la primera hora. Diga a quien evalúa qué usos coinciden, como bañarse mientras se usa agua caliente para otra cosa, sin tomar esa lista como una fórmula para el tamaño. Pregunte cómo la entrega de agua caliente y el tiempo de recalentamiento del modelo propuesto se ajustan a lo que necesita su casa. La respuesta también depende de los modos de operación y de las condiciones. Un tanque más grande o una tecnología conocida no es, por sí sola, prueba de que cubrirá cada momento de mucho uso."
+        "body": "El tamaño del tanque le dice cuánta agua puede guardar, pero no todo lo que puede entregar. La capacidad de la primera hora (first-hour rating) estima cuánta agua caliente puede dar un tanque totalmente caliente durante la primera hora. Diga a quien evalúa qué usos coinciden, como bañarse mientras se usa agua caliente para otra cosa, sin tomar esa lista como una fórmula para el tamaño. Pregunte cómo el suministro de agua caliente y el tiempo de recalentamiento del modelo propuesto se ajustan a lo que necesita su casa. La respuesta también depende de los modos de operación y de las condiciones. Un tanque más grande o una tecnología conocida no es, por sí sola, prueba de que cubrirá cada momento de mucho uso."
       },
       {
         "heading": "Entienda los modos de operación",
@@ -9770,7 +9770,7 @@
       },
       {
         "heading": "Elija la siguiente conversación antes de elegir el tanque",
-        "body": "Si su equipo todavía funciona, planear con tiempo le permite comparar modelos y lo que necesita la instalación. Pregunte por la evaluación, los horarios reales y cualquier cargo, en lugar de suponer un tiempo de pedido igual para todos. Revise cualquier programa posible con su cuenta de la compañía de luz y gas, el equipo exacto, el instalador y las reglas vigentes. Tenga a la vista el precio completo del proyecto hasta que se confirme un beneficio. Para una solicitud, comparta su dirección, el equipo actual si lo sabe, su problema con el agua caliente y sus necesidades de fechas. Confirme que podemos hacer el trabajo y que damos servicio en su zona antes de programar una visita. Enviar una solicitud no es tener una cita. El primer resultado correcto puede ser una revisión clara de si le conviene, no una compra."
+        "body": "Si su equipo todavía funciona, planear con anticipación puede darle tiempo para comparar modelos y lo que necesita la instalación. Pregunte por la evaluación, los horarios reales y cualquier cargo, en lugar de suponer un tiempo de pedido igual para todos. Revise cualquier programa posible con su cuenta de la compañía de luz y gas, el equipo exacto, el instalador y las reglas vigentes. Tenga a la vista el precio completo del proyecto hasta que se confirme un beneficio. Para una solicitud, comparta su dirección, el equipo actual si lo sabe, su problema con el agua caliente y sus necesidades de fechas. Confirme que podemos hacer el trabajo y que damos servicio en su zona antes de programar una visita. Enviar una solicitud no es tener una cita. El primer resultado correcto puede ser una revisión clara de si le conviene, no una compra."
       },
       {
         "heading": "Tome en cuenta el acceso para mantenimiento al elegir el lugar",
@@ -10092,7 +10092,7 @@
       },
       {
         "heading": "Aclare la opción de reparación",
-        "body": "Pregunte exactamente qué incluye la reparación propuesta y qué se espera que vuelva a funcionar. ¿Qué pieza o problema se está atendiendo? ¿Hay las piezas necesarias? ¿Hace falta revisar más antes de saber el precio completo? Revise la garantía real del equipo y los términos de la reparación propuesta, en lugar de suponer que cubren todas las piezas o cualquier visita de regreso. Guarde esas preguntas con el alcance de la reparación por escrito. Si el problema ya pasó antes, comparta el registro de servicio anterior si lo tiene. Un problema que se repite merece una explicación, pero el número de visitas por sí solo no le dice si reparar o reemplazar es la decisión correcta."
+        "body": "Pregunte exactamente qué incluye la reparación propuesta y qué se espera que vuelva a funcionar. ¿Qué pieza o problema se está atendiendo? ¿Se consiguen las piezas necesarias? ¿Hace falta revisar más antes de saber el precio completo? Revise la garantía real del equipo y los términos de la reparación propuesta, en lugar de suponer que cubren todas las piezas o cualquier visita de regreso. Guarde esas preguntas con el alcance de la reparación por escrito. Si el problema ya pasó antes, comparta el registro de servicio anterior si lo tiene. Un problema que se repite merece una explicación, pero el número de visitas por sí solo no le dice si reparar o reemplazar es la decisión correcta."
       },
       {
         "heading": "El tipo de refrigerante es un factor, no una orden de reemplazo",
@@ -10202,7 +10202,7 @@
       },
       {
         "heading": "Distinga el síntoma de la causa",
-        "body": "Que un calentador dé menos agua caliente no significa automáticamente que el tanque falló. En algunos tanques eléctricos con dos resistencias, una resistencia dañada puede reducir el agua caliente disponible. Los controles, el gas o la electricidad y cuánta agua caliente se usa en la casa también pueden influir. Pregunte qué revisiones confirman el problema en su modelo. Deje el trabajo eléctrico interno, del quemador y del gas a una persona calificada. No cambie ajustes ni abra el equipo para probar una suposición. Un buen hallazgo explica qué se revisó, qué se encontró y por qué el trabajo propuesto atiende el síntoma reportado."
+        "body": "Que un calentador dé menos agua caliente no significa automáticamente que el tanque falló. En algunos tanques eléctricos con dos resistencias, una resistencia dañada puede reducir el agua caliente disponible. Los controles, el combustible o la electricidad y cuánta agua caliente se usa en la casa también pueden influir. Pregunte qué revisiones confirman el problema en su modelo. Deje el trabajo eléctrico interno, del quemador y del gas a una persona calificada. No cambie ajustes ni abra el equipo para probar una suposición. Un buen hallazgo explica qué se revisó, qué se encontró y por qué el trabajo propuesto atiende el síntoma reportado."
       },
       {
         "heading": "Una zona mojada necesita su propia explicación",
@@ -10281,8 +10281,8 @@
     ],
     "faqs": [
       {
-        "question": "¿Si no tengo agua caliente, necesito un tanque nuevo?",
-        "answer": "No necesariamente. Pueden influir los controles, el gas o la electricidad, las piezas de calentamiento y cuánta agua caliente se usa. Una evaluación calificada debe establecer la causa."
+        "question": "Si no tengo agua caliente, ¿necesito un tanque nuevo?",
+        "answer": "No necesariamente. Pueden influir los controles, el combustible o la electricidad, las piezas de calentamiento y cuánta agua caliente se usa. Una evaluación calificada debe establecer la causa."
       },
       {
         "question": "¿Toda fuga del calentador de agua significa que el tanque falló?",
@@ -10328,7 +10328,7 @@
       },
       {
         "heading": "Compare el razonamiento detrás de cada recomendación.",
-        "body": "Dos propuestas pueden recomendar equipos distintos. Empiece por pedir a cada contratista que explique los datos que usó, el equipo elegido y el trabajo incluido. Guarde una copia del cálculo o del resumen que acepten darle. Pregunte por cualquier diferencia en cómo se tomaron en cuenta los cuartos, los cambios planeados en la casa o los ductos actuales. Un precio más bajo y un modelo más grande son comparaciones incompletas sin ese contexto. Si una explicación no es clara, pida que se la den con palabras sencillas. Puede detener la decisión mientras se resuelve una duda, en lugar de elegir solo por números de modelo. Asegúrese de que las dos propuestas busquen el mismo resultado."
+        "body": "Dos propuestas pueden recomendar equipos distintos. Empiece por pedir a cada contratista que explique los datos que usó, el equipo elegido y el trabajo incluido. Guarde una copia del cálculo o del resumen que acepten darle. Pregunte por cualquier diferencia en cómo se tomaron en cuenta los cuartos, los cambios planeados en la casa o los ductos actuales. Un precio más bajo y un modelo más grande son comparaciones incompletas sin ese contexto. Si una explicación no es clara, pida que se la den con palabras sencillas. Puede esperar para decidir mientras se resuelve una duda, en lugar de elegir solo por números de modelo. Asegúrese de que las dos propuestas busquen el mismo resultado."
       },
       {
         "heading": "Separe el cálculo de la cotización.",

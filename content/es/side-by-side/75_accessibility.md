@@ -16,8 +16,8 @@ Meta description ES: Accesibilidad: si una página o un control del sitio es dif
 | CTA | Request service | Solicite servicio | |
 | Section 1 heading | Tell us where you got stuck | Díganos dónde tuvo problemas | |
 | Section 1 body | Share the page address and what you were trying to do. Your browser or device can help explain the problem, if you know it. | Comparta la dirección de la página y lo que estaba tratando de hacer. Si sabe qué navegador o dispositivo usa, eso puede ayudar a explicar el problema. | |
-| Section 2 heading | Another way to ask about service | Otra forma de pedir servicio | |
-| Section 2 body | If you cannot use the online scheduler, call (970) 287-1673 to ask about service. This website does not claim accessibility certification or that every feature works for every visitor. | Si no puede usar el programador en línea, llame al (970) 287-1673 para pedir servicio. Este sitio web no afirma tener una certificación de accesibilidad ni que todas sus funciones sirvan para todos los visitantes. | |
+| Section 2 heading | Another way to ask about service | Otra forma de preguntar por el servicio | |
+| Section 2 body | If you cannot use the online scheduler, call (970) 287-1673 to ask about service. This website does not claim accessibility certification or that every feature works for every visitor. | Si no puede usar el programador en línea, llame al (970) 287-1673 para preguntar por el servicio. Este sitio web no afirma tener una certificación de accesibilidad ni que todas sus funciones sirvan para todos los visitantes. | |
 | Section 3 heading | Related information | Información relacionada | |
 | Section 3 link 1 | `/contact/` | Contacto | |
 | Section 3 link 2 | `/privacy-policy/` | Política de privacidad | |

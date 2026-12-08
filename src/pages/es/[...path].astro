@@ -28,7 +28,7 @@ const localArea=page.local?esByPageId(page.local.areaPageId):null;
 const answers=esPages.filter((p:any)=>p.kind==='answer');
 const categoryIds=Object.keys(answerCategoryProfiles);
 const categoryAnswers=(id:string)=>answers.filter((a:any)=>(answerCategoryProfiles as any)[id].topics.includes(a.topicId));
-const listFor=page.pageId==='ST-012'?categoryIds.map(id=>({heading:esByPageId(id)?.eyebrow||esByPageId(id)?.title,href:esByPageId(id)?.esRoute,items:categoryAnswers(id)})).filter(g=>g.items.length):categoryIds.includes(page.pageId)?[{heading:'Preguntas en esta categoría',items:categoryAnswers(page.pageId)}]:page.pageId==='ST-013'?[{heading:'Artículos',items:esPages.filter((p:any)=>p.enRoute.startsWith('/blog/')&&p.enRoute!=='/blog/')}]:[];
+const listFor=page.pageId==='ST-012'?categoryIds.map(id=>({heading:esByPageId(id)?.eyebrow||esByPageId(id)?.title,href:esByPageId(id)?.esRoute,items:categoryAnswers(id)})).filter(g=>g.items.length):categoryIds.includes(page.pageId)?[{heading:'Preguntas en esta categoría',items:categoryAnswers(page.pageId)}]:page.pageId==='ST-013'?[{heading:'Encuentre un buen punto de partida.',cards:true,items:esPages.filter((p:any)=>p.enRoute.startsWith('/blog/')&&p.enRoute!=='/blog/')}]:[];
 const ctaLabel=isSchedule?`Llame al ${phone}`:page.cta;
 ---
 <BaseEs page={page}>
@@ -42,6 +42,7 @@ const ctaLabel=isSchedule?`Llame al ${phone}`:page.cta;
 <p class="lede">{page.summary}</p>
 {ctaLabel&&<div class="actions"><a class="button" href={ctaHref}>{isSchedule&&<ServiceIcon name="phone"/>}{ctaLabel}{!isSchedule&&<span aria-hidden="true"> ↗</span>}</a>{!isSchedule&&<a class="button outline" href={phoneHref}><ServiceIcon name="phone"/>Llame al {phone}</a>}</div>}
 <p class="small-copy">{spanishPhoneNote}</p>
+{(page.pageId==='ST-059'||page.local?.servicePageId==='ST-059')&&<aside class="es-safety" aria-label="Seguridad primero"><p><strong>¿Huele a gas?</strong> Salga de la casa. Desde un lugar seguro, llame al 911 y a su compañía de gas. No use interruptores ni intente volver a encender el calentón.</p><p><strong>¿Sospecha monóxido de carbono?</strong> Salga al aire libre y llame al 911.</p><p><strong>¿Humo o peligro inmediato?</strong> Salga y llame al 911 desde un lugar seguro. No espere una visita de calefacción y aire acondicionado.</p></aside>}
 </div>
 {hero&&<figure class="polaroid es-photo" style="--tilt:-2deg"><img src={hero.src} srcset={hero.srcset} sizes="(max-width: 767px) calc(100vw - 72px), (max-width: 1100px) 45vw, 560px" width={hero.width} height={hero.height} loading="eager" fetchpriority="high" decoding="async" alt=""/></figure>}
 </div></div></section>
@@ -63,6 +64,7 @@ const ctaLabel=isSchedule?`Llame al ${phone}`:page.cta;
 <div class="es-booking-card"><h2>Programe en línea</h2><p>El programador en línea está en inglés. Si prefiere, puede usarlo para enviar su dirección y lo que nota; la oficina se comunicará con usted.</p><a class="button outline" href="/schedule-service/" hreflang="en">Abrir el programador (en inglés) ↗</a></div>
 </div></section>}
 
+{page.pageId==='ST-013'&&listFor.length>0&&<section class="section es-list"><div class="wrap">{listFor.map(group=><div class="es-list-group"><h2>{group.href?<a href={group.href}>{group.heading}</a>:group.heading}</h2>{group.cards?<><p class="es-list-count">{group.items.length} guías</p><div class="es-cards">{group.items.map((item:any)=><article class="es-card"><p class="es-card-kicker">Guía para su hogar</p><h3><a href={item.esRoute}>{item.title}</a></h3>{item.summary&&<p>{item.summary}</p>}<a class="es-card-link" href={item.esRoute}>Lea la guía ↗</a></article>)}</div></>:<ul>{group.items.map((item:any)=><li><a href={item.esRoute}>{item.title}</a></li>)}</ul>}</div>)}</div></section>}
 {page.sections.length>0&&<section class:list={['section','es-sections',{'es-home-grid':isHome}]}><div class="wrap">
 {page.sections.map((section:{heading:string;body:string;points?:{title:string;body:string}[];links?:{enRoute:string;label:string}[]},index:number)=><div class="es-section" data-reveal>
 <span class="es-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
@@ -73,7 +75,7 @@ const ctaLabel=isSchedule?`Llame al ${phone}`:page.cta;
 </div>)}
 </div></section>}
 
-{listFor.length>0&&<section class="section es-list"><div class="wrap">{listFor.map(group=><div class="es-list-group"><h2>{group.href?<a href={group.href}>{group.heading}</a>:group.heading}</h2><ul>{group.items.map((item:any)=><li><a href={item.esRoute}>{item.title}</a></li>)}</ul></div>)}</div></section>}
+{page.pageId!=='ST-013'&&listFor.length>0&&<section class="section es-list"><div class="wrap">{listFor.map(group=><div class="es-list-group"><h2>{group.href?<a href={group.href}>{group.heading}</a>:group.heading}</h2>{group.cards?<><p class="es-list-count">{group.items.length} guías</p><div class="es-cards">{group.items.map((item:any)=><article class="es-card"><p class="es-card-kicker">Guía para su hogar</p><h3><a href={item.esRoute}>{item.title}</a></h3>{item.summary&&<p>{item.summary}</p>}<a class="es-card-link" href={item.esRoute}>Lea la guía ↗</a></article>)}</div></>:<ul>{group.items.map((item:any)=><li><a href={item.esRoute}>{item.title}</a></li>)}</ul>}</div>)}</div></section>}
 
 {isHome&&<section class="section es-services"><div class="wrap"><h2>Servicios en español</h2><div class="es-service-links">{esServiceLinks.map(id=><a class="link-card" href={esByPageId(id)!.esRoute}><strong>{esByPageId(id)!.title}</strong><span aria-hidden="true">↗</span></a>)}</div></div></section>}
 
@@ -85,7 +87,7 @@ const ctaLabel=isSchedule?`Llame al ${phone}`:page.cta;
 </article>}
 </BaseEs>
 <style>
-.es-list .wrap{max-width:960px}.es-list-group{padding:20px 0;border-top:1px solid #bbc5be}.es-list-group h2{font-size:clamp(24px,2.2vw,30px);margin:0 0 12px}.es-list-group ul{padding-left:20px;display:grid;gap:8px;margin:0}
+.es-list .wrap{max-width:960px}.es-list-group{padding:20px 0;border-top:1px solid #bbc5be}.es-list-group h2{font-size:clamp(24px,2.2vw,30px);margin:0 0 12px}.es-list-group ul{padding-left:20px;display:grid;gap:8px;margin:0}.es-list-count{margin:0 0 16px;font-weight:700}.es-safety{margin-top:20px;padding:16px 18px;border-left:4px solid #b3261e;background:#fff4f2;border-radius:4px}.es-safety p{margin:0 0 6px}.es-safety p:last-child{margin:0}.es-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}.es-card{border:1px solid #bbc5be;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px;background:#fff}.es-card h3{margin:0;font-size:20px;line-height:1.3}.es-card p{margin:0}.es-card-kicker{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.es-card-link{margin-top:auto;font-weight:700}
 .es-eyebrow{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:0 0 12px}
 .es-opening{display:grid;gap:48px;align-items:center}
 .es-opening-photo{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}

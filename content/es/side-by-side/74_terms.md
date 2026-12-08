@@ -12,7 +12,7 @@ Meta description ES: Términos de uso del sitio: citas, precios, programas y men
 |---|---|---|---|
 | Eyebrow | Website information | Información del sitio | |
 | H1 / title | Using this website. | El uso de este sitio web. | |
-| Summary | Use these pages to learn about heating and cooling and to ask about service. A request is not a confirmed appointment. | Use estas páginas para informarse sobre calefacción y aire acondicionado y para pedir servicio. Una solicitud no es una cita confirmada. | |
+| Summary | Use these pages to learn about heating and cooling and to ask about service. A request is not a confirmed appointment. | Use estas páginas para informarse sobre calefacción y aire acondicionado y para preguntar por el servicio. Una solicitud no es una cita confirmada. | |
 | CTA | Request service | Solicite servicio | |
 | Section 1 heading | Equipment information | Información sobre equipos | |
 | Section 1 body | The equipment answers are general information. Follow your equipment instructions and get qualified help for a problem at your home. A website answer cannot diagnose your equipment. | Las respuestas sobre equipos son información general. Siga las instrucciones de su equipo y busque ayuda calificada si tiene un problema en su casa. Una respuesta en el sitio web no puede diagnosticar su equipo. | |

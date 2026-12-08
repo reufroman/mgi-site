@@ -17,7 +17,7 @@ Meta description ES: Preguntas sobre enfriamiento, mantenimiento, cómo elegir e
 | Section 1 heading | Start with your question. | Empiece por su pregunta. |  |
 | Section 1 body | Choose the question closest to yours. Read the full answer for the details and next steps. | Elija la pregunta que más se parezca a la suya. Lea la respuesta completa para ver los detalles y los siguientes pasos. | The grouped answer list follows this section (code). |
 | Section 1 link 1 | `/answers/` | Ver todos los temas de equipos | English label: "Browse all equipment topics". |
-| Section 2 heading | When your question needs a closer look. | Cuando su pregunta necesita una revisión más de cerca. |  |
+| Section 2 heading | When your question needs a closer look. | Cuando su pregunta necesita una revisión más a fondo. |  |
 | Section 2 body | An answer can help you prepare. For a concern about your own equipment, explore the service and what to share before requesting a visit. | Una respuesta le ayuda a prepararse. Si le preocupa su propio equipo, conozca el servicio y qué compartir antes de solicitar una visita. |  |
 | Section 2 link 1 | `/services/air-conditioning/` | Conozca los servicios de aire acondicionado | English label: "Explore air conditioning services". |
 | Section 3 heading | More homeowner answers | Más respuestas para su hogar |  |
@@ -39,7 +39,7 @@ Meta description ES: Preguntas sobre enfriamiento, mantenimiento, cómo elegir e
   - Controls and operation = Controles y funcionamiento
   - Repair versus replacement = Reparar o reemplazar
   - Costs, quotes and choosing help = Costos, cotizaciones y cómo elegir ayuda
-  - Comfort and hot-water delivery = Comodidad y entrega de agua caliente
+  - Comfort and hot-water delivery = Comodidad y suministro de agua caliente
   - Design, installation and home fit = Diseño, instalación y adaptación a su casa
   - Incentives, permits and warranties = Incentivos, permisos y garantías
   - Care and maintenance = Cuidado y mantenimiento
