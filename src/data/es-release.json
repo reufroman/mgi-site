@@ -1,7 +1,7 @@
 {
-  "note": "Spanish-only release authorization. Empty until Reu authorizes the exact Spanish output (after the Dec 3 language edits). Fill authorizedBy, authorizedAt, evidence (where Reu said go) and esOutputSha256 from `node scripts/es-release.mjs hash`.",
-  "authorizedBy": null,
-  "authorizedAt": null,
-  "evidence": null,
-  "esOutputSha256": null
+  "note": "Spanish-only release authorization, bound to the exact Spanish output hash below.",
+  "authorizedBy": "Reu",
+  "authorizedAt": "2026-12-08T21:54:33Z",
+  "evidence": "Reu in project chat, 2026-12-08 21:54 UTC: \"Go and publish\" (reply to the Dec 8 release request for build bf91f432...c171, 741 pages; package /mnt/project-files/spanish-site/release-20261208/)",
+  "esOutputSha256": "bf91f432cb534027adbe1a539343faf59599d9d02f454330a75ddc68b896c171"
 }
