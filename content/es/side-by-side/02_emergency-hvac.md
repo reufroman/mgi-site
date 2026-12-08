@@ -57,7 +57,7 @@ Meta description ES: ¿No calienta o no enfría? Primero la seguridad. Ayuda urg
 | Section 6 heading | Call. We’ll take it from here. | Llame. Nosotros nos encargamos. | |
 | Section 6 body | We’ll explain the problem and the price, then help you get back to the moments that make a home. | Le explicamos el problema y el precio, y le ayudamos a volver a los momentos que hacen un hogar. | |
 | Section 6 point 1 title | Call us. | Llámenos. | |
-| Section 6 point 1 | We’ll send someone right away. Tell us your address and what stopped working. | Díganos su dirección y qué dejó de funcionar. | HOLD: the live English says "We’ll send someone right away" next to an internal note asking MGI to confirm immediate dispatch. Spanish leaves that promise out until MGI confirms it. |
+| Section 6 point 1 | We’ll send someone right away. Tell us your address and what stopped working. | Enviaremos a alguien de inmediato. Díganos su dirección y qué dejó de funcionar. | Dec 8: live English now publishes this promise with no review note, so Spanish matches it (English is source of truth). |
 | Section 6 point 2 title | See the problem and the price. | Vea el problema y el precio. | |
 | Section 6 point 2 | We’ll show you the problem and give you an estimate for the fix. You approve the work before we begin. | Le mostramos el problema y le damos un estimado del arreglo. Usted aprueba el trabajo antes de que empecemos. | |
 | Section 6 point 3 title | Enjoy your home again. | Disfrute su casa otra vez. | |

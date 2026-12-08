@@ -138,7 +138,7 @@
         "points": [
           {
             "title": "Llámenos.",
-            "body": "Díganos su dirección y qué dejó de funcionar."
+            "body": "Enviaremos a alguien de inmediato. Díganos su dirección y qué dejó de funcionar."
           },
           {
             "title": "Vea el problema y el precio.",
@@ -1230,15 +1230,15 @@
     "esRoute": "/es/ofertas/",
     "schema": "WebPage",
     "metaTitle": "Ofertas de temporada: reembolsos y financiamiento",
-    "metaDescription": "Mantenimiento del calentón por {{tuneUp}}, {{humidifier}} de descuento en un humidificador, reembolsos y financiamiento. Ofertas válidas hasta el {{offerEnd}}.",
-    "eyebrow": "Ofertas de temporada hasta el {{offerEnd}}",
-    "title": "Hasta {{rebateTotal}} en reembolsos + financiamiento al 0% por 72 meses",
-    "summary": "Carrier Cool Cash tenía fecha límite de compra el {{coolCashBuyBy}} y no está incluido en el total anunciado. Sujeto a aprobación de crédito. Se requieren pagos mensuales iguales. Consulte el contrato de la tarjeta de crédito de Wells Fargo (en inglés).",
-    "answer": "7 ofertas. Todas terminan el {{offerEnd}}. Llame o solicite servicio para la oferta que le interesa. La oficina confirma los detalles para su casa.",
+    "metaDescription": "Mantenimiento del calentón por {{tuneUp}}, {{humidifier}} de descuento en un humidificador, reembolsos y opciones de financiamiento. MGI Heating and Air.",
+    "eyebrow": "Ofertas de temporada",
+    "title": "Hasta {{rebateTotal}} en reembolsos para un equipo que califique",
+    "summary": "Carrier Cool Cash tenía fecha límite de compra el {{coolCashBuyBy}} y no está incluido en el total anunciado. El financiamiento está sujeto a aprobación de crédito. Pregunte a MGI por los planes y términos disponibles.",
+    "answer": "Conozca las ofertas y las opciones de financiamiento actuales. Llame o solicite servicio para la oferta que le interesa. La oficina confirma los detalles para su casa.",
     "cta": "Solicite servicio",
     "sections": [
       {
-        "heading": "7 ofertas hasta el {{offerEnd}}",
+        "heading": "Ofertas y opciones de financiamiento",
         "body": "",
         "points": [
           {
@@ -1250,12 +1250,12 @@
             "body": "{{humidifier}} de descuento en un humidificador instalado. Uno por cliente. Se puede combinar con la oferta de mantenimiento del calentón por {{tuneUp}}. La oferta es válida hasta el {{offerEnd}}."
           },
           {
-            "title": "0% APR (tasa de porcentaje anual) por 72 meses, con pagos iguales y crédito aprobado.",
-            "body": "El financiamiento de Carrier es de 0% APR por 72 meses, con pagos mensuales iguales y crédito aprobado. Es el plan {{financePlan}} de Wells Fargo. Sujeto a aprobación de crédito. Se requieren pagos mensuales iguales. Consulte el contrato de la tarjeta de crédito de Wells Fargo (en inglés)."
+            "title": "Pregunte por las opciones de financiamiento.",
+            "body": "Pregunte a MGI qué planes de financiamiento hay para su proyecto. El financiamiento está sujeto a aprobación de crédito."
           },
           {
             "title": "Hasta {{rebateTotal}} en reembolsos para un equipo nuevo que califique.",
-            "body": "Sumamos todos los reembolsos para los que califica su casa: la compañía de luz, la compañía de gas, Carrier y el crédito de Colorado para bombas de calor. Un sistema de doble combustible (dual-fuel) en Windsor puede llegar a {{rebateTotal}}."
+            "body": "Sumamos todos los reembolsos para los que califica su casa: la compañía de luz, la compañía de gas y el crédito de Colorado para bombas de calor. Un sistema de doble combustible (dual-fuel) en Windsor puede llegar a {{rebateTotal}}."
           },
           {
             "title": "El primer año del Plan VIP incluido con cualquier equipo nuevo.",
@@ -1272,12 +1272,12 @@
         ]
       },
       {
-        "heading": "Si va a comprar un equipo nuevo: 0% APR por 72 meses y hasta {{rebateTotal}} en reembolsos",
+        "heading": "Si va a comprar un equipo nuevo: opciones de financiamiento y hasta {{rebateTotal}} en reembolsos",
         "body": "El plazo de financiamiento y los reembolsos son cosas separadas. Una casa puede calificar para uno, para ambos o para ninguno.",
         "points": [
           {
-            "title": "0% APR por 72 meses a través de Wells Fargo, con crédito aprobado.",
-            "body": "72 meses con pagos mensuales iguales y crédito aprobado. Plan {{financePlan}} de Wells Fargo. Sujeto a aprobación de crédito. Se requieren pagos mensuales iguales. Consulte el contrato de la tarjeta de crédito de Wells Fargo (en inglés). Wells Fargo es una marca registrada de Wells Fargo & Company."
+            "title": "Pregunte por el financiamiento para su proyecto.",
+            "body": "Pregunte a MGI por los planes disponibles para su proyecto. El financiamiento está sujeto a aprobación de crédito. Pregunte a MGI por los planes y términos disponibles. El prestamista decide la aprobación y los términos que le ofrece."
           },
           {
             "title": "Hasta {{rebateTotal}} en reembolsos para un sistema de doble combustible en Windsor.",
@@ -1329,7 +1329,7 @@
         "points": [
           {
             "title": "",
-            "body": "Las ofertas son válidas hasta el {{offerEnd}}."
+            "body": "Las fechas de vencimiento de las ofertas varían. Pregunte a MGI cuáles siguen disponibles."
           },
           {
             "title": "",
@@ -1341,7 +1341,7 @@
           },
           {
             "title": "",
-            "body": "El financiamiento de Carrier es el plan {{financePlan}} de Wells Fargo: 0% APR por 72 meses con pagos mensuales iguales. Sujeto a aprobación de crédito. Se requieren pagos mensuales iguales. Consulte el contrato de la tarjeta de crédito de Wells Fargo (en inglés). Wells Fargo es una marca registrada de Wells Fargo & Company."
+            "body": "El financiamiento está sujeto a aprobación de crédito. Pregunte a MGI por los planes y términos disponibles."
           },
           {
             "title": "",
@@ -8112,6 +8112,707 @@
       {
         "question": "¿Por dónde empiezo si no sé qué está fallando?",
         "answer": "Elija el equipo con el que necesita ayuda o cuéntenos lo que nota al solicitar servicio. No necesita saber qué pieza falló."
+      }
+    ]
+  },
+  {
+    "pageId": "MIGRATION-FAQ",
+    "enRoute": "/about/faqs/",
+    "esRoute": "/es/nosotros/preguntas-frecuentes/",
+    "schema": "WebPage",
+    "metaTitle": "Preguntas frecuentes: MGI Heating and Air",
+    "metaDescription": "Preguntas frecuentes sobre solicitudes de servicio, citas, precios, financiamiento y reembolsos. Llame al {{phone}}.",
+    "eyebrow": "Información del sitio",
+    "title": "Preguntas sobre cómo trabajar con MGI.",
+    "summary": "Empiece aquí para saber cómo solicitar servicio, cómo funcionan las citas y dónde encontrar ayuda.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Información relacionada",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/contact/",
+            "label": "Contacto"
+          },
+          {
+            "enRoute": "/privacy-policy/",
+            "label": "Política de privacidad"
+          },
+          {
+            "enRoute": "/terms/",
+            "label": "Términos de uso"
+          },
+          {
+            "enRoute": "/accessibility/",
+            "label": "Accesibilidad"
+          },
+          {
+            "enRoute": "/privacy-choices/",
+            "label": "Opciones de privacidad"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Cómo solicito servicio?",
+        "answer": "Abra Solicite servicio para usar el programador en línea de ServiceTitan, o llame a MGI al {{phone}}. Tenga a la mano su dirección y el problema principal."
+      },
+      {
+        "question": "¿Mi solicitud ya es una cita confirmada?",
+        "answer": "No. El programador indica que la cita queda pendiente de confirmación. Revise los detalles de la visita con MGI antes de dar una hora por confirmada."
+      },
+      {
+        "question": "¿MGI da servicio en mi dirección?",
+        "answer": "Comuníquese con MGI para confirmar si damos servicio en su dirección y la disponibilidad actual. La página de un pueblo o ciudad no confirma una cita ni la disponibilidad en todas las direcciones."
+      },
+      {
+        "question": "¿Dónde encuentro respuestas sobre mi equipo?",
+        "answer": "Visite la sección Ayuda para su hogar (Homeowner help) para ver guías de calefacción, aire acondicionado y agua caliente. Las guías explican preguntas comunes. No reemplazan la revisión de su equipo por un técnico calificado."
+      },
+      {
+        "question": "¿Cómo consulto precios, financiamiento o reembolsos?",
+        "answer": "Pregunte a MGI por el trabajo y su precio. Si califica para financiamiento o reembolsos depende de las reglas actuales de cada programa y de su proyecto. Confirme los términos antes de contar con un beneficio."
+      }
+    ]
+  },
+  {
+    "pageId": "ST-011",
+    "enRoute": "/new-homeowners/",
+    "esRoute": "/es/casa-nueva/",
+    "schema": "WebPage",
+    "metaTitle": "Guía de calefacción y aire para su casa nueva",
+    "metaDescription": "Casa nueva: conozca su calentón, aire acondicionado y calentador de agua antes de decidir. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Guía de calefacción y aire para dueños de casa nueva",
+    "title": "Un buen comienzo, sin complicaciones, en su casa nueva.",
+    "summary": "Ubique los controles, la información de sus equipos y los registros de mantenimiento antes de tomar una decisión grande sobre un equipo.",
+    "cta": "Pregunte por su casa",
+    "sections": [
+      {
+        "heading": "Conozca los equipos de su casa.",
+        "body": "Identifique el calentón (furnace) o la bomba de calor, el equipo de aire acondicionado, el calentador de agua y el termostato. Una foto de la etiqueta y el manual que ya tiene pueden ayudar. No abra los paneles internos. No necesita el número de modelo para hacer una pregunta. Empiece con lo que sabe.",
+        "points": [
+          {
+            "title": "Calefacción.",
+            "body": "Un calentón o una bomba de calor calienta la casa. Busque el nombre en una etiqueta que pueda ver sin abrir nada."
+          },
+          {
+            "title": "Aire acondicionado.",
+            "body": "Su casa puede tener aire acondicionado o una bomba de calor. Anote qué cuartos enfría y lo que nota."
+          },
+          {
+            "title": "Controles y agua caliente.",
+            "body": "Busque las instrucciones del termostato y la información del calentador de agua. Guárdelas con los papeles de su casa."
+          }
+        ]
+      },
+      {
+        "heading": "Tenga los datos útiles en un solo lugar.",
+        "body": "Junte las fechas de instalación, las reparaciones anteriores y la información de la garantía del fabricante, si las tiene. Los papeles del vendedor y la edad del equipo no comprueban en qué estado está hoy.",
+        "points": [
+          {
+            "title": "Lo que sabe.",
+            "body": "Fechas de instalación, manuales, facturas de reparaciones anteriores y papeles de garantía que tenga."
+          },
+          {
+            "title": "Lo que no sabe.",
+            "body": "Fechas o registros que faltan. Déjelos como desconocidos hasta que tenga pruebas."
+          },
+          {
+            "title": "Lo que nota.",
+            "body": "Qué cuarto tiene el problema, cuándo pasa y cualquier mensaje que ya se vea en la pantalla."
+          },
+          {
+            "title": "¿No tiene registros? Aun así puede empezar.",
+            "body": "Dígale a MGI qué tiene y qué le falta. Pregunte qué datos ayudarían con su pregunta."
+          }
+        ]
+      },
+      {
+        "heading": "Su lista de los primeros días para la calefacción y el aire.",
+        "body": "Unos pasos sencillos pueden convertir información suelta en un registro útil de su casa. Marque lo que ya hizo y lleve a MGI las preguntas pendientes. Use esta lista a su ritmo. Las marcas se quedan en esta página mientras está abierta y no se envían a MGI. Guarde una copia de sus notas con los papeles de su casa.",
+        "points": [
+          {
+            "title": "Encuentre su punto de partida.",
+            "body": "Busque las instrucciones del termostato y anote el horario que tiene programado."
+          },
+          {
+            "title": "",
+            "body": "Anote los equipos de calefacción, aire acondicionado y agua caliente que pueda identificar."
+          },
+          {
+            "title": "",
+            "body": "Tome fotos de las etiquetas de los equipos que se puedan leer, sin abrir los paneles internos."
+          },
+          {
+            "title": "Junte lo que tiene.",
+            "body": "Guarde los manuales, los papeles de instalación y la información de garantía en una sola carpeta."
+          },
+          {
+            "title": "",
+            "body": "Agregue los registros de servicio que le dejó el vendedor. Marque como desconocido el historial que falte."
+          },
+          {
+            "title": "",
+            "body": "Anote el tamaño del filtro y lo que diga el manual del equipo sobre cuándo cambiarlo."
+          },
+          {
+            "title": "Haga un plan sencillo de mantenimiento.",
+            "body": "Anote ruidos raros, diferencias de temperatura entre cuartos o mensajes en la pantalla."
+          },
+          {
+            "title": "",
+            "body": "Haga una lista de las preguntas que quiere hacer sobre cómo funciona el equipo, su mantenimiento o un problema actual."
+          },
+          {
+            "title": "",
+            "body": "Elija el siguiente paso: una pregunta de reparación, el mantenimiento de rutina o aprender más."
+          },
+          {
+            "title": "Ya tiene un punto de partida. Ahora ponga el mantenimiento en el calendario.",
+            "body": "Su siguiente paso, el mantenimiento continuo: el Plan VIP (VIP Comfort Club) de MGI reúne el mantenimiento del calentón y del aire acondicionado en una sola membresía, con beneficios para miembros y opciones de pago. Vea las listas detalladas de cada visita, compare el plan y decida si le conviene a su casa. Conozca qué equipos cubre y los términos actuales antes de inscribirse."
+          }
+        ],
+        "links": [
+          {
+            "enRoute": "/vip-membership/",
+            "label": "Conozca el Plan VIP y vea qué incluye el mantenimiento"
+          }
+        ]
+      },
+      {
+        "heading": "Elija el primer paso útil.",
+        "body": "Empiece con un problema que tenga ahora, un control que no conoce o una pregunta de mantenimiento. Pregunte qué necesita atención ahora y qué se puede planear para después. Que la casa cambie de dueño no significa que haya que reemplazar los equipos.",
+        "points": [
+          {
+            "title": "Un problema ahora.",
+            "body": "Empiece por lo que dejó de funcionar. Cuéntenos el síntoma y pregunte por una visita de reparación."
+          },
+          {
+            "title": "Una pregunta de mantenimiento.",
+            "body": "Pregunte qué cubre una visita de mantenimiento para los equipos de su casa."
+          },
+          {
+            "title": "Una decisión para después.",
+            "body": "Entienda lo que se encontró antes de comparar una reparación con un reemplazo."
+          },
+          {
+            "title": "¿Necesita ayuda urgente?",
+            "body": "Si se descompone la calefacción o el aire acondicionado, use la página de servicio urgente para encontrar el siguiente paso correcto. Si hay un peligro inmediato, no espere la visita de un técnico."
+          }
+        ],
+        "links": [
+          {
+            "enRoute": "/services/",
+            "label": "Servicios de reparación"
+          },
+          {
+            "enRoute": "/services/hvac-maintenance/",
+            "label": "Mantenimiento"
+          },
+          {
+            "enRoute": "/answers/",
+            "label": "Respuestas para su hogar"
+          },
+          {
+            "enRoute": "/services/emergency-hvac-service/",
+            "label": "Servicio de emergencia"
+          }
+        ]
+      },
+      {
+        "heading": "Aproveche su próxima conversación.",
+        "body": "Una lista corta de preguntas le ayuda a entender lo que se encontró y a decidir qué sigue.",
+        "points": [
+          {
+            "title": "Explique lo que nota.",
+            "body": "Comparta el equipo, el problema y los registros que tenga. El historial que falte puede quedar como desconocido."
+          },
+          {
+            "title": "Aclare el alcance.",
+            "body": "Pregunte qué cubre la visita, cuánto cuesta y qué detalles de la cita necesita confirmar la oficina."
+          },
+          {
+            "title": "Entienda lo que se encontró.",
+            "body": "Pregunte qué se revisó, qué se encontró y qué no se pudo evaluar."
+          },
+          {
+            "title": "Elija su siguiente paso.",
+            "body": "Separe el trabajo que se necesita ahora de lo que puede planear para después. Pida el alcance y el precio antes de aprobar trabajo adicional."
+          }
+        ]
+      },
+      {
+        "heading": "Haga que la casa se sienta como su hogar.",
+        "body": "Empiece con una pregunta clara sobre su calefacción y aire acondicionado, y luego vuelva a los momentos que está viviendo aquí.",
+        "points": [
+          {
+            "title": "Traiga lo que sabe. Pregunte lo demás.",
+            "body": "Cuéntele a MGI sobre la casa y en qué necesita ayuda. No tiene que saber qué pieza falló ni elegir un equipo nuevo antes de hablar con nosotros. La oficina confirmará el alcance del servicio, los detalles de la visita y su cita."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Por dónde empiezo con la calefacción y el aire en una casa que acabo de comprar?",
+        "answer": "Busque las instrucciones del termostato, las etiquetas de los equipos y los registros de mantenimiento que haya. Empiece con un problema que tenga ahora o con una pregunta sobre cómo funciona el sistema. No abra los paneles internos de los equipos."
+      },
+      {
+        "question": "¿Y si el vendedor no dejó registros de servicio?",
+        "answer": "Aun así puede pedir ayuda. Comparta lo que sabe y deje como desconocidas las fechas o el historial que falten. Pregunte qué datos ayudarían a MGI a atender su problema."
+      },
+      {
+        "question": "¿Hay que reemplazar un equipo viejo?",
+        "answer": "La edad por sí sola no indica el estado actual del equipo ni si hay que reemplazarlo. Entienda lo que se encontró y compare el trabajo antes de decidir."
+      },
+      {
+        "question": "¿Debo pedir mantenimiento o reparación?",
+        "answer": "Si algo dejó de funcionar, empiece con una pregunta de reparación. Si quiere el mantenimiento de rutina, pregunte qué incluye el mantenimiento para su tipo de equipo. La oficina le puede ayudar a aclarar la visita y sus términos."
+      },
+      {
+        "question": "¿Qué debo preguntar después de una visita?",
+        "answer": "Pregunte qué se revisó, qué se encontró y qué sigue sin saberse. Pida el alcance y el precio de cualquier trabajo adicional que le propongan antes de aprobarlo."
+      }
+    ]
+  },
+  {
+    "pageId": "ST-009",
+    "enRoute": "/rebates/calculator/",
+    "esRoute": "/es/reembolsos/calculadora/",
+    "schema": "WebPage",
+    "metaTitle": "Lista de reembolsos para su proyecto de calefacción",
+    "metaDescription": "Reembolsos: organice los datos que pide un programa antes de contar con un beneficio. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Planear sus reembolsos",
+    "title": "Organice sus preguntas sobre reembolsos.",
+    "summary": "Use esta herramienta para juntar los datos que se necesitan para consultar un programa. No puede decidir si usted califica ni prometer el monto de un incentivo.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Arme su lista para el reembolso.",
+        "body": "Elija en qué etapa está su proyecto para ver qué debe juntar. Esta herramienta no calcula un reembolso ni confirma si usted califica. Junte su recibo de luz o gas, la propuesta del equipo y las fechas del proyecto. Revise los requisitos y las fechas para solicitar con el administrador del programa antes de contar con un reembolso."
+      },
+      {
+        "heading": "Primero, los datos de su cuenta",
+        "body": "Junte la dirección del servicio y los nombres reales de sus compañías de luz y gas. No elija un programa solo por la ciudad de su dirección postal."
+      },
+      {
+        "heading": "Equipo y fechas",
+        "body": "Junte el modelo propuesto, el alcance de la instalación y las fechas. Pregunte si se necesita aprobación antes de empezar el trabajo."
+      },
+      {
+        "heading": "Un siguiente paso útil",
+        "body": "Lleve los datos que juntó al programa oficial vigente o a un asesor calificado. No incluya montos posibles en su presupuesto final hasta que estén confirmados."
+      },
+      {
+        "heading": "Tenga sus opciones juntas.",
+        "body": "Sus respuestas se quedan en esta página. No se envía nada a MGI.",
+        "links": [
+          {
+            "enRoute": "/rebates/",
+            "label": "Reembolsos"
+          },
+          {
+            "enRoute": "/financing/",
+            "label": "Financiamiento"
+          },
+          {
+            "enRoute": "/contact/",
+            "label": "Contacto"
+          }
+        ]
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-014",
+    "enRoute": "/privacy-policy/",
+    "esRoute": "/es/politica-de-privacidad/",
+    "schema": "WebPage",
+    "metaTitle": "Política de privacidad: MGI Heating and Air",
+    "metaDescription": "Política de privacidad: cómo este sitio usa la medición, el programador de ServiceTitan y los mensajes de texto. MGI Heating and Air.",
+    "eyebrow": "Información del sitio",
+    "title": "La privacidad y este sitio web.",
+    "summary": "Lea cómo la medición del sitio web y el programador de ServiceTitan usan la información, y cómo cambiar su elección sobre la medición.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Cuando solicita servicio",
+        "body": "El programador de ServiceTitan le pide información sobre su solicitud de servicio. Sus pantallas muestran la información y las opciones necesarias para continuar. Abrir el programador no envía, por sí solo, una solicitud completa."
+      },
+      {
+        "heading": "Medición del sitio web",
+        "body": "Google y ServiceTitan nos ayudan a entender las visitas y a relacionar las llamadas o solicitudes de servicio con los anuncios y las páginas que trajeron a las personas aquí. Para esto se pueden usar identificadores del navegador, información sobre la página de origen e identificadores de clics en anuncios. En las visitas que se identifican como provenientes de los Estados Unidos, la medición empieza a menos que usted la haya rechazado o que su navegador envíe una señal de Global Privacy Control. En otros lugares, la medición espera a que usted elija. Puede desactivarla en Opciones de privacidad. Esto no le impide llamar a MGI ni usar el programador de servicio. Las páginas de campañas usan la medición de llamadas desde el sitio web de Google; algunas páginas principales del sitio usan la atribución de llamadas de ServiceTitan. Este sitio mantiene desactivada la personalización de anuncios de Google y usa el procesamiento restringido de datos para la medición de Google. Estos ajustes del navegador no determinan cómo ServiceTitan o Google manejan los datos que ya se recopilaron.",
+        "links": [
+          {
+            "enRoute": "/privacy-choices/",
+            "label": "Opciones de privacidad"
+          }
+        ]
+      },
+      {
+        "heading": "Su solicitud de servicio y otras comunicaciones",
+        "body": "Al usar el programador, los datos que usted envía se comparten con ServiceTitan para que MGI pueda atender su solicitud. Su cita todavía necesita confirmación. Su elección sobre la medición del sitio no lo inscribe en mensajes de texto ni correos de mercadeo, ni cambia la configuración de grabación de llamadas."
+      },
+      {
+        "heading": "Mensajes de texto (SMS)",
+        "body": "",
+        "points": [
+          {
+            "title": "",
+            "body": "Si usted elige recibir mensajes de texto de MGI Heating and Air, usamos su número de celular para enviarle recordatorios de citas, avisos de cuando el técnico va en camino, novedades sobre su servicio, ofertas y promociones. Inscribirse es opcional y no es una condición de compra."
+          },
+          {
+            "title": "",
+            "body": "No se compartirá ninguna información móvil con terceros ni con afiliados para fines de mercadeo o promoción. Los datos de inscripción y el consentimiento para mensajes de texto no se venderán ni se compartirán con ningún tercero, excepto con los proveedores de servicio que entregan nuestros mensajes, como ServiceTitan y las compañías de telefonía celular."
+          },
+          {
+            "title": "",
+            "body": "La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para cancelar en cualquier momento. Responda HELP para obtener ayuda o llame a MGI al {{phone}}. Lea los términos de los mensajes de texto."
+          }
+        ],
+        "links": [
+          {
+            "enRoute": "/terms/",
+            "label": "Términos de los mensajes de texto"
+          }
+        ]
+      },
+      {
+        "heading": "Preguntas sobre su información",
+        "body": "Llame a MGI al {{phone}} si tiene preguntas sobre la información que ha compartido. Esta página describe las funciones del sitio web que están en uso. Si tiene preguntas sobre cómo MGI maneja su información, llame a MGI.",
+        "links": [
+          {
+            "enRoute": "https://business.safety.google/privacy/",
+            "label": "Cómo usa Google la información de este sitio"
+          }
+        ]
+      },
+      {
+        "heading": "Información relacionada",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/contact/",
+            "label": "Contacto"
+          },
+          {
+            "enRoute": "/terms/",
+            "label": "Términos de uso"
+          },
+          {
+            "enRoute": "/accessibility/",
+            "label": "Accesibilidad"
+          },
+          {
+            "enRoute": "/privacy-choices/",
+            "label": "Opciones de privacidad"
+          }
+        ]
+      },
+      {
+        "heading": "Versión en inglés",
+        "body": "Esta página es una traducción para su comodidad. Si hay alguna diferencia, la versión en inglés es la que aplica."
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-015",
+    "enRoute": "/terms/",
+    "esRoute": "/es/terminos/",
+    "schema": "WebPage",
+    "metaTitle": "Términos de uso: MGI Heating and Air",
+    "metaDescription": "Términos de uso del sitio: citas, precios, programas y mensajes de texto. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Información del sitio",
+    "title": "El uso de este sitio web.",
+    "summary": "Use estas páginas para informarse sobre calefacción y aire acondicionado y para pedir servicio. Una solicitud no es una cita confirmada.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Información sobre equipos",
+        "body": "Las respuestas sobre equipos son información general. Siga las instrucciones de su equipo y busque ayuda calificada si tiene un problema en su casa. Una respuesta en el sitio web no puede diagnosticar su equipo."
+      },
+      {
+        "heading": "Solicitudes y citas",
+        "body": "El programador de ServiceTitan indica que la cita queda pendiente de confirmación. Revise los detalles de la cita con MGI. Una página del sitio web no constituye una cotización de servicio ni un trabajo acordado."
+      },
+      {
+        "heading": "Precios e información de programas",
+        "body": "Su casa, su equipo y el trabajo acordado influyen en el precio final. Los programas de financiamiento y de reembolsos tienen sus propios requisitos. Confirme los términos actuales y si usted califica antes de tomar una decisión."
+      },
+      {
+        "heading": "Términos de los mensajes de texto",
+        "body": "",
+        "points": [
+          {
+            "title": "Programa.",
+            "body": "Mensajes de texto de MGI Heating and Air, enviados por MGI Mechanical Services Inc, 266 Basher Dr Unit 1, Berthoud, CO 80513."
+          },
+          {
+            "title": "Qué recibe.",
+            "body": "Mensajes informativos, como recordatorios de citas, avisos de cuando el técnico va en camino y novedades sobre su servicio, y mensajes de mercadeo, como ofertas y promociones, al número de celular que usted nos dé."
+          },
+          {
+            "title": "Cómo inscribirse.",
+            "body": "Elija recibir mensajes de texto cuando solicite servicio con MGI. Inscribirse es opcional y no es una condición de compra."
+          },
+          {
+            "title": "Frecuencia y costo.",
+            "body": "La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos."
+          },
+          {
+            "title": "Cancelar o pedir ayuda.",
+            "body": "Responda STOP para cancelar en cualquier momento. Responda HELP para obtener ayuda, o llame a MGI al {{phone}}."
+          },
+          {
+            "title": "",
+            "body": "Las compañías de telefonía celular no son responsables de los mensajes retrasados o no entregados. Lea cómo manejamos su número de celular en nuestra Política de privacidad."
+          }
+        ],
+        "links": [
+          {
+            "enRoute": "/privacy-policy/",
+            "label": "Política de privacidad"
+          }
+        ]
+      },
+      {
+        "heading": "Información relacionada",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/contact/",
+            "label": "Contacto"
+          },
+          {
+            "enRoute": "/privacy-policy/",
+            "label": "Política de privacidad"
+          },
+          {
+            "enRoute": "/accessibility/",
+            "label": "Accesibilidad"
+          },
+          {
+            "enRoute": "/privacy-choices/",
+            "label": "Opciones de privacidad"
+          }
+        ]
+      },
+      {
+        "heading": "Versión en inglés",
+        "body": "Esta página es una traducción para su comodidad. Si hay alguna diferencia, la versión en inglés es la que aplica."
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-016",
+    "enRoute": "/accessibility/",
+    "esRoute": "/es/accesibilidad/",
+    "schema": "WebPage",
+    "metaTitle": "Accesibilidad: MGI Heating and Air",
+    "metaDescription": "Accesibilidad: si una página o un control del sitio es difícil de usar, llame a MGI al {{phone}}.",
+    "eyebrow": "Información del sitio",
+    "title": "Ayuda para usar este sitio web.",
+    "summary": "Si una página o un control es difícil de usar, llame a MGI al {{phone}} y díganos qué ayuda necesita.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Díganos dónde tuvo problemas",
+        "body": "Comparta la dirección de la página y lo que estaba tratando de hacer. Si sabe qué navegador o dispositivo usa, eso puede ayudar a explicar el problema."
+      },
+      {
+        "heading": "Otra forma de pedir servicio",
+        "body": "Si no puede usar el programador en línea, llame al {{phone}} para pedir servicio. Este sitio web no afirma tener una certificación de accesibilidad ni que todas sus funciones sirvan para todos los visitantes."
+      },
+      {
+        "heading": "Información relacionada",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/contact/",
+            "label": "Contacto"
+          },
+          {
+            "enRoute": "/privacy-policy/",
+            "label": "Política de privacidad"
+          },
+          {
+            "enRoute": "/terms/",
+            "label": "Términos de uso"
+          },
+          {
+            "enRoute": "/privacy-choices/",
+            "label": "Opciones de privacidad"
+          }
+        ]
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-017",
+    "enRoute": "/privacy-choices/",
+    "esRoute": "/es/opciones-de-privacidad/",
+    "schema": "WebPage",
+    "metaTitle": "Opciones de privacidad: MGI Heating and Air",
+    "metaDescription": "Opciones de privacidad: elija si este navegador usa la medición opcional del sitio web. MGI Heating and Air.",
+    "eyebrow": "Información del sitio",
+    "title": "Sus opciones en este sitio web.",
+    "summary": "Elija si este navegador usa la medición opcional del sitio web. De cualquier forma, puede llamar a MGI o usar el programador de servicio.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "La medición del sitio web y su elección",
+        "body": "Google y ServiceTitan ayudan a medir las visitas y qué anuncios llevan a llamadas o solicitudes de servicio. En las visitas que se identifican como provenientes de los Estados Unidos, la medición empieza a menos que usted la haya rechazado o que su navegador envíe una señal de Global Privacy Control. En otros lugares, espera a que usted elija. Desactive la medición o elija Permitir aquí abajo. Su elección expresa se guarda en este navegador junto con la versión de la política y la hora de su decisión. El ajuste inicial para los Estados Unidos no se guarda como una decisión de Permitir. Esta página de Opciones de privacidad no carga ningún script opcional de medición de Google ni de ServiceTitan."
+      },
+      {
+        "heading": "Qué pasa al desactivar la medición",
+        "body": "Detiene la medición opcional del navegador en este sitio y vuelve a mostrar el número de teléfono habitual de MGI cuando la página se vuelve a cargar. Las otras pestañas abiertas se actualizan cuando el almacenamiento del navegador está disponible. No cambia la información que usted decide enviar por el programador de servicio, no lo inscribe en mensajes de mercadeo, no cambia la grabación de llamadas y no borra la información ya recopilada. Una señal de Global Privacy Control mantiene desactivada la medición opcional del navegador, aunque una elección anterior la haya permitido."
+      },
+      {
+        "heading": "Antes de compartir sus datos",
+        "body": "Lea la información y las opciones del programador de ServiceTitan antes de continuar. Si no quiere usarlo, llame a MGI al {{phone}}."
+      },
+      {
+        "heading": "Preguntas sobre la información compartida",
+        "body": "Llame a MGI si tiene preguntas sobre la información que ha compartido. La página de información de privacidad explica las funciones del sitio web que están en uso."
+      },
+      {
+        "heading": "Información relacionada",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/contact/",
+            "label": "Contacto"
+          },
+          {
+            "enRoute": "/privacy-policy/",
+            "label": "Política de privacidad"
+          },
+          {
+            "enRoute": "/terms/",
+            "label": "Términos de uso"
+          },
+          {
+            "enRoute": "/accessibility/",
+            "label": "Accesibilidad"
+          }
+        ]
+      },
+      {
+        "heading": "Versión en inglés",
+        "body": "Esta página es una traducción para su comodidad. Si hay alguna diferencia, la versión en inglés es la que aplica."
+      }
+    ],
+    "faqs": []
+  },
+  {
+    "pageId": "ST-051",
+    "enRoute": "/blog/most-common-ac-problems-in-colorado/",
+    "esRoute": "/es/blog/problemas-comunes-de-aire-acondicionado-en-colorado/",
+    "schema": "Article",
+    "metaTitle": "Aire acondicionado que no enfría: empiece por el síntoma",
+    "metaDescription": "Poco frío, hielo o agua en el aire acondicionado: qué anotar y qué preguntar antes de reparar o reemplazar. MGI Heating and Air, {{phone}}.",
+    "eyebrow": "Guía para su hogar",
+    "title": "¿Enfría poco, tiene hielo o hay agua? Empiece por el síntoma.",
+    "summary": "Un aire acondicionado puede dejar de enfriar por distintas razones. El hielo no prueba que haya fallado una pieza en particular, y una zona mojada por sí sola no prueba una fuga de refrigerante.",
+    "cta": "Solicite servicio",
+    "sections": [
+      {
+        "heading": "Describa qué cambió, no qué pieza cree que falló",
+        "body": "Empiece por el cambio que puede describir: la casa no llega a la temperatura programada, el aire se siente tibio, apareció agua o se ve hielo. Luego diga cuándo empezó y si afecta toda la casa o un solo cuarto. Esos detalles ayudan a separar preguntas distintas. Por ejemplo, “la recámara de atrás se calienta todas las tardes” es un punto de partida diferente a “hoy no enfría ningún cuarto”. Ninguna de las dos descripciones prueba una causa. No necesita saber el nombre de una pieza para pedir ayuda. Si tiene un registro de servicio anterior o un código visible en la pantalla, téngalo a la mano sin abrir el equipo."
+      },
+      {
+        "heading": "Que el ventilador funcione no prueba que esté enfriando",
+        "body": "El ventilador interior puede mover aire aunque el equipo no esté enfriando en ese momento. Si el ventilador está en On (encendido), puede seguir moviendo aire entre ciclos de enfriamiento, así que el aire de una rejilla puede sentirse distinto durante ese tiempo. Anote el modo del termostato, la posición del ventilador y la temperatura del cuarto que muestra la pantalla. No tome el sonido del ventilador como prueba de que todas las piezas funcionan bien. Una descripción útil podría ser: “el aire sigue saliendo, pero la casa se ha quedado arriba de la temperatura programada”. Pida a una persona calificada que relacione esa observación con lo que encuentre en los controles, el flujo de aire, la alimentación eléctrica y el equipo."
+      },
+      {
+        "heading": "El hielo le dice que busque la causa, no que compre una pieza",
+        "body": "El serpentín interior saca el calor de la casa. Tanto la falta de flujo de aire como los problemas de refrigerante pueden formar hielo ahí, y por eso el mismo síntoma visible puede llevar a reparaciones distintas. Apague el enfriamiento y programe una revisión calificada, en lugar de tomar el deshielo como prueba de que el problema se resolvió. Diga al equipo de servicio dónde se veía el hielo y si el enfriamiento o el flujo de aire cambiaron antes de que apareciera. Deje el trabajo con refrigerante y las revisiones internas a una persona calificada. Tratar el hielo una y otra vez sin encontrar la causa deja sin respuesta la pregunta original y hace difícil comparar recomendaciones de reparación."
+      },
+      {
+        "heading": "Separe el agua visible de una duda sobre el refrigerante",
+        "body": "El agua cerca de un aire acondicionado es una observación, no una prueba de que haya fuga de refrigerante. Describa dónde está sin meter la mano en el equipo: debajo de la unidad interior, cerca de un drenaje o en otro lugar. Anote si aparece solo cuando está enfriando y si salió algún error al mismo tiempo. El siguiente paso útil es una revisión que identifique de dónde viene el agua y qué trabajo se necesita. Pida al técnico que separe lo que se confirmó de lo que sigue sin estar claro. Una propuesta debe explicar la reparación específica, en lugar de poner cualquier zona mojada bajo la misma etiqueta general de “fuga”."
+      },
+      {
+        "heading": "Compare reparar y reemplazar según lo que realmente se encontró",
+        "body": "Que enfríe poco no significa automáticamente que necesite un aire acondicionado nuevo. Pregunte qué se revisó, qué causó el problema, qué trabajo se propone y qué se espera que resuelva. Luego compare la disponibilidad de piezas, el estado del equipo, la garantía y el costo total de la reparación con un reemplazo completo, si el reemplazo es una opción viable. El tipo de refrigerante puede influir en la conversación sobre la reparación, pero la eliminación gradual del R-22 por sí sola no obliga a reemplazar un equipo existente. La guía de la EPA separa un cambio en las reglas de la decisión sobre su equipo. Aun así, hay que revisar la disponibilidad y el costo antes de que cualquiera de los dos caminos sea una recomendación sólida."
+      },
+      {
+        "heading": "No pierda de vista el problema de un cuarto después de una reparación",
+        "body": "Imagine que, tras reparar una pieza, el aire acondicionado vuelve a funcionar, pero un cuarto de atrás se sigue sintiendo caliente. Este es un ejemplo hipotético para tomar decisiones, no un trabajo de MGI. Que el equipo vuelva a funcionar no demuestra por sí solo que se resolvió el problema de ese cuarto. Siga mencionando el cuarto, el horario y el patrón original. Pregunte si lo que se encontró explica los dos problemas o si el cuarto necesita una revisión aparte. Una descripción del cuarto por sí sola no justifica concluir que se necesita una unidad exterior más grande. La comparación correcta se basa en lo que se revisó y en lo que el trabajo propuesto realmente puede cambiar."
+      },
+      {
+        "heading": "Antes de programar el siguiente paso",
+        "body": "Si ahora mismo no está enfriando, pregunte por una evaluación para reparación. Si el equipo todavía funciona y usted está comparando opciones a futuro, pida mejor una conversación para planear un reemplazo. Comparta su dirección, el síntoma principal, cuándo cambió y una forma de comunicarnos con usted. Confirme si podemos hacer el trabajo en su dirección, qué cubre la visita, cualquier cargo y la disponibilidad actual. No necesita el número de modelo para preguntar. Una solicitud no es una cita. Guarde la descripción del problema original para comparar lo que se encuentre después con lo que usted notó primero."
+      },
+      {
+        "heading": "Pida que le expliquen lo encontrado en palabras que le sirvan",
+        "body": "La explicación de una reparación debe relacionar lo que se observó con el trabajo propuesto. Pregunte: “¿Qué revisó, qué mostró y qué cambiaría esta reparación?”. Si la respuesta depende de una pieza que no se ha revisado, no pierda de vista esa duda. Si un estimado cambia después de revisar más, compare el nuevo hallazgo y el nuevo trabajo, en lugar de tomar la cifra anterior como una promesa completa. Mantenga el resultado que se busca con la reparación separado de mejoras que no tienen relación. Usted debe poder explicar el motivo del siguiente paso sin aprender el nombre de cada pieza ni suponer que todos los síntomas vienen de la misma causa."
+      },
+      {
+        "heading": "Use una nota de síntomas que pueda compartir",
+        "body": "Escriba una nota corta con cuatro partes: qué cambió, dónde lo notó, cuándo pasa y qué muestra la pantalla. Un ejemplo hipotético: “La sala y la recámara siguen calientes. Empezó ayer en la tarde. Sale aire, pero no he visto que baje la temperatura del cuarto. El termostato está en enfriamiento”. Eso da un buen punto de partida sin nombrar una pieza dañada. Si la siguiente duda es sobre agua o hielo, descríbala aparte, en lugar de convertir toda la nota en un diagnóstico de fuga. Después, pregunte qué observación explica lo que se encontró y cuál sigue sin respuesta. Guarde esta nota para la conversación sobre la reparación, para poder comparar el resultado propuesto con el problema original, aunque la siguiente conversación sea con otra persona."
+      },
+      {
+        "heading": "Ponga en práctica lo que aprendió.",
+        "body": "Conozca el servicio y luego traiga los datos de su equipo, sus preguntas y cualquier hallazgo que ya tenga. El siguiente paso correcto depende de su casa.",
+        "links": [
+          {
+            "enRoute": "/services/ac-repair/",
+            "label": "Reparación de aire acondicionado"
+          }
+        ]
+      },
+      {
+        "heading": "Fuentes consultadas",
+        "body": "La información general no diagnostica su equipo ni reemplaza una evaluación calificada.",
+        "links": [
+          {
+            "enRoute": "https://www.carrier.com/us/en/residential/hvac-resources/air-conditioners/troubleshoot-an-ac-not-working/",
+            "label": "carrier.com: cuando el aire acondicionado no funciona"
+          },
+          {
+            "enRoute": "https://www.epa.gov/ods-phaseout/purchasing-and-repairing-home-air-conditioners-or-heat-pumps",
+            "label": "epa.gov: comprar y reparar aires acondicionados y bombas de calor"
+          },
+          {
+            "enRoute": "https://www.mgimechanicalservices.com/blog/most-common-ac-problems-in-colorado/",
+            "label": "mgimechanicalservices.com: artículo original"
+          }
+        ]
+      },
+      {
+        "heading": "Siga leyendo.",
+        "body": "",
+        "links": [
+          {
+            "enRoute": "/blog/what-to-know-about-colorado-heat-pump-rebates/",
+            "label": "Lo que debe saber sobre los reembolsos para bombas de calor en Colorado"
+          },
+          {
+            "enRoute": "/blog/why-heat-pumps-are-a-great-choice-for-coloradans/",
+            "label": "Por qué una bomba de calor puede convenir en Colorado"
+          },
+          {
+            "enRoute": "/blog/furnace-will-not-start/",
+            "label": "El calentón no prende"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Qué puede causar hielo en un aire acondicionado?",
+        "answer": "Tanto el poco flujo de aire como los problemas de refrigerante pueden causar hielo. Apague el enfriamiento y programe una revisión calificada. Que se derrita el hielo no identifica ni arregla la causa."
+      },
+      {
+        "question": "¿Si enfría poco, necesito un aire acondicionado nuevo?",
+        "answer": "No. Pueden influir los controles, el flujo de aire, fallas eléctricas o un problema de refrigerante. Compare lo que se encontró y el alcance de la reparación antes de decidir."
       }
     ]
   }

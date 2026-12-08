@@ -49,17 +49,14 @@ test('no working notes, dealer financing numbers or English placeholders reach S
     const html = read(page.esRoute);
     assert.doesNotMatch(html, /INTERNAL|UNREVIEWED|PLACEHOLDER|\bNone\b/, page.esRoute);
     assert.doesNotMatch(html, /4115|4155/, page.esRoute);
-    // Only the Specials page states a rate, because only the English Specials page does.
-    if (page.esRoute !== '/es/ofertas/') assert.doesNotMatch(html, /\b0% APR|\bAPR\b/, page.esRoute);
+    // Live English states no rate anywhere since the Dec 2026 Specials change, so neither does Spanish.
+    assert.doesNotMatch(html, /\b0% APR|\bAPR\b|Wells Fargo plan|plan \d{4} de Wells Fargo/, page.esRoute);
   }
 });
 
-test('Spanish Specials states the same financing plan and disclosure as English Specials', () => {
-  const en = read('/specials/'), es = read('/es/ofertas/');
-  assert.match(en, /0% APR for 72 months/);
-  assert.match(es, /0% APR por 72 meses/);
-  assert.match(es, new RegExp(`plan ${esFacts.financePlan} de Wells Fargo`));
-  assert.match(es, /Sujeto a aprobación de crédito\. Se requieren pagos mensuales iguales\./);
+test('Spanish Specials states the same financing disclosure as the live English Specials', () => {
+  const es = read('/es/ofertas/');
+  assert.match(es, /El financiamiento está sujeto a aprobación de crédito\. Pregunte a MGI por los planes y términos disponibles\./);
   assert.match(es, new RegExp(`Hasta \\${esFacts.rebateTotal} en reembolsos`));
 });
 
@@ -101,7 +98,7 @@ test('Spanish pages carry the same measurement as English, without the scheduler
     assert.equal(attr(html, 'data-tag-manager'), enTag, page.esRoute);
     assert.equal(attr(html, 'data-config'), enConfig, page.esRoute);
     assert.match(html, /data-sitewide="true"/, page.esRoute);
-    assert.match(html, /href="\/privacy-choices\/"/, page.esRoute);
+    assert.match(html, /href="\/es\/opciones-de-privacidad\/"/, page.esRoute);
     assert.doesNotMatch(html, /STWidgetManager|webscheduler/, page.esRoute);
   }
 });

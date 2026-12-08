@@ -8,16 +8,18 @@
 import config from '../data/landing-call-measurement.json';
 import tagManager from '../data/tag-manager.json';
 import { validateCallMeasurement } from '../data/landing-call-measurement.mjs';
-if (config.enabled && !validateCallMeasurement(config)) throw Error('Website call measurement requires verified configuration.');
+interface Props { choicesOnly?: boolean; }
+const { choicesOnly = false } = Astro.props;
+if (!choicesOnly && config.enabled && !validateCallMeasurement(config)) throw Error('Website call measurement requires verified configuration.');
 ---
-<aside class="measurement-panel measurement-drawer" hidden data-google-call-measurement data-config={JSON.stringify(config)} data-tag-manager={JSON.stringify(tagManager)} data-sitewide="true" data-choices-only="false" aria-label="Opciones de medición del sitio web" lang="es">
+<aside class:list={['measurement-panel', { 'measurement-drawer': !choicesOnly }]} hidden={!choicesOnly} data-google-call-measurement data-config={JSON.stringify(config)} data-tag-manager={JSON.stringify(tagManager)} data-sitewide="true" data-choices-only={String(choicesOnly)} aria-label="Opciones de medición del sitio web" lang="es">
   <div class="measurement-inner">
     <div data-call-measurement-controls class="measurement-controls">
       <p data-measurement-explanation>Usamos cookies y herramientas similares para entender cómo usa nuestro sitio web.</p>
       <div class="measurement-actions">
         <button class="measurement-allow" type="button" data-call-measurement-grant>Permitir</button>
         <button class="measurement-link" type="button" data-call-measurement-deny>Rechazar</button>
-        <a class="measurement-link" href="/privacy-choices/" hreflang="en">Opciones de privacidad (en inglés)</a>
+        {!choicesOnly&&<a class="measurement-link" href="/es/opciones-de-privacidad/">Opciones de privacidad</a>}
       </div>
     </div>
     <p data-call-measurement-status role="status" aria-live="polite"></p>
@@ -43,24 +45,31 @@ if (config.enabled && !validateCallMeasurement(config)) throw Error('Website cal
   import { installTagManager } from '../data/tag-manager.mjs';
   const panel = document.querySelector<HTMLElement>('[data-google-call-measurement]');
   if (panel?.dataset.config) {
+    const choicesOnly = panel.dataset.choicesOnly === 'true';
     function onChange(choice: string = 'unset', state?: { basis: string; pending: boolean }) {
       const controls = panel!.querySelector<HTMLElement>('[data-call-measurement-controls]');
       const explanation = panel!.querySelector<HTMLElement>('[data-measurement-explanation]');
       const allow = panel!.querySelector<HTMLButtonElement>('[data-call-measurement-grant]');
+      const status = panel!.querySelector<HTMLElement>('[data-call-measurement-status]');
       const decline = panel!.querySelector<HTMLButtonElement>('[data-call-measurement-deny]');
       if (state) panel!.dataset.measurementBasis = state.basis;
       panel!.dataset.measurementState = choice;
       const gpc = state?.basis === 'gpc';
       const on = choice === 'granted';
-      panel!.hidden = choice !== 'unset' || !!state?.pending;
-      if (controls) controls.hidden = choice === 'denied';
-      if (allow) { allow.hidden = gpc || on; allow.disabled = gpc; }
+      panel!.hidden = !choicesOnly && (choice !== 'unset' || !!state?.pending);
+      if (controls) controls.hidden = !choicesOnly && choice === 'denied';
+      if (allow) { allow.hidden = gpc || (on && !choicesOnly); allow.disabled = gpc; }
       if (decline) decline.textContent = on ? 'Desactivar la medición' : 'Rechazar';
       if (explanation) explanation.textContent = on
         ? 'La medición del sitio está activada. Usamos cookies y herramientas similares para entender cómo usa nuestro sitio web. Puede desactivarla en Opciones de privacidad.'
         : 'Usamos cookies y herramientas similares para entender cómo usa nuestro sitio web.';
+      if (status) status.textContent = !choicesOnly ? '' : gpc ? 'La medición del sitio está desactivada porque su navegador envió una señal de privacidad.'
+        : on ? 'La medición del sitio está activada. Puede desactivarla abajo o en Opciones de privacidad.'
+        : choice === 'denied' ? 'La medición del sitio está desactivada. Puede cambiar su decisión en Opciones de privacidad.'
+        : state?.pending ? 'La medición del sitio está desactivada mientras revisamos la configuración inicial de esta visita.'
+        : 'La medición del sitio está desactivada hasta que elija Permitir.';
     }
-    const manager = installTagManager(JSON.parse(panel.dataset.tagManager!), { window, document, choicesOnly: false, manageConsent: true, reloadOnWithdrawal: true, onChange });
+    const manager = installTagManager(JSON.parse(panel.dataset.tagManager!), { window, document, choicesOnly, manageConsent: true, reloadOnWithdrawal: true, onChange });
     panel.querySelector('[data-call-measurement-grant]')?.addEventListener('click', () => manager.grant());
     panel.querySelector('[data-call-measurement-deny]')?.addEventListener('click', () => manager.deny());
   }
