@@ -1,0 +1,25 @@
+---
+// MGI live booking widget (PRD v3.1). Not placed on any live page yet: it ships with the booking
+// Worker, in English and Spanish together, on Reu's go.
+import site from '../data/site.json';
+import '../styles/booking-widget.css';
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+// TODO: point Spanish at the /es/ privacy page path used on the live mirror.
+const privacyHref = '/privacy-policy/';
+---
+<div class="booking-widget" data-booking-widget data-lang={lang} data-phone={String(site.phone ?? '(970) 287-1673')} data-privacy={privacyHref}>
+ <noscript><p>{lang === 'es' ? 'Para programar, llame al' : 'To book, call'} <a href="tel:+19702871673">(970) 287-1673</a>.</p></noscript>
+</div>
+<script>
+import { mountBookingWidget } from '../data/booking-widget.mjs';
+import { BOOKING_STRINGS } from '../data/booking-strings.mjs';
+document.querySelectorAll<HTMLElement>('[data-booking-widget]').forEach((root) => {
+  mountBookingWidget(root, {
+    lang: root.dataset.lang === 'es' ? 'es' : 'en',
+    strings: BOOKING_STRINGS,
+    phone: root.dataset.phone ?? '(970) 287-1673',
+    privacyHref: root.dataset.privacy,
+  });
+});
+</script>

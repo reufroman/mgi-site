@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Review preview: the real widget with a simulated API. Serve the repo root and open
+     /booking-worker/preview/?lang=en (or es). Add &scenario=empty|taken|unknown|request. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MGI booking widget preview</title>
+<link rel="stylesheet" href="/src/styles/site.css"><link rel="stylesheet" href="/src/styles/booking-widget.css">
+<style>body{padding:24px}</style></head>
+<body><main class="wrap"><div class="booking-widget" id="w"></div></main>
+<script type="module">
+import { mountBookingWidget } from '/src/data/booking-widget.mjs';
+import { BOOKING_STRINGS } from '/src/data/booking-strings.mjs';
+const q = new URLSearchParams(location.search);
+const lang = q.get('lang') === 'es' ? 'es' : 'en';
+const scenario = q.get('scenario') ?? 'ok';
+document.documentElement.lang = lang;
+const NOW = new Date('2026-12-14T15:00:00Z');
+const at = (d, h) => new Date(Date.UTC(2026, 11, d, h + 7)).toISOString();
+const win = (d, h, initial) => ({ start: at(d, h), end: at(d, h + 2), initial });
+const windows = [win(14, 13, true), win(14, 15, true), win(15, 8, true), win(15, 10, true), win(15, 13, true), win(16, 8, true), win(16, 12, true), win(17, 8, false), win(18, 10, false)];
+let taken = scenario === 'taken';
+async function fakeFetch(url, init) {
+  await new Promise((r) => setTimeout(r, 300));
+  const j = (b, s = 200) => new Response(JSON.stringify(b), { status: s });
+  if (url.startsWith('/api/booking/availability')) {
+    if (scenario === 'empty') return j({ path: 'job', windows: [] });
+    return j({ path: scenario === 'request' ? 'booking' : 'job', windows });
+  }
+  const body = JSON.parse(init.body);
+  if (taken) { taken = false; return j({ state: 'slot_taken' }); }
+  if (scenario === 'unknown') return j({ state: 'unknown' });
+  return j({ state: scenario === 'request' ? 'requested' : 'booked', window: body.window });
+}
+mountBookingWidget(document.getElementById('w'), { lang, strings: BOOKING_STRINGS, phone: '(970) 287-1673', fetch: fakeFetch, now: () => NOW, privacyHref: '/privacy-policy/' });
+</script></body></html>
