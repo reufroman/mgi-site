@@ -1,6 +1,6 @@
 // Booking widget copy. English is the source of truth (Reu's Nov 23 rule). Spanish follows the
-// approved glossary (calentón, Mantenimiento, Minisplit) and needs Cinthia's review and Jesse's
-// approval before release. Placeholders: {window}, {phone}, {time}.
+// approved glossary (calentón, Mantenimiento, Minisplit). Reu approved Spanish site copy on Dec 8;
+// no separate Spanish review gate unless Reu asks for one. Placeholders: {window}, {phone}, {time}.
 
 export const BOOKING_STRINGS = {
   en: {
