@@ -1,0 +1,233 @@
+// Booking orchestrator. Runs inside the BookingLedger Durable Object so every submission is serialized.
+// PRD v3.1 Section 5 (flow) and 6.3 (reliability). Decision D1: both paths built, config picks.
+import { StError } from './st-client.mjs';
+import { effectivePath, rulesFor } from './config.mjs';
+import { windowStillOpen, localParts } from './availability.mjs';
+import { validateSubmission, fingerprint } from './validate.mjs';
+import { LedgerConflict } from './ledger.mjs';
+
+const NEED_LABEL = {
+  'no-heat': 'No heat', 'no-cooling': 'No cooling', 'tune-up': 'Tune-up', estimate: 'New system estimate', other: 'Something else',
+};
+
+/** What the browser may see. Never ServiceTitan ids, never other customers' data. */
+export function publicView(rec, cfg) {
+  return {
+    state: rec.state,
+    path: rec.meta?.path ?? null,
+    window: rec.state === 'booked' || rec.state === 'requested' ? rec.payload?.window ?? null : null,
+    reason: rec.history.at(-1)?.reason ?? null,
+    phone: cfg.phone,
+  };
+}
+
+/** Job summary the office and tech read. English for the board; language preference stated. */
+export function buildSummary(v) {
+  const lines = [`Web booking: ${NEED_LABEL[v.need]}`];
+  if (v.systemDown === true) lines.push('Customer says the system is completely down.');
+  if (v.systemDown === false) lines.push('Customer says the system is partly working.');
+  if (v.language === 'es') lines.push('Preferred language: Spanish (route follow-up to a Spanish speaker).');
+  if (v.notes) lines.push(`Customer notes: ${v.notes}`);
+  return lines.join('\n');
+}
+
+export class BookingService {
+  /** @param {{client:any, ledger:any, config:any, now?:()=>Date}} deps */
+  constructor({ client, ledger, config, now }) {
+    this.client = client;
+    this.ledger = ledger;
+    this.cfg = config;
+    this.now = now ?? (() => new Date());
+  }
+
+  async book(input) {
+    const checked = validateSubmission(input);
+    if (!checked.ok) return { status: 400, body: { errors: checked.errors } };
+    const v = checked.value;
+    const fp = await fingerprint(v);
+    // One submission at a time per token: a double tap waits, then sees the first result.
+    return this.ledger.withLock(v.token, () => this.bookLocked(v, fp));
+  }
+
+  async bookLocked(v, fp) {
+    let rec;
+    try {
+      ({ record: rec } = await this.ledger.beginUnlocked(v.token, fp, v, {}));
+    } catch (e) {
+      if (e instanceof LedgerConflict) return { status: 409, body: { error: 'conflict' } };
+      throw e;
+    }
+    if (rec.state !== 'intent') return { status: 200, body: publicView(rec, this.cfg) };
+
+    let path = effectivePath(this.cfg, v.need, v.address.zip);
+    if (path === 'phone') {
+      rec = await this.ledger.transition(v.token, rec.version, 'rejected', { reason: 'phone_mode', meta: { path } });
+      return { status: 200, body: publicView(rec, this.cfg) };
+    }
+    if (path === 'job' && !v.window) path = 'booking';
+
+    if (path === 'job') {
+      const recheck = await this.recheckWindow(v);
+      if (recheck === 'taken') {
+        rec = await this.ledger.transition(v.token, rec.version, 'slot_taken', { reason: 'slot_taken', meta: { path } });
+        return { status: 200, body: publicView(rec, this.cfg) };
+      }
+      if (recheck === 'unavailable') path = 'booking';
+    }
+
+    if (path === 'job') return this.bookJob(v, rec);
+    return this.bookRequest(v, rec, null);
+  }
+
+  /** @returns {Promise<'open'|'taken'|'unavailable'>} */
+  async recheckWindow(v) {
+    const need = this.cfg.needs[v.need];
+    const day = localParts(new Date(v.window.start)).date;
+    try {
+      const capacity = await this.client.getCapacity({
+        startsOnOrAfter: `${day}T00:00:00`,
+        endsOnOrBefore: `${day}T23:59:59`,
+        businessUnitIds: [need.businessUnitId],
+        jobTypeId: need.jobTypeId,
+      });
+      return windowStillOpen(capacity, rulesFor(this.cfg, v.need), this.now(), v.window) ? 'open' : 'taken';
+    } catch {
+      return 'unavailable';
+    }
+  }
+
+  async bookJob(v, rec) {
+    const need = this.cfg.needs[v.need];
+    rec = await this.ledger.transition(v.token, rec.version, 'submitting', { stage: 'customer', meta: { path: 'job' } });
+    let ids;
+    try {
+      ids = await this.client.createCustomer({
+        name: `${v.firstName} ${v.lastName}`,
+        address: { street: v.address.street, unit: v.address.unit ?? undefined, city: v.address.city, state: v.address.state, zip: v.address.zip },
+        phone: v.phone,
+        email: v.email,
+      });
+    } catch (e) {
+      return this.onWriteError(v, rec, e, 'customer');
+    }
+    rec = await this.ledger.transition(v.token, rec.version, 'submitting', { stage: 'job', st: { customerId: ids.customerId, locationId: ids.locationId } });
+    try {
+      const { jobId } = await this.client.createJob({
+        customerId: ids.customerId,
+        locationId: ids.locationId,
+        businessUnitId: need.businessUnitId,
+        jobTypeId: need.jobTypeId,
+        priority: need.priority,
+        campaignId: this.cfg.campaignId,
+        summary: buildSummary(v),
+        appointments: [{ start: v.window.start, end: v.window.end, arrivalWindowStart: v.window.start, arrivalWindowEnd: v.window.end }],
+        ...(this.cfg.webBookedTagTypeId ? { tagTypeIds: [this.cfg.webBookedTagTypeId] } : {}),
+        externalData: [{ key: 'mgiRequestId', value: v.token }], // VERIFY externalData shape and searchability
+      });
+      rec = await this.ledger.transition(v.token, rec.version, 'booked', { st: { jobId } });
+      return { status: 200, body: publicView(rec, this.cfg), attribute: true };
+    } catch (e) {
+      // A definitive job rejection falls back to a booking request so the office still sees the customer.
+      if (e instanceof StError && e.kind === 'definitive') return this.bookRequest(v, rec, 'job_rejected');
+      return this.onWriteError(v, rec, e, 'job');
+    }
+  }
+
+  async bookRequest(v, rec, fallbackReason) {
+    const need = this.cfg.needs[v.need];
+    rec = await this.ledger.transition(v.token, rec.version, 'submitting', {
+      stage: 'booking', reason: fallbackReason, meta: { path: 'booking', fallbackReason },
+    });
+    if (!this.cfg.bookingProviderId) {
+      rec = await this.ledger.transition(v.token, rec.version, 'rejected', { reason: 'not_configured' });
+      return { status: 200, body: publicView(rec, this.cfg) };
+    }
+    try {
+      const { bookingId } = await this.client.createBooking(this.cfg.bookingProviderId, {
+        source: 'MGI website',
+        name: `${v.firstName} ${v.lastName}`,
+        address: { street: v.address.street, unit: v.address.unit ?? undefined, city: v.address.city, state: v.address.state, zip: v.address.zip, country: 'USA' },
+        contacts: [{ type: 'Phone', value: v.phone }, ...(v.email ? [{ type: 'Email', value: v.email }] : [])], // VERIFY enum
+        customerType: 'Residential',
+        ...(v.window ? { start: v.window.start } : {}),
+        summary: buildSummary(v) + (v.window ? '\nRequested window (not reserved).' : ''),
+        campaignId: this.cfg.campaignId,
+        businessUnitId: need.businessUnitId ?? undefined,
+        jobTypeId: need.jobTypeId ?? undefined,
+        priority: need.priority,
+        externalId: v.token,
+        isSendConfirmationEmail: false,
+      });
+      rec = await this.ledger.transition(v.token, rec.version, 'requested', { st: { bookingId } });
+      return { status: 200, body: publicView(rec, this.cfg), attribute: true };
+    } catch (e) {
+      return this.onWriteError(v, rec, e, 'booking');
+    }
+  }
+
+  async onWriteError(v, rec, e, stage) {
+    if (e instanceof StError && (e.kind === 'definitive' || e.kind === 'auth')) {
+      rec = await this.ledger.transition(v.token, rec.version, 'rejected', { stage, reason: e.kind === 'auth' ? 'auth' : 'provider_rejected' });
+    } else {
+      rec = await this.ledger.transition(v.token, rec.version, 'unknown', { stage, reason: 'outcome_unknown' });
+    }
+    return { status: 200, body: publicView(rec, this.cfg), alert: rec.state === 'unknown' || e?.kind === 'auth' };
+  }
+
+  /**
+   * Resolve an UNKNOWN by provider lookup. Never re-sends a write. Unresolved stays unknown for a human.
+   * @returns {Promise<{resolved:boolean, state:string}>}
+   */
+  async reconcile(token) {
+    const rec = await this.ledger.get(token);
+    if (!rec || rec.state !== 'unknown') return { resolved: false, state: rec?.state ?? 'missing' };
+    if (rec.stage === 'job') {
+      const found = await this.client.findJobByRequestId(token, new Date(rec.createdAt - 60_000).toISOString());
+      if (found.jobId) {
+        await this.ledger.transition(token, rec.version, 'booked', { st: { jobId: found.jobId }, reason: 'reconciled' });
+        return { resolved: true, state: 'booked' };
+      }
+    }
+    // Customer and booking stages, and any incomplete search, need a person (v2.2 reconciliation proof).
+    return { resolved: false, state: 'unknown' };
+  }
+
+  /** Attribution after acceptance. Independent of booking state (v2.2 R11). */
+  async attribute(token, attr) {
+    const rec = await this.ledger.get(token);
+    if (!rec || !['booked', 'requested'].includes(rec.state)) return null;
+    if (!attr) return this.ledger.setAttribution(token, { state: 'no_record' });
+    if (!attr.consent) return this.ledger.setAttribution(token, { state: 'no_consent' });
+    if (!attr.gclid && !attr.gbraid && !attr.wbraid && !attr.utm_source) return this.ledger.setAttribution(token, { state: 'no_identifier' });
+    try {
+      if (rec.state === 'requested') {
+        await this.client.createWebBookingAttribution(buildAttributionPayload({ bookingId: rec.st.bookingId }, attr));
+      } else if (this.cfg.jobAttribution === 'scheduled-job') {
+        await this.client.createScheduledJobAttribution(buildAttributionPayload({ jobId: rec.st.jobId }, attr));
+      } else {
+        // Live jobs: ServiceTitan credits via site DNI until a Marketing Pro specialist confirms the job endpoint.
+        return this.ledger.setAttribution(token, { state: 'deferred_job_path' });
+      }
+      return this.ledger.setAttribution(token, { state: 'sent' });
+    } catch (e) {
+      return this.ledger.setAttribution(token, { state: e instanceof StError && e.kind === 'definitive' ? 'failed' : 'unknown' });
+    }
+  }
+}
+
+/** VERIFY every field name against the exported marketing-ads OpenAPI before the production test. */
+export function buildAttributionPayload(target, attr) {
+  return {
+    ...target,
+    clickId: attr.gclid ?? attr.gbraid ?? attr.wbraid ?? null,
+    clickIdType: attr.gclid ? 'Gclid' : attr.gbraid ? 'Gbraid' : attr.wbraid ? 'Wbraid' : null,
+    utmSource: attr.utm_source ?? null,
+    utmMedium: attr.utm_medium ?? null,
+    utmCampaign: attr.utm_campaign ?? null,
+    utmTerm: attr.utm_term ?? null,
+    utmContent: attr.utm_content ?? null,
+    landingPageUrl: attr.landingPage ?? null,
+    referrerUrl: attr.referrer ?? null,
+    gaClientId: attr.gaClientId ?? null,
+  };
+}

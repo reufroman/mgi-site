@@ -1,0 +1,31 @@
+# Separate Worker for /api/booking/*. Not the live site's _worker.js.
+# Nothing here is deployed by Claude. Reu runs production publishes.
+name = "mgi-booking"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+
+# Integration (demo data) by default. Production gets its own [env.production] block at build-plan step 8.
+[vars]
+ST_ENV = "integration"
+ST_TENANT_ID = "1713601729"
+
+# Secrets (wrangler secret put): ST_APP_KEY, ST_CLIENT_ID, ST_CLIENT_SECRET, TURNSTILE_SECRET
+
+[[durable_objects.bindings]]
+name = "LEDGER"
+class_name = "BookingLedger"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BookingLedger"]
+
+# KV: office-editable config (mode, exposure rules) and edge-captured attribution.
+# [[kv_namespaces]]
+# binding = "CONFIG"
+# id = "<create at build-plan step 7>"
+# [[kv_namespaces]]
+# binding = "ATTR"
+# id = "<create at build-plan step 7>"
+
+# Route is added only at launch, on Reu's go:
+# routes = [{ pattern = "mgiheatingandair.com/api/booking/*", zone_name = "mgiheatingandair.com" }]
