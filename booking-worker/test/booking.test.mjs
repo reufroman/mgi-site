@@ -230,3 +230,16 @@ test('a definitive customer rejection falls back to a booking request', async ()
   assert.equal(client.count('createJob'), 0);
   assert.equal(client.count('createBooking'), 1);
 });
+
+test('attribution payload matches the verified webSessionData shape', async () => {
+  const { buildAttributionPayload } = await import('../src/booking.mjs');
+  const p = buildAttributionPayload({ bookingId: 5 }, { gclid: 'G1', utm_source: 'google', landingPage: 'https://mgiheatingandair.com/lp/furnace/', referrer: 'https://www.google.com/' });
+  assert.equal(p.bookingId, 5);
+  assert.equal(p.webSessionData.gclid, 'G1');
+  assert.equal(p.webSessionData.referrerUrl, 'https://www.google.com/');
+  const u = new URL(p.webSessionData.landingPageUrl);
+  assert.equal(u.searchParams.get('gclid'), 'G1');
+  assert.equal(u.searchParams.get('utm_source'), 'google');
+  const bare = buildAttributionPayload({ jobId: 7 }, {});
+  assert.deepEqual(bare, { jobId: 7, webSessionData: { landingPageUrl: '', referrerUrl: '' } });
+});

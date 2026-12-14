@@ -62,3 +62,24 @@ test('re-check finds a still-open window and rejects a taken one', () => {
   assert.equal(windowStillOpen(cap(slot('2026-12-15T16:00:00Z')), rules, NOW, w), true);
   assert.equal(windowStillOpen(cap(slot('2026-12-15T16:00:00Z', 2, { isAvailable: false })), rules, NOW, w), false);
 });
+
+test('flat capacity shape (verified Dec 14 2026) uses startUtc, not the local start with a fake Z', () => {
+  const flat = { availabilities: [{
+    start: '2026-12-15T09:00:00Z', end: '2026-12-15T11:00:00Z',
+    startUtc: '2026-12-15T16:00:00Z', endUtc: '2026-12-15T18:00:00Z',
+    totalAvailability: 2, openAvailability: 1, isAvailable: true, isExceedingIdealBookingPercentage: false,
+    technicians: [{ id: 1, status: 'Available' }],
+  }] };
+  const w = selectWindows(flat, rules, NOW);
+  assert.equal(w.length, 1);
+  assert.equal(w[0].start, '2026-12-15T16:00:00.000Z');
+  assert.equal(w[0].startHour, 9);
+});
+
+test('slot with openAvailability 0 is not offered even if totalAvailability is positive', () => {
+  const flat = { availabilities: [{
+    startUtc: '2026-12-15T16:00:00Z', endUtc: '2026-12-15T18:00:00Z', start: 'x', end: 'y',
+    totalAvailability: 0.66, openAvailability: 0, isAvailable: true, isExceedingIdealBookingPercentage: false,
+  }] };
+  assert.equal(selectWindows(flat, rules, NOW).length, 0);
+});

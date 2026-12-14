@@ -69,3 +69,35 @@ test('production host is used for production', () => {
   const c = new ServiceTitanClient({ env: 'production', tenantId: '1', clientId: 'c', clientSecret: 's', appKey: 'k', fetch: async () => {} });
   assert.match(c.url('jpm/v2', 'jobs'), /^https:\/\/api\.servicetitan\.io\/jpm\/v2\/tenant\/1\/jobs$/);
 });
+
+test('createJob wraps externalData with the app GUID; lookup passes the GUID', async () => {
+  const calls = [];
+  const fetch = async (url, init) => {
+    calls.push({ url: String(url), body: init.body });
+    if (String(url).includes('/connect/token')) return new Response(JSON.stringify({ access_token: 't', expires_in: 900 }), { status: 200 });
+    if (init.method === 'POST') return new Response(JSON.stringify({ id: 9 }), { status: 200 });
+    return new Response(JSON.stringify({ data: [{ id: 9, externalData: [{ key: 'mgiRequestId', value: 'r1' }] }], hasMore: false }), { status: 200 });
+  };
+  const c = new ServiceTitanClient({ env: 'integration', tenantId: '1', clientId: 'c', clientSecret: 's', appKey: 'k', externalDataGuid: 'g-1', fetch, sleep: async () => {} });
+  await c.createJob({ customerId: 1, externalData: [{ key: 'mgiRequestId', value: 'r1' }] });
+  const jobBody = JSON.parse(calls.find((x) => x.url.includes('/jobs') && x.body).body);
+  assert.deepEqual(jobBody.externalData, { applicationGuid: 'g-1', externalData: [{ key: 'mgiRequestId', value: 'r1' }] });
+  const found = await c.findJobByRequestId('r1', '2026-12-14T00:00:00Z');
+  assert.deepEqual(found, { complete: true, jobId: 9 });
+  assert.match(calls.at(-1).url, /externalDataApplicationGuid=g-1/);
+  assert.doesNotMatch(calls.at(-1).url, /createdOnOrAfter/);
+});
+
+test('without the GUID, lookup cannot prove absence', async () => {
+  const c = new ServiceTitanClient({ env: 'integration', tenantId: '1', clientId: 'c', clientSecret: 's', appKey: 'k', fetch: async () => { throw new Error('no call expected'); } });
+  assert.deepEqual(await c.findJobByRequestId('r1', 'x'), { complete: false });
+});
+
+test('attribution writes accept a 200 with an empty body', async () => {
+  const fetch = async (url) => String(url).includes('/connect/token')
+    ? new Response(JSON.stringify({ access_token: 't', expires_in: 900 }), { status: 200 })
+    : new Response('', { status: 200 });
+  const c = new ServiceTitanClient({ env: 'integration', tenantId: '1', clientId: 'c', clientSecret: 's', appKey: 'k', fetch, sleep: async () => {} });
+  assert.deepEqual(await c.createWebBookingAttribution({ bookingId: 1, webSessionData: { landingPageUrl: '', referrerUrl: '' } }), {});
+  assert.deepEqual(await c.createScheduledJobAttribution({ jobId: 1, webSessionData: { landingPageUrl: '', referrerUrl: '' } }), {});
+});

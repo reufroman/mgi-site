@@ -23,6 +23,16 @@ function dayDiff(a, b) {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
 }
 
+/** Capacity slots as a flat list, whether the response is flat (current API) or nested timeslots[]. */
+export function flattenSlots(capacity) {
+  const out = [];
+  for (const a of capacity?.availabilities ?? []) {
+    if (Array.isArray(a?.timeslots)) out.push(...a.timeslots);
+    else if (a) out.push(a);
+  }
+  return out;
+}
+
 /**
  * @typedef {{
  *   horizonDays:number, initialDays:number, maxPerDay:number, minLeadMinutes:number,
@@ -32,7 +42,11 @@ function dayDiff(a, b) {
  */
 
 /**
- * @param {any} capacity ServiceTitan capacity response ({availabilities:[{timeslots:[...]}]})
+ * @param {any} capacity ServiceTitan capacity response. Verified Dec 14 2026 against the integration tenant:
+ *   {timeStamp, availabilities:[{start, end, startUtc, endUtc, businessUnitIds, totalAvailability,
+ *   openAvailability, technicians:[{id,name,status,hasRequiredSkills}], isAvailable,
+ *   isExceedingIdealBookingPercentage}]}. `start`/`end` are tenant-local clock times with a misleading
+ *   trailing Z; only startUtc/endUtc are real instants. Older mirrors showed nested timeslots[]; both read.
  * @param {ExposureRules} rules effective rules for the chosen need
  * @param {Date} now
  * @returns {{start:string,end:string,date:string,startHour:number,initial:boolean}[]}
@@ -42,13 +56,14 @@ export function selectWindows(capacity, rules, now) {
   const today = localParts(now).date;
   const seen = new Set();
   const out = [];
-  for (const availability of capacity?.availabilities ?? []) {
-    for (const slot of availability?.timeslots ?? []) {
+  for (const slot of flattenSlots(capacity)) {
+    {
       if (!slot?.isAvailable) continue;
       if (!(Number(slot.totalAvailability) > 0)) continue;
+      if (slot.openAvailability !== undefined && slot.openAvailability !== null && !(Number(slot.openAvailability) > 0)) continue;
       if (rules.excludeOverIdeal && slot.isExceedingIdealBookingPercentage) continue;
-      const start = new Date(slot.start);
-      const end = new Date(slot.end);
+      const start = new Date(slot.startUtc ?? slot.start);
+      const end = new Date(slot.endUtc ?? slot.end);
       if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || end <= start) continue;
       if (start.getTime() - nowMs < rules.minLeadMinutes * 60_000) continue;
       const local = localParts(start);

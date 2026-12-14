@@ -124,7 +124,7 @@ export class BookingService {
         summary: buildSummary(v),
         appointments: [{ start: v.window.start, end: v.window.end, arrivalWindowStart: v.window.start, arrivalWindowEnd: v.window.end }],
         ...(this.cfg.webBookedTagTypeId ? { tagTypeIds: [this.cfg.webBookedTagTypeId] } : {}),
-        externalData: [{ key: 'mgiRequestId', value: v.token }], // VERIFY externalData shape and searchability
+        externalData: [{ key: 'mgiRequestId', value: v.token }], // client wraps with the app GUID
       });
       rec = await this.ledger.transition(v.token, rec.version, 'booked', { st: { jobId } });
       return { status: 200, body: publicView(rec, this.cfg), attribute: true };
@@ -149,7 +149,7 @@ export class BookingService {
         source: 'MGI website',
         name: `${v.firstName} ${v.lastName}`,
         address: { street: v.address.street, unit: v.address.unit ?? undefined, city: v.address.city, state: v.address.state, zip: v.address.zip, country: 'USA' },
-        contacts: [{ type: 'Phone', value: v.phone }, ...(v.email ? [{ type: 'Email', value: v.email }] : [])], // VERIFY enum
+        contacts: [{ type: 'Phone', value: v.phone }, ...(v.email ? [{ type: 'Email', value: v.email }] : [])], // accepted Dec 14 2026
         customerType: 'Residential',
         ...(v.window ? { start: v.window.start } : {}),
         summary: buildSummary(v) + (v.window ? '\nRequested window (not reserved).' : ''),
@@ -159,6 +159,9 @@ export class BookingService {
         priority: need.priority,
         externalId: v.token,
         isSendConfirmationEmail: false,
+        // Required by CRM bookings (verified Dec 14 2026). The form does not ask; the office matches
+        // existing customers when it converts the booking (open decision D5).
+        isFirstTimeClient: true,
       });
       rec = await this.ledger.transition(v.token, rec.version, 'requested', { st: { bookingId } });
       return { status: 200, body: publicView(rec, this.cfg), attribute: true };
@@ -217,19 +220,21 @@ export class BookingService {
   }
 }
 
-/** VERIFY every field name against the exported marketing-ads OpenAPI before the production test. */
+/**
+ * Marketing Ads webSessionData. Verified Dec 14 2026: landingPageUrl and referrerUrl are required; extra
+ * keys (gclid) are accepted. The click ids and UTMs ride on the landing page URL query, where ServiceTitan
+ * reads them from DNI sessions too, and gclid is also sent as its own field.
+ */
 export function buildAttributionPayload(target, attr) {
-  return {
-    ...target,
-    clickId: attr.gclid ?? attr.gbraid ?? attr.wbraid ?? null,
-    clickIdType: attr.gclid ? 'Gclid' : attr.gbraid ? 'Gbraid' : attr.wbraid ? 'Wbraid' : null,
-    utmSource: attr.utm_source ?? null,
-    utmMedium: attr.utm_medium ?? null,
-    utmCampaign: attr.utm_campaign ?? null,
-    utmTerm: attr.utm_term ?? null,
-    utmContent: attr.utm_content ?? null,
-    landingPageUrl: attr.landingPage ?? null,
-    referrerUrl: attr.referrer ?? null,
-    gaClientId: attr.gaClientId ?? null,
-  };
+  let landing = attr.landingPage ?? '';
+  try {
+    const u = new URL(landing);
+    for (const k of ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
+      if (attr[k] && !u.searchParams.has(k)) u.searchParams.set(k, attr[k]);
+    }
+    landing = u.toString();
+  } catch { /* keep as given */ }
+  const webSessionData = { landingPageUrl: landing, referrerUrl: attr.referrer ?? '' };
+  if (attr.gclid) webSessionData.gclid = attr.gclid;
+  return { ...target, webSessionData };
 }

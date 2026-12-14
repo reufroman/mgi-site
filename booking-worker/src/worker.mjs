@@ -13,6 +13,7 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 function stClient(env) {
   return new ServiceTitanClient({
     env: env.ST_ENV, tenantId: env.ST_TENANT_ID, clientId: env.ST_CLIENT_ID, clientSecret: env.ST_CLIENT_SECRET, appKey: env.ST_APP_KEY,
+    externalDataGuid: env.ST_EXTERNAL_DATA_GUID,
   });
 }
 

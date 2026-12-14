@@ -38,7 +38,7 @@ export function classifyWriteStatus(status) {
 export class ServiceTitanClient {
   /**
    * @param {{env:'integration'|'production', tenantId:string, clientId:string, clientSecret:string,
-   *   appKey:string, fetch?:typeof fetch, now?:()=>number, timeoutMs?:number, readRetries?:number,
+   *   appKey:string, externalDataGuid?:string, fetch?:typeof fetch, now?:()=>number, timeoutMs?:number, readRetries?:number,
    *   sleep?:(ms:number)=>Promise<void>}} opts
    */
   constructor(opts) {
@@ -52,6 +52,9 @@ export class ServiceTitanClient {
     this.clientId = opts.clientId;
     this.clientSecret = opts.clientSecret;
     this.appKey = opts.appKey;
+    // The app's External Data Application GUID from the developer portal. JPM requires it to write
+    // externalData and to filter jobs by it (verified Dec 14 2026). Not a secret.
+    this.externalDataGuid = opts.externalDataGuid ?? null;
     this.fetch = opts.fetch ?? globalThis.fetch.bind(globalThis);
     this.now = opts.now ?? Date.now;
     this.timeoutMs = opts.timeoutMs ?? 10_000;
@@ -126,7 +129,7 @@ export class ServiceTitanClient {
   }
 
   /** A write: one attempt. A 401 is safe to repeat once because the provider did not process it. */
-  async write(url, body) {
+  async write(url, body, { emptyOk = false } = {}) {
     let res;
     try {
       res = await this.send('POST', url, body, await this.token());
@@ -137,6 +140,11 @@ export class ServiceTitanClient {
     }
     const kind = classifyWriteStatus(res.status);
     if (kind === 'ok') {
+      if (emptyOk) {
+        const text = await res.text().catch(() => '');
+        if (!text) return {};
+        try { return JSON.parse(text); } catch { return {}; }
+      }
       try {
         return await res.json();
       } catch {
@@ -158,18 +166,22 @@ export class ServiceTitanClient {
 
   // ---- CRM --------------------------------------------------------------------------------
 
-  /** CRM v2 POST /customers. Returns {id, locations:[{id}]...}. VERIFY response shape for location id. */
+  /**
+   * CRM v2 POST /customers. Verified Dec 14 2026: a top-level billing `address` is required as well as
+   * the location address; the response carries locations[0].id and ServiceTitan assigns the zone by ZIP.
+   */
   async createCustomer({ name, address, phone, email, zoneId }) {
-    const contacts = [{ type: 'MobilePhone', value: phone }]; // VERIFY contact type enum
+    const contacts = [{ type: 'MobilePhone', value: phone }]; // MobilePhone accepted (verified Dec 14 2026)
     if (email) contacts.push({ type: 'Email', value: email });
     const data = await this.write(this.url('crm/v2', 'customers'), {
       name,
       type: 'Residential',
+      address: { ...address, country: 'USA' },
       locations: [{ name, address: { ...address, country: 'USA' }, ...(zoneId ? { zoneId } : {}) }],
       contacts,
     });
     const customerId = data?.id;
-    const locationId = data?.locations?.[0]?.id; // VERIFY
+    const locationId = data?.locations?.[0]?.id;
     if (!customerId || !locationId) throw new StError('unknown', 200, 'Customer created without readable customer or location id');
     return { customerId, locationId };
   }
@@ -183,21 +195,32 @@ export class ServiceTitanClient {
 
   // ---- JPM --------------------------------------------------------------------------------
 
-  /** JPM v2 POST /jobs with one appointment. */
+  /**
+   * JPM v2 POST /jobs with one appointment. Verified Dec 14 2026: externalData is an object
+   * {applicationGuid, externalData:[{key,value}]}, not an array. Callers pass the array; we wrap it.
+   */
   async createJob(job) {
-    const data = await this.write(this.url('jpm/v2', 'jobs'), job);
+    const body = { ...job };
+    if (Array.isArray(job.externalData)) {
+      if (this.externalDataGuid) body.externalData = { applicationGuid: this.externalDataGuid, externalData: job.externalData };
+      else delete body.externalData; // without the GUID ServiceTitan rejects the job; reconciliation then reports incomplete
+    }
+    const data = await this.write(this.url('jpm/v2', 'jobs'), body);
     if (!data?.id) throw new StError('unknown', 200, 'Job created without a readable id');
     return { jobId: data.id };
   }
 
   /**
-   * Find a job we created, by our request id in externalData. VERIFY the filter exists.
+   * Find a job we created, by our request id in externalData. Verified Dec 14 2026: the filter works and
+   * requires externalDataApplicationGuid; an unknown value returns data:[] with hasMore:false. ServiceTitan
+   * rejects external-data searches combined with other filters (createdOnOrAfter -> 400), so none are sent.
    * Returns {complete:boolean, jobId?:number}. complete=false means the search cannot prove absence.
    */
   async findJobByRequestId(requestId, createdOnOrAfter) {
+    if (!this.externalDataGuid) return { complete: false };
     try {
       const data = await this.read('GET', this.url('jpm/v2', 'jobs', {
-        externalDataKey: 'mgiRequestId', externalDataValues: requestId, createdOnOrAfter, pageSize: 50,
+        externalDataApplicationGuid: this.externalDataGuid, externalDataKey: 'mgiRequestId', externalDataValues: requestId, pageSize: 50,
       }));
       const match = (data?.data ?? []).find((j) => (j.externalData ?? []).some((x) => x.key === 'mgiRequestId' && x.value === requestId));
       return { complete: data?.hasMore === false, jobId: match?.id };
@@ -208,13 +231,21 @@ export class ServiceTitanClient {
 
   // ---- Marketing Ads ----------------------------------------------------------------------
 
-  /** Documented by ServiceTitan Integrations (Dec 10): needs Marketing Pro with Ads + Ads Optimizer. VERIFY path and fields. */
+  /**
+   * Marketing Ads v2 POST /web-booking-attributions, after a CRM booking. Verified Dec 14 2026 on the
+   * integration tenant: path segment is `marketingads` (no dash); body {bookingId, webSessionData:
+   * {landingPageUrl, referrerUrl, ...}}; success is 200 with an empty body. Crediting needs Marketing Pro
+   * with Ads + Ads Optimizer (ServiceTitan, Dec 10).
+   */
   createWebBookingAttribution(payload) {
-    return this.write(this.url('marketing-ads/v2', 'web-booking-attributions'), payload);
+    return this.write(this.url('marketingads/v2', 'web-booking-attributions'), payload, { emptyOk: true });
   }
 
-  /** Exists per public tooling; fields and Google Ads action unconfirmed. VERIFY path and fields. */
+  /**
+   * Marketing Ads v2 POST /job-attributions for a job booked directly. Verified Dec 14 2026: body
+   * {jobId, webSessionData}; 200 with an empty body. Which Google Ads action it feeds is still unconfirmed.
+   */
   createScheduledJobAttribution(payload) {
-    return this.write(this.url('marketing-ads/v2', 'scheduled-job-attributions'), payload);
+    return this.write(this.url('marketingads/v2', 'job-attributions'), payload, { emptyOk: true });
   }
 }

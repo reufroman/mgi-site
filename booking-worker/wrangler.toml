@@ -8,6 +8,8 @@ compatibility_date = "2026-12-01"
 [vars]
 ST_ENV = "integration"
 ST_TENANT_ID = "1713601729"
+# External Data Application GUID of the registered app (developer portal, app 22151). Not a secret.
+ST_EXTERNAL_DATA_GUID = "6be3c717-83a3-4f79-a1d4-aa6f80b0d4eb"
 
 # Secrets (wrangler secret put): ST_APP_KEY, ST_CLIENT_ID, ST_CLIENT_SECRET, TURNSTILE_SECRET
 
