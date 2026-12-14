@@ -221,3 +221,12 @@ test('summary carries language preference and customer words for the office', ()
   assert.match(s, /Spanish/);
   assert.match(s, /Gate code 1234/);
 });
+
+test('a definitive customer rejection falls back to a booking request', async () => {
+  const client = fakeClient({ createCustomer: async () => { throw new StError('definitive', 400, 'bad address'); } });
+  const { svc } = setup(client);
+  const r = await svc.book(submission());
+  assert.equal(r.body.state, 'requested');
+  assert.equal(client.count('createJob'), 0);
+  assert.equal(client.count('createBooking'), 1);
+});

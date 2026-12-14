@@ -108,6 +108,8 @@ export class BookingService {
         email: v.email,
       });
     } catch (e) {
+      // A definitive customer rejection (bad address, contact format) still reaches the office as a request.
+      if (e instanceof StError && e.kind === 'definitive') return this.bookRequest(v, rec, 'customer_rejected');
       return this.onWriteError(v, rec, e, 'customer');
     }
     rec = await this.ledger.transition(v.token, rec.version, 'submitting', { stage: 'job', st: { customerId: ids.customerId, locationId: ids.locationId } });
