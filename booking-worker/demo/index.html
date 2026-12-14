@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Private demo of the MGI booking widget. Books into ServiceTitan's TEST account only.
+     No tag manager, no analytics, no ad pixels, no call tracking. Never indexed. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MGI online booking (demo)</title>
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/booking-widget.css">
+<style>
+body{padding:0}.demo-bar{background:#8a2d1f;color:#fff;padding:12px 20px;font-size:14px;text-align:center}
+.demo-bar a{color:#fff}main{padding:32px 0 64px}.demo-note{font-size:14px;color:var(--slate);max-width:60ch}
+.lang a{margin-right:16px;font-size:14px}
+</style></head>
+<body>
+<div class="demo-bar"><strong>DEMO.</strong> Bookings go into ServiceTitan's test account, not MGI's real schedule. Use made-up names and the phone number 555-555-0100.</div>
+<main class="wrap">
+  <p class="lang"><a href="?lang=en">English</a><a href="?lang=es">Español</a></p>
+  <h1 id="title">Book your visit</h1>
+  <div class="booking-widget" id="w"></div>
+  <p class="demo-note">Demo times follow a sample weekday schedule. On the live site, times come from MGI's real ServiceTitan capacity.</p>
+</main>
+<script type="module">
+import { mountBookingWidget } from '/booking-widget.mjs';
+import { BOOKING_STRINGS } from '/booking-strings.mjs';
+const lang = new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'en';
+document.documentElement.lang = lang;
+if (lang === 'es') document.getElementById('title').textContent = 'Reserve su visita';
+mountBookingWidget(document.getElementById('w'), { lang, strings: BOOKING_STRINGS, phone: '(970) 287-1673', privacyHref: 'https://mgiheatingandair.com/privacy-policy/' });
+</script></body></html>

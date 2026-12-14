@@ -31,3 +31,27 @@ new_sqlite_classes = ["BookingLedger"]
 
 # Route is added only at launch, on Reu's go:
 # routes = [{ pattern = "mgiheatingandair.com/api/booking/*", zone_name = "mgiheatingandair.com" }]
+
+# Private demo for MGI review (Dec 15 2026). Test tenant only, stand-in capacity, no tracking, noindex.
+# Deploy from booking-worker/: node scripts/build-demo.mjs && npx wrangler deploy --env demo
+# Then set secrets with --env demo, and put Cloudflare Access in front of the workers.dev URL.
+[env.demo]
+name = "mgi-booking-demo"
+workers_dev = true
+
+[env.demo.assets]
+directory = "./demo/dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[env.demo.vars]
+ST_ENV = "integration"
+ST_TENANT_ID = "1713601729"
+ST_EXTERNAL_DATA_GUID = "6be3c717-83a3-4f79-a1d4-aa6f80b0d4eb"
+DEMO_CAPACITY = "synthetic"
+# Test-tenant ids (Dec 14 readback). Tune-up and estimate have no demo job type, so they borrow "No heat".
+BOOKING_CONFIG = '''{"mode": "live", "needs": {"no-heat": {"jobTypeId": 2075, "businessUnitId": 1165}, "no-cooling": {"jobTypeId": 2076, "businessUnitId": 1165}, "tune-up": {"jobTypeId": 2075, "businessUnitId": 1167}, "estimate": {"jobTypeId": 2075, "businessUnitId": 1163}, "other": {"jobTypeId": 2075, "businessUnitId": 1165}}, "serviceZips": ["80550", "80534", "80513", "80537", "80538", "80524", "80525", "80526", "80528", "80543", "80615", "80620", "80631", "80634"], "campaignId": 1958, "bookingProviderId": 38529}'''
+
+[[env.demo.durable_objects.bindings]]
+name = "LEDGER"
+class_name = "BookingLedger"

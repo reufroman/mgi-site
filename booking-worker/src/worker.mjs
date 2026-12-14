@@ -6,21 +6,32 @@ import { resolveConfig, effectivePath, rulesFor, NEEDS } from './config.mjs';
 import { selectWindows, localParts } from './availability.mjs';
 import { Ledger } from './ledger.mjs';
 import { BookingService } from './booking.mjs';
+import { syntheticCapacity } from './demo-capacity.mjs';
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 
+/** Demo stand-in capacity is allowed only against the integration tenant, never production. */
+export const demoCapacityOn = (env) => env.DEMO_CAPACITY === 'synthetic' && env.ST_ENV === 'integration';
+
 function stClient(env) {
-  return new ServiceTitanClient({
+  const client = new ServiceTitanClient({
     env: env.ST_ENV, tenantId: env.ST_TENANT_ID, clientId: env.ST_CLIENT_ID, clientSecret: env.ST_CLIENT_SECRET, appKey: env.ST_APP_KEY,
     externalDataGuid: env.ST_EXTERNAL_DATA_GUID,
   });
+  if (demoCapacityOn(env)) client.getCapacity = async (q) => syntheticCapacity(q);
+  return client;
 }
 
-async function loadConfig(env) {
+/** Config precedence: office-edited KV, then the deploy's BOOKING_CONFIG var, then safe defaults. */
+export async function loadConfig(env) {
   const stored = env.CONFIG ? await env.CONFIG.get('booking-config', 'json') : null;
-  return resolveConfig(stored);
+  if (stored) return resolveConfig(stored);
+  const fromVar = typeof env.BOOKING_CONFIG === 'string' ? JSON.parse(env.BOOKING_CONFIG) : env.BOOKING_CONFIG;
+  return resolveConfig(fromVar ?? null);
 }
+
+const NOINDEX = { 'x-robots-tag': 'noindex, nofollow' };
 
 function sameOrigin(request) {
   const origin = request.headers.get('origin');
@@ -97,6 +108,13 @@ export default {
       const token = url.searchParams.get('token') ?? '';
       const stub = env.LEDGER.get(env.LEDGER.idFromName('mgi'));
       return stub.fetch(`https://ledger/status?token=${encodeURIComponent(token)}`);
+    }
+    // Demo deploy only: anything that is not the API is the static demo page (never indexed).
+    if (env.ASSETS && !url.pathname.startsWith('/api/')) {
+      const res = await env.ASSETS.fetch(request);
+      const out = new Response(res.body, res);
+      for (const [k, v] of Object.entries(NOINDEX)) out.headers.set(k, v);
+      return out;
     }
     return json({ error: 'not_found' }, 404);
   },
