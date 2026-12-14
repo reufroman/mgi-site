@@ -38,3 +38,6 @@
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:767px){.booking-widget{padding:20px;border-radius:14px}.bw-slot{font-size:15px;padding:12px 8px}.bw-tiles,.bw-choices{grid-template-columns:1fr}.bw-tile:last-child:nth-child(odd){grid-column:auto}.bw-slots{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.bw-skel{animation:none}}
+.bw-zipline{font-size:14px;color:var(--slate);margin:0 0 8px}
+.bw-addr{font-size:15px;color:var(--slate);margin:-12px 0 20px}
+.bw-more{margin-bottom:16px}.bw-more summary{font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--teal)}.bw-more .field{margin-top:8px}

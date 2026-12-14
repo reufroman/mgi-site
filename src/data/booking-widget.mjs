@@ -39,7 +39,7 @@ export function mountBookingWidget(root, opts) {
   const telHref = `tel:+1${String(opts.phone).replace(/\D/g, '').slice(-10)}`;
   const state = {
     step: 1, need: new URLSearchParams(location.search).get('need'), systemDown: null,
-    zip: '', windows: [], path: 'job', window: null, showAll: false, token: newToken(),
+    zip: '', windows: [], path: 'job', window: null, form: {}, pendingErrors: null, showAll: false, token: newToken(),
     notice: null, sending: false, result: null, startedAt: Date.now(),
   };
   if (!t.needs[state.need]) state.need = null;
@@ -65,7 +65,7 @@ export function mountBookingWidget(root, opts) {
       el('div', { class: 'bw-head' },
         el('p', { class: 'bw-step', 'aria-live': 'polite' }, state.result ? '' : fill(t.stepOf, { n: state.step })),
         el('a', { class: 'bw-call', href: telHref }, fill(t.callUs, { phone: opts.phone }))),
-      state.result ? renderResult() : state.step === 1 ? renderStep1() : state.step === 2 ? renderStep2() : renderStep3(),
+      state.result ? renderResult() : [null, renderStep1, renderStep2, renderStep3, renderStep4][state.step](),
     );
     const focus = root.querySelector('[data-autofocus]');
     if (focus) focus.focus({ preventScroll: false });
@@ -163,44 +163,76 @@ export function mountBookingWidget(root, opts) {
     render();
   }
 
+  const field = (name, label, attrs = {}) => el('div', { class: 'field' },
+    el('label', { for: `bw-${name}` }, label),
+    attrs.textarea
+      ? el('textarea', { id: `bw-${name}`, name, maxlength: '500', rows: '3' }, state.form[name] ?? '')
+      : el('input', { id: `bw-${name}`, name, 'aria-describedby': `bw-${name}-error`, value: state.form[name] ?? '', ...attrs }),
+    el('p', { id: `bw-${name}-error`, class: 'field-error' }));
+  const keep = (form) => { for (const [k, v] of new FormData(form)) state.form[k] = String(v); };
+  const picked = () => (state.window ? el('p', { class: 'bw-picked' }, windowText(state.window)) : null);
+
+  // Step 3: address. Lower commitment than name and phone, and it is what dispatch needs most.
   function renderStep3() {
-    const field = (name, label, attrs = {}) => el('div', { class: 'field' },
-      el('label', { for: `bw-${name}` }, label),
-      attrs.textarea
-        ? el('textarea', { id: `bw-${name}`, name, maxlength: '500', rows: '3' })
-        : el('input', { id: `bw-${name}`, name, 'aria-describedby': `bw-${name}-error`, ...attrs }),
-      el('p', { id: `bw-${name}-error`, class: 'field-error' }));
+    const form = el('form', {
+      class: 'bw-form', novalidate: true,
+      onsubmit: (e) => {
+        e.preventDefault();
+        keep(e.currentTarget);
+        const errors = addressErrors(state.form);
+        if (Object.keys(errors).length) return showErrors(e.currentTarget, errors);
+        track('booking_address_entered', { need: state.need });
+        go(4);
+      },
+    },
+      field('street', t.street, { autocomplete: 'address-line1', required: true, maxlength: '120', 'data-autofocus': true }),
+      el('div', { class: 'field-grid' },
+        field('unit', t.unit, { autocomplete: 'address-line2', maxlength: '30' }),
+        field('city', t.city, { autocomplete: 'address-level2', required: true, maxlength: '60' })),
+      el('p', { class: 'bw-zipline' }, `${t.zipLabel}: ${state.zip}`),
+      el('button', { class: 'button bw-submit', type: 'submit' }, t.continue),
+      el('button', { type: 'button', class: 'button outline small bw-back', onclick: (e) => { keep(e.currentTarget.form); go(2); } }, t.back),
+    );
+    const section = el('section', { class: 'bw-panel' }, el('h2', {}, t.q3), picked(), form);
+    if (state.pendingErrors) { const errs = state.pendingErrors; state.pendingErrors = null; queueMicrotask(() => showErrors(form, errs)); }
+    return section;
+  }
+
+  // Step 4: name and phone, then book. Email, note and language stay optional and out of the way.
+  function renderStep4() {
     const label = state.window
       ? fill(state.path === 'booking' ? t.request : t.book, { window: shortWindow(state.window) })
       : t.requestNoWindow;
+    const noteOpen = Boolean(state.form.notes);
     const form = el('form', { class: 'bw-form', novalidate: true, onsubmit: submit },
       el('div', { class: 'field-grid' },
         field('firstName', t.firstName, { autocomplete: 'given-name', required: true, maxlength: '60', 'data-autofocus': true }),
         field('lastName', t.lastName, { autocomplete: 'family-name', required: true, maxlength: '60' })),
-      el('div', { class: 'field-grid' },
-        field('phone', t.phone, { type: 'tel', inputmode: 'tel', autocomplete: 'tel-national', required: true, maxlength: '20' }),
-        field('email', t.email, { type: 'email', autocomplete: 'email', maxlength: '120' })),
-      field('street', t.street, { autocomplete: 'address-line1', required: true, maxlength: '120' }),
-      el('div', { class: 'field-grid' },
-        field('unit', t.unit, { autocomplete: 'address-line2', maxlength: '30' }),
-        field('city', t.city, { autocomplete: 'address-level2', required: true, maxlength: '60' })),
-      field('notes', t.notes, { textarea: true }),
+      field('phone', t.phone, { type: 'tel', inputmode: 'tel', autocomplete: 'tel-national', required: true, maxlength: '20' }),
+      field('email', t.email, { type: 'email', autocomplete: 'email', maxlength: '120' }),
+      el('details', { class: 'bw-more', open: noteOpen }, el('summary', {}, t.addNote), field('notes', t.notes, { textarea: true })),
       el('fieldset', { class: 'bw-lang' }, el('legend', {}, t.language),
-        ['en', 'es'].map((code) => el('label', {}, el('input', { type: 'radio', name: 'language', value: code, checked: code === opts.lang }), code === 'en' ? 'English' : 'Español'))),
+        ['en', 'es'].map((code) => el('label', {}, el('input', { type: 'radio', name: 'language', value: code, checked: code === (state.form.language ?? opts.lang) }), code === 'en' ? 'English' : 'Español'))),
       el('p', { class: 'small-copy' }, t.consent, ' ', opts.privacyHref ? el('a', { href: opts.privacyHref, target: '_blank', rel: 'noopener' }, t.privacy) : null),
-      el('div', { class: 'bw-status', role: 'status', 'aria-live': 'polite' }),
       el('button', { class: 'button bw-submit', type: 'submit', disabled: state.sending }, state.sending ? t.sending : label),
-      el('button', { type: 'button', class: 'button outline small bw-back', onclick: () => go(2) }, t.back),
+      el('button', { type: 'button', class: 'button outline small bw-back', onclick: (e) => { keep(e.currentTarget.form); go(3); } }, t.back),
     );
     return el('section', { class: 'bw-panel' },
-      el('h2', {}, t.q3),
-      state.window ? el('p', { class: 'bw-picked' }, windowText(state.window)) : null,
+      el('h2', {}, t.q4),
+      picked(),
+      el('p', { class: 'bw-addr' }, [state.form.street, state.form.unit, state.form.city].filter(Boolean).join(', ')),
       form);
+  }
+
+  function addressErrors(f) {
+    const e = {};
+    for (const k of ['street', 'city']) if (!String(f[k] ?? '').trim()) e[k] = t.required;
+    return e;
   }
 
   function clientErrors(fd) {
     const e = {};
-    for (const k of ['firstName', 'lastName', 'street', 'city']) if (!String(fd.get(k) ?? '').trim()) e[k] = t.required;
+    for (const k of ['firstName', 'lastName']) if (!String(fd.get(k) ?? '').trim()) e[k] = t.required;
     const digits = String(fd.get('phone') ?? '').replace(/\D/g, '');
     if (!(digits.length === 10 || (digits.length === 11 && digits.startsWith('1')))) e.phone = t.invalidPhone;
     const email = String(fd.get('email') ?? '').trim();
@@ -225,6 +257,7 @@ export function mountBookingWidget(root, opts) {
     e.preventDefault();
     if (state.sending) return;
     const form = e.currentTarget;
+    keep(form);
     const fd = new FormData(form);
     const errors = clientErrors(fd);
     if (Object.keys(errors).length) return showErrors(form, errors);
@@ -235,7 +268,7 @@ export function mountBookingWidget(root, opts) {
     const body = {
       token: state.token, need: state.need, systemDown: state.systemDown,
       firstName: fd.get('firstName'), lastName: fd.get('lastName'), phone: fd.get('phone'), email: fd.get('email') || '',
-      address: { street: fd.get('street'), unit: fd.get('unit') || '', city: fd.get('city'), zip: state.zip },
+      address: { street: state.form.street, unit: state.form.unit || '', city: state.form.city, zip: state.zip },
       notes: fd.get('notes') || '', language: fd.get('language') || opts.lang, window: state.window,
       turnstile: window.turnstile?.getResponse?.() ?? null,
     };
@@ -245,6 +278,10 @@ export function mountBookingWidget(root, opts) {
       data = await res.json().catch(() => null);
       if (res.status === 400 && data?.errors) {
         state.sending = false;
+        if (data.errors.street || data.errors.city || data.errors.zip) {
+          state.pendingErrors = data.errors;
+          return go(3);
+        }
         form.querySelector('.bw-submit').disabled = false;
         return showErrors(form, data.errors);
       }
@@ -304,6 +341,15 @@ export function mountBookingWidget(root, opts) {
     if (step === 2 && state.zip && !state.windows.length && !state.loading) return loadWindows();
     render();
   }
+
+  // Clear a field's error as soon as the person edits it.
+  root.addEventListener('input', (e) => {
+    const input = e.target;
+    if (!(input instanceof HTMLElement) || !input.hasAttribute('aria-invalid')) return;
+    input.removeAttribute('aria-invalid');
+    const p = root.querySelector(`#bw-${input.getAttribute('name')}-error`);
+    if (p) p.textContent = '';
+  });
 
   if (state.need && !REPAIR.has(state.need)) state.step = 2;
   render();
