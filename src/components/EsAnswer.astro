@@ -1,0 +1,45 @@
+---
+// Spanish homeowner answer article. Mirrors AnswerArticle.astro (English) in structure.
+import {esByPageId,esLinkHtml,esPages,esLink} from '../data/es.mjs';
+import {byId} from '../data/catalog.mjs';
+import {answerCategoryProfiles} from '../data/answer-categories.mjs';
+interface Props {page:any;}
+const {page}=Astro.props;
+const linked=esLinkHtml(page.bodyHtml);
+let index=0;const html=linked.replace(/<h2>/g,()=>`<h2 id="seccion-${++index}">`);
+const headings=[...html.matchAll(/<h2 id="(seccion-\d+)">(.*?)<\/h2>/g)].map(m=>({id:m[1],title:m[2].replace(/<[^>]+>/g,'')}));
+const split=html.indexOf('<h2');const opening=split<0?html:html.slice(0,split);const body=split<0?'':html.slice(split);
+const ctaRoute=byId(page.cta.pageId)?.canonical_route;const cta=ctaRoute?esLink(ctaRoute):null;
+const categoryId=Object.entries(answerCategoryProfiles).find(([,p]:any)=>p.topics.includes(page.topicId))?.[0];
+const category=categoryId?esByPageId(categoryId):null;
+const hub=esByPageId('ST-012');
+const related=page.related.map((id:string)=>esByPageId(id)).filter(Boolean);
+---
+<article class="answer-article es-answer-article" data-es-answer={page.sourceId} data-source-hash={page.sourceHash}>
+ <div class="wrap">
+  <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/es/">Inicio</a><span aria-hidden="true">/</span>{hub?<a href={hub.esRoute}>Respuestas para su hogar</a>:<span>Respuestas</span>}<span aria-hidden="true">/</span><span aria-current="page">{page.category}</span></nav>
+  <header class="article-header"><p class="article-category">{page.category}</p><h1>{page.title}</h1><p class="article-meta">Guía para su hogar <span aria-hidden="true">·</span> {page.minutes} min de lectura</p></header>
+  <div class:list={["article-opening",{"article-safety":page.urgent}]}><div class="answer-source" set:html={opening}/></div>
+  <div class="article-grid"><div class="article-body"><div class="answer-source" set:html={body}/>
+   {cta&&<aside class="article-cta"><p class="article-category">Su siguiente paso</p><h2>{page.cta.heading}</h2><p>{page.cta.body}</p><a class="button" href={cta.href} hreflang={cta.english?'en':undefined}>{page.cta.label}{cta.english&&' (en inglés)'} <span aria-hidden="true">↗</span></a>{page.cta.note&&<p class="article-cta-note">{page.cta.note}</p>}</aside>}
+  </div>{headings.length>0&&<aside class="article-sidebar" aria-label="Contenido de la guía"><details open><summary>En esta guía</summary><nav><ol>{headings.map(h=><li><a href={`#${h.id}`}>{h.title}</a></li>)}</ol></nav></details>{category&&<div class="article-library"><h2>¿Otra pregunta sobre su casa?</h2><a href={category.esRoute}>Más respuestas: {category.eyebrow||category.title} <span aria-hidden="true">↗</span></a></div>}</aside>}</div>
+  {related.length>0&&<section class="article-related"><h2>Siga leyendo.</h2><div>{related.map((r:any)=><a href={r.esRoute}><span>{r.category}</span><h3>{r.title}</h3><span aria-hidden="true">Leer la guía ↗</span></a>)}</div></section>}
+  {hub&&<nav class="article-return" aria-label="Volver a las respuestas"><a href={hub.esRoute}>← Todas las respuestas para su hogar</a></nav>}
+ </div>
+</article>
+<style>
+.es-answer-article{padding:36px 0 72px;background:var(--warm)}.es-answer-article .article-header{max-width:1040px;padding:12px 0 36px}.es-answer-article h1{font-size:clamp(34px,4.2vw,58px);line-height:1.1;margin:16px 0 22px}
+.es-answer-article .article-category{font:700 13px/1.5 Manrope,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}.es-answer-article .article-meta{font-size:14px;color:#535954;margin:0}
+.es-answer-article .article-opening{max-width:900px;margin-bottom:44px}.es-answer-article .article-safety{max-width:100%;padding:28px 32px;border-left:5px solid var(--teal);background:#f1f3ec}
+.es-answer-article .answer-source :global(p),.es-answer-article .answer-source :global(li){font-size:17px;line-height:1.8}.es-answer-article .answer-source :global(p){margin:0 0 22px}
+.es-answer-article .answer-source :global(table){width:100%;border-collapse:collapse;margin:24px 0}.es-answer-article .answer-source :global(th),.es-answer-article .answer-source :global(td){border:1px solid #c7cfc1;padding:12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;font-size:15px}
+.es-answer-article .answer-source :global(h2){font-size:32px;line-height:1.2;margin:42px 0 22px;scroll-margin-top:28px}.es-answer-article .answer-source :global(a){overflow-wrap:anywhere}
+.es-answer-article .article-grid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(230px,1fr);gap:72px;align-items:start}
+.es-answer-article .article-sidebar{position:sticky;top:28px;padding:24px;border-top:3px solid var(--teal);background:#f1f3ec}.es-answer-article .article-sidebar ol{list-style:none;padding:0;margin:0}.es-answer-article .article-sidebar li{border-top:1px solid #d0d7cb}.es-answer-article .article-sidebar nav a{font-size:14px;display:block;padding:12px 0;text-decoration:none}
+.es-answer-article .article-library{border-top:1px solid #bbc6ba;margin-top:20px;padding-top:20px}.es-answer-article .article-library h2{font-size:24px;margin:0 0 12px}
+.es-answer-article .article-cta{background:#eaf0dd;border-radius:14px;padding:32px;margin-top:40px;border-top:4px solid #afc34f}.es-answer-article .article-cta h2{font-size:30px;margin:0 0 16px}.es-answer-article .article-cta-note{font-size:13px;margin:18px 0 0}
+.es-answer-article .article-related{margin-top:64px}.es-answer-article .article-related>div{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.es-answer-article .article-related a{display:block;padding:24px;border:1px solid #c7cfc1;border-radius:12px;text-decoration:none}.es-answer-article .article-related h3{font-size:22px;margin:8px 0}
+.es-answer-article .article-return{margin-top:40px}
+@media(max-width:900px){.es-answer-article .article-grid{grid-template-columns:1fr;gap:36px}.es-answer-article .article-sidebar{position:static;grid-row:1}.es-answer-article .article-related>div{grid-template-columns:1fr}}
+@media(max-width:767px){.es-answer-article .article-safety{padding:22px 20px}.es-answer-article .answer-source :global(p),.es-answer-article .answer-source :global(li){font-size:16px}.es-answer-article .answer-source :global(h2){font-size:28px}.es-answer-article .article-cta{padding:24px}}
+</style>

@@ -1,0 +1,76 @@
+---
+// Spanish twin of LandingCallMeasurement.astro (sitewide mode only).
+// Same Tag Manager container, consent defaults, call measurement config and
+// installers as English: only the visible words are Spanish. Kept separate so
+// English page bytes and their render approvals do not change.
+// Lockstep: any change to the English drawer's behavior or copy must be made
+// here too (tests/es-pages.test.mjs checks the shared config and controls).
+import config from '../data/landing-call-measurement.json';
+import tagManager from '../data/tag-manager.json';
+import { validateCallMeasurement } from '../data/landing-call-measurement.mjs';
+interface Props { choicesOnly?: boolean; }
+const { choicesOnly = false } = Astro.props;
+if (!choicesOnly && config.enabled && !validateCallMeasurement(config)) throw Error('Website call measurement requires verified configuration.');
+---
+<aside class:list={['measurement-panel', { 'measurement-drawer': !choicesOnly }]} hidden={!choicesOnly} data-google-call-measurement data-config={JSON.stringify(config)} data-tag-manager={JSON.stringify(tagManager)} data-sitewide="true" data-choices-only={String(choicesOnly)} aria-label="Opciones de medición del sitio web" lang="es">
+  <div class="measurement-inner">
+    <div data-call-measurement-controls class="measurement-controls">
+      <p data-measurement-explanation>Usamos cookies y herramientas similares para entender cómo usa nuestro sitio web.</p>
+      <div class="measurement-actions">
+        <button class="measurement-allow" type="button" data-call-measurement-grant>Permitir</button>
+        <button class="measurement-link" type="button" data-call-measurement-deny>Rechazar</button>
+        {!choicesOnly&&<a class="measurement-link" href="/es/opciones-de-privacidad/">Opciones de privacidad</a>}
+      </div>
+    </div>
+    <p data-call-measurement-status role="status" aria-live="polite"></p>
+  </div>
+</aside>
+<style>
+  .measurement-panel { color: #183e43; background: #fff; font-size: 14px; line-height: 1.5; }
+  .measurement-panel[hidden], .measurement-panel [hidden] { display: none !important; }
+  .measurement-panel.measurement-drawer { margin: 0 !important; max-width: none !important; font-size: 14px !important; border-radius: 0; position: fixed; inset: auto 0 0; z-index: 10001; border-top: 1px solid #ccd5d7; box-shadow: 0 -8px 32px #183e4314; max-height: 70dvh; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom); }
+  .measurement-inner { max-width: 1200px; margin: 0 auto; padding: 20px 24px; }
+  .measurement-controls { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .measurement-controls p { margin: 0; max-width: 600px; font-size: inherit; }
+  .measurement-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; flex-shrink: 0; }
+  .measurement-allow { border: 1px solid #183e43; border-radius: 4px; background: #183e43; color: #fff; padding: 12px 28px; min-height: 48px; cursor: pointer; font: inherit; font-weight: 700; }
+  .measurement-allow:hover { background: #29565c; }
+  .measurement-link { border: 0; border-radius: 0; padding: 12px 0; min-height: 48px; background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; font: inherit; cursor: pointer; display: inline-flex; align-items: center; }
+  .measurement-actions :focus-visible { outline: 2px solid #183e43; outline-offset: 4px; }
+  [data-call-measurement-status] { margin: 8px 0 0; font-size: inherit; }
+  [data-call-measurement-status]:empty { display: none; }
+  @media (max-width: 767px) { .measurement-controls { flex-direction: column; align-items: stretch; gap: 12px; } .measurement-inner { padding: 16px 20px; } .measurement-actions { gap: 8px 20px; } }
+</style>
+<script>
+  import { installTagManager } from '../data/tag-manager.mjs';
+  const panel = document.querySelector<HTMLElement>('[data-google-call-measurement]');
+  if (panel?.dataset.config) {
+    const choicesOnly = panel.dataset.choicesOnly === 'true';
+    function onChange(choice: string = 'unset', state?: { basis: string; pending: boolean }) {
+      const controls = panel!.querySelector<HTMLElement>('[data-call-measurement-controls]');
+      const explanation = panel!.querySelector<HTMLElement>('[data-measurement-explanation]');
+      const allow = panel!.querySelector<HTMLButtonElement>('[data-call-measurement-grant]');
+      const status = panel!.querySelector<HTMLElement>('[data-call-measurement-status]');
+      const decline = panel!.querySelector<HTMLButtonElement>('[data-call-measurement-deny]');
+      if (state) panel!.dataset.measurementBasis = state.basis;
+      panel!.dataset.measurementState = choice;
+      const gpc = state?.basis === 'gpc';
+      const on = choice === 'granted';
+      panel!.hidden = !choicesOnly && (choice !== 'unset' || !!state?.pending);
+      if (controls) controls.hidden = !choicesOnly && choice === 'denied';
+      if (allow) { allow.hidden = gpc || (on && !choicesOnly); allow.disabled = gpc; }
+      if (decline) decline.textContent = on ? 'Desactivar la medición' : 'Rechazar';
+      if (explanation) explanation.textContent = on
+        ? 'La medición del sitio está activada. Usamos cookies y herramientas similares para entender cómo usa nuestro sitio web. Puede desactivarla en Opciones de privacidad.'
+        : 'Usamos cookies y herramientas similares para entender cómo usa nuestro sitio web.';
+      if (status) status.textContent = !choicesOnly ? '' : gpc ? 'La medición del sitio está desactivada porque su navegador envió una señal de privacidad.'
+        : on ? 'La medición del sitio está activada. Puede desactivarla abajo o en Opciones de privacidad.'
+        : choice === 'denied' ? 'La medición del sitio está desactivada. Puede cambiar su decisión en Opciones de privacidad.'
+        : state?.pending ? 'La medición del sitio está desactivada mientras revisamos la configuración inicial de esta visita.'
+        : 'La medición del sitio está desactivada hasta que elija Permitir.';
+    }
+    const manager = installTagManager(JSON.parse(panel.dataset.tagManager!), { window, document, choicesOnly, manageConsent: true, reloadOnWithdrawal: true, onChange });
+    panel.querySelector('[data-call-measurement-grant]')?.addEventListener('click', () => manager.grant());
+    panel.querySelector('[data-call-measurement-deny]')?.addEventListener('click', () => manager.deny());
+  }
+</script>
