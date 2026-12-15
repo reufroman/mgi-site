@@ -1233,7 +1233,7 @@
     "metaDescription": "Mantenimiento del calentón por {{tuneUp}}, {{humidifier}} de descuento en un humidificador, reembolsos y opciones de financiamiento. MGI Heating and Air.",
     "eyebrow": "Ofertas de temporada",
     "title": "Hasta {{rebateTotal}} en reembolsos para un equipo que califique",
-    "summary": "Carrier Cool Cash tenía fecha límite de compra el {{coolCashBuyBy}} y no está incluido en el total anunciado. El financiamiento está sujeto a aprobación de crédito. Pregunte a MGI por los planes y términos disponibles.",
+    "summary": "El financiamiento está sujeto a aprobación de crédito. Pregunte a MGI por los planes y términos disponibles.",
     "answer": "Conozca las ofertas y las opciones de financiamiento actuales. Llame o solicite servicio para la oferta que le interesa. La oficina confirma los detalles para su casa.",
     "cta": "Solicite servicio",
     "sections": [
@@ -1259,7 +1259,7 @@
           },
           {
             "title": "El primer año del Plan VIP incluido con cualquier equipo nuevo.",
-            "body": "El primer año del Plan VIP viene incluido con cualquier equipo nuevo. Pregúntenos si las ofertas se pueden combinar."
+            "body": "El primer año del Plan VIP viene incluido con cualquier equipo nuevo."
           },
           {
             "title": "Diagnóstico de {{noHeatDiagnostic}} si se inscribe al Plan VIP en una visita por falta de calefacción.",
@@ -1309,7 +1309,7 @@
           },
           {
             "title": "El primer año del Plan VIP incluido con cualquier equipo nuevo.",
-            "body": "El primer año del Plan VIP viene incluido con cualquier equipo nuevo vendido hasta el {{offerEnd}}. Pregúntenos si las ofertas se pueden combinar."
+            "body": "El primer año del Plan VIP viene incluido con cualquier equipo nuevo vendido hasta el {{offerEnd}}."
           },
           {
             "title": "Diagnóstico de {{noHeatDiagnostic}} si se inscribe al Plan VIP en una visita por falta de calefacción.",
@@ -1349,15 +1349,7 @@
           },
           {
             "title": "",
-            "body": "Carrier Cool Cash de hasta $2,100 tenía fecha límite de compra el {{coolCashBuyBy}}. No está incluido en el total anunciado."
-          },
-          {
-            "title": "",
             "body": "El primer año del Plan VIP incluido con un equipo nuevo sigue los términos del plan. Después de ese año, el Plan VIP estándar cuesta {{vipStandardYear}} al año o {{vipStandardMonth}} al mes. Pregunte en la oficina cómo funcionan la renovación y la cancelación."
-          },
-          {
-            "title": "",
-            "body": "Pregúntenos si las ofertas se pueden combinar."
           },
           {
             "title": "",

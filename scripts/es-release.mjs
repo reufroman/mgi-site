@@ -52,9 +52,13 @@ if(cmd==='build'){
   const routes=JSON.parse(fs.readFileSync(path.join(out,'_routes.json'),'utf8'));
   if(routes.exclude.some(x=>x==='/es'||x.startsWith('/es/')||x==='/*'))throw Error('Worker would skip /es/: tracking would be lost');
   const before=Object.fromEntries(walk(live).map(f=>[f,sha(fs.readFileSync(path.join(live,f)))]));
-  const added=[],shared=[];
+  const added=[],shared=[],replaced=[];
   for(const f of files){const dest=path.join(out,f);
-    if(fs.existsSync(dest)){if(!fs.readFileSync(dest).equals(fs.readFileSync(path.join(dist,f))))throw Error('Would overwrite live file '+f);shared.push(f);continue;}
+    if(fs.existsSync(dest)){if(!fs.readFileSync(dest).equals(fs.readFileSync(path.join(dist,f)))){
+      // A later Spanish release may update Spanish pages; anything outside /es/ must stay byte-identical.
+      if(!f.startsWith('es/'))throw Error('Would overwrite live file '+f);
+      fs.copyFileSync(path.join(dist,f),dest);replaced.push(f);continue;}
+      shared.push(f);continue;}
     fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(dist,f),dest);added.push(f);}
   // Every static file a Spanish page points at (images, fonts) must already be live.
   for(const f of files.filter(f=>f.endsWith('.html')))for(const m of fs.readFileSync(path.join(dist,f),'utf8').matchAll(/(?<![\w.:\/-])\/assets\/[\w.\/-]+\.\w+/g))if(!fs.existsSync(path.join(out,m[0])))throw Error('Spanish page needs a file that is not live: '+m[0]+' ('+f+')');
@@ -62,8 +66,8 @@ if(cmd==='build'){
   const missingEn=new Set();
   for(const f of files.filter(f=>f.endsWith('.html')))for(const m of fs.readFileSync(path.join(dist,f),'utf8').matchAll(/href="(?:https:\/\/mgiheatingandair\.com)?(\/(?!es\/|_astro\/|assets\/)[^"#?]*\/)(?:[#?][^"]*)?"/g))if(!fs.existsSync(path.join(out,m[1],'index.html')))missingEn.add(m[1]+' <- '+f);
   if(missingEn.size)throw Error('Spanish pages link to English pages that are not live:\n'+[...missingEn].slice(0,40).join('\n'));
-  for(const [f,h] of Object.entries(before))if(sha(fs.readFileSync(path.join(out,f)))!==h)throw Error('Live file changed '+f);
-  const verify={at:new Date().toISOString(),esOutputSha256:hash,authorization:auth,liveFiles:Object.keys(before).length,added:added.length,alreadyLiveIdentical:shared.length,addedFiles:added,existingFilesChanged:0};
+  for(const [f,h] of Object.entries(before))if(!replaced.includes(f)&&sha(fs.readFileSync(path.join(out,f)))!==h)throw Error('Live file changed '+f);
+  const verify={at:new Date().toISOString(),esOutputSha256:hash,authorization:auth,liveFiles:Object.keys(before).length,added:added.length,alreadyLiveIdentical:shared.length,addedFiles:added,spanishFilesUpdated:replaced,existingFilesChanged:0};
   fs.writeFileSync(path.join(path.dirname(path.resolve(out)),'es-verify.json'),JSON.stringify(verify,null,2));
-  console.log(JSON.stringify({status:'assembled',added:added.length,shared:shared.length,existingFilesChanged:0,esOutputSha256:hash}));
+  console.log(JSON.stringify({status:'assembled',added:added.length,shared:shared.length,spanishFilesUpdated:replaced,nonSpanishFilesChanged:0,esOutputSha256:hash}));
 }else{console.log('usage: build | hash | assemble <live> <out>');process.exit(1);}
