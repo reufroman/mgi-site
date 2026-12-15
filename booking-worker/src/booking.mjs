@@ -5,6 +5,7 @@ import { effectivePath, rulesFor } from './config.mjs';
 import { windowStillOpen, localParts } from './availability.mjs';
 import { validateSubmission, fingerprint } from './validate.mjs';
 import { LedgerConflict } from './ledger.mjs';
+import { sourceSummary, campaignFor, hasIdentifier } from './attribution.mjs';
 
 const NEED_LABEL = {
   'no-heat': 'No heat', 'no-cooling': 'No cooling', 'tune-up': 'Tune-up', estimate: 'New system estimate', other: 'Something else',
@@ -40,16 +41,17 @@ export class BookingService {
     this.now = now ?? (() => new Date());
   }
 
-  async book(input) {
+  /** @param {any} input browser submission @param {any} [attr] click data read at the edge (attribution.mjs) */
+  async book(input, attr = null) {
     const checked = validateSubmission(input);
     if (!checked.ok) return { status: 400, body: { errors: checked.errors } };
     const v = checked.value;
     const fp = await fingerprint(v);
     // One submission at a time per token: a double tap waits, then sees the first result.
-    return this.ledger.withLock(v.token, () => this.bookLocked(v, fp));
+    return this.ledger.withLock(v.token, () => this.bookLocked(v, fp, attr));
   }
 
-  async bookLocked(v, fp) {
+  async bookLocked(v, fp, attr = null) {
     let rec;
     try {
       ({ record: rec } = await this.ledger.beginUnlocked(v.token, fp, v, {}));
@@ -75,8 +77,8 @@ export class BookingService {
       if (recheck === 'unavailable') path = 'booking';
     }
 
-    if (path === 'job') return this.bookJob(v, rec);
-    return this.bookRequest(v, rec, null);
+    if (path === 'job') return this.bookJob(v, rec, attr);
+    return this.bookRequest(v, rec, null, attr);
   }
 
   /** @returns {Promise<'open'|'taken'|'unavailable'>} */
@@ -96,7 +98,7 @@ export class BookingService {
     }
   }
 
-  async bookJob(v, rec) {
+  async bookJob(v, rec, attr = null) {
     const need = this.cfg.needs[v.need];
     rec = await this.ledger.transition(v.token, rec.version, 'submitting', { stage: 'customer', meta: { path: 'job' } });
     let ids;
@@ -109,7 +111,7 @@ export class BookingService {
       });
     } catch (e) {
       // A definitive customer rejection (bad address, contact format) still reaches the office as a request.
-      if (e instanceof StError && e.kind === 'definitive') return this.bookRequest(v, rec, 'customer_rejected');
+      if (e instanceof StError && e.kind === 'definitive') return this.bookRequest(v, rec, 'customer_rejected', attr);
       return this.onWriteError(v, rec, e, 'customer');
     }
     rec = await this.ledger.transition(v.token, rec.version, 'submitting', { stage: 'job', st: { customerId: ids.customerId, locationId: ids.locationId } });
@@ -120,8 +122,8 @@ export class BookingService {
         businessUnitId: need.businessUnitId,
         jobTypeId: need.jobTypeId,
         priority: need.priority,
-        campaignId: this.cfg.campaignId,
-        summary: buildSummary(v),
+        campaignId: campaignFor(this.cfg, attr),
+        summary: buildSummary(v) + sourceSummary(attr),
         appointments: [{ start: v.window.start, end: v.window.end, arrivalWindowStart: v.window.start, arrivalWindowEnd: v.window.end }],
         ...(this.cfg.webBookedTagTypeId ? { tagTypeIds: [this.cfg.webBookedTagTypeId] } : {}),
         externalData: [{ key: 'mgiRequestId', value: v.token }], // client wraps with the app GUID
@@ -130,12 +132,12 @@ export class BookingService {
       return { status: 200, body: publicView(rec, this.cfg), attribute: true };
     } catch (e) {
       // A definitive job rejection falls back to a booking request so the office still sees the customer.
-      if (e instanceof StError && e.kind === 'definitive') return this.bookRequest(v, rec, 'job_rejected');
+      if (e instanceof StError && e.kind === 'definitive') return this.bookRequest(v, rec, 'job_rejected', attr);
       return this.onWriteError(v, rec, e, 'job');
     }
   }
 
-  async bookRequest(v, rec, fallbackReason) {
+  async bookRequest(v, rec, fallbackReason, attr = null) {
     const need = this.cfg.needs[v.need];
     rec = await this.ledger.transition(v.token, rec.version, 'submitting', {
       stage: 'booking', reason: fallbackReason, meta: { path: 'booking', fallbackReason },
@@ -152,8 +154,8 @@ export class BookingService {
         contacts: [{ type: 'Phone', value: v.phone }, ...(v.email ? [{ type: 'Email', value: v.email }] : [])], // accepted Dec 14 2026
         customerType: 'Residential',
         ...(v.window ? { start: v.window.start } : {}),
-        summary: buildSummary(v) + (v.window ? '\nRequested window (not reserved).' : ''),
-        campaignId: this.cfg.campaignId,
+        summary: buildSummary(v) + (v.window ? '\nRequested window (not reserved).' : '') + sourceSummary(attr),
+        campaignId: campaignFor(this.cfg, attr),
         businessUnitId: need.businessUnitId ?? undefined,
         jobTypeId: need.jobTypeId ?? undefined,
         priority: need.priority,
@@ -204,8 +206,9 @@ export class BookingService {
     const rec = await this.ledger.get(token);
     if (!rec || !['booked', 'requested'].includes(rec.state)) return null;
     if (!attr) return this.ledger.setAttribution(token, { state: 'no_record' });
+    if (attr.internal) return this.ledger.setAttribution(token, { state: 'internal' });
     if (!attr.consent) return this.ledger.setAttribution(token, { state: 'no_consent' });
-    if (!attr.gclid && !attr.gbraid && !attr.wbraid && !attr.utm_source) return this.ledger.setAttribution(token, { state: 'no_identifier' });
+    if (!hasIdentifier(attr)) return this.ledger.setAttribution(token, { state: 'no_identifier' });
     try {
       if (rec.state === 'requested') {
         await this.client.createWebBookingAttribution(buildAttributionPayload({ bookingId: rec.st.bookingId }, attr));
@@ -227,16 +230,16 @@ export class BookingService {
  * keys (gclid) are accepted. The click ids and UTMs ride on the landing page URL query, where ServiceTitan
  * reads them from DNI sessions too, and gclid is also sent as its own field.
  */
-export function buildAttributionPayload(target, attr) {
-  let landing = attr.landingPage ?? '';
+export function buildAttributionPayload(target, attr, origin = 'https://mgiheatingandair.com') {
+  let landing = attr.landingPage ?? (attr.landingPath ? origin + attr.landingPath : origin + '/');
   try {
     const u = new URL(landing);
-    for (const k of ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
+    for (const k of ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
       if (attr[k] && !u.searchParams.has(k)) u.searchParams.set(k, attr[k]);
     }
     landing = u.toString();
   } catch { /* keep as given */ }
-  const webSessionData = { landingPageUrl: landing, referrerUrl: attr.referrer ?? '' };
+  const webSessionData = { landingPageUrl: landing, referrerUrl: attr.referrer ?? (attr.referrerHost ? `https://${attr.referrerHost}/` : '') };
   if (attr.gclid) webSessionData.gclid = attr.gclid;
   return { ...target, webSessionData };
 }

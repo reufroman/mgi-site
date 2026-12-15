@@ -53,7 +53,8 @@ ST_TENANT_ID = "1713601729"
 ST_EXTERNAL_DATA_GUID = "6be3c717-83a3-4f79-a1d4-aa6f80b0d4eb"
 DEMO_CAPACITY = "synthetic"
 # Test-tenant ids (Dec 14 readback). Tune-up and estimate have no demo job type, so they borrow "No heat".
-BOOKING_CONFIG = '''{"mode": "live", "needs": {"no-heat": {"jobTypeId": 2075, "businessUnitId": 1165}, "no-cooling": {"jobTypeId": 2076, "businessUnitId": 1165}, "tune-up": {"jobTypeId": 2075, "businessUnitId": 1167}, "estimate": {"jobTypeId": 2075, "businessUnitId": 1163}, "other": {"jobTypeId": 2075, "businessUnitId": 1165}}, "serviceZips": ["80550", "80534", "80513", "80537", "80538", "80524", "80525", "80526", "80528", "80543", "80615", "80620", "80631", "80634"], "campaignId": 1958, "bookingProviderId": 38529}'''
+# Campaigns by source: 616 Pay Per Click (PPC), 617 Facebook Advertising, 1958 Google. Job attribution on for testing.
+BOOKING_CONFIG = '''{"mode": "live", "needs": {"no-heat": {"jobTypeId": 2075, "businessUnitId": 1165}, "no-cooling": {"jobTypeId": 2076, "businessUnitId": 1165}, "tune-up": {"jobTypeId": 2075, "businessUnitId": 1167}, "estimate": {"jobTypeId": 2075, "businessUnitId": 1163}, "other": {"jobTypeId": 2075, "businessUnitId": 1165}}, "serviceZips": ["80550", "80534", "80513", "80537", "80538", "80524", "80525", "80526", "80528", "80543", "80615", "80620", "80631", "80634"], "campaignId": 1958, "bookingProviderId": 38529, "campaignBySource": {"google-ads": 616, "meta-ads": 617, "microsoft-ads": 616, "organic-search": 1958}, "jobAttribution": "scheduled-job", "internalIps": []}'''
 
 [[env.demo.durable_objects.bindings]]
 name = "LEDGER"

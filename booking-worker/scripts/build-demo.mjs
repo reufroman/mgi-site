@@ -11,6 +11,7 @@ mkdirSync(join(out, 'assets'), { recursive: true });
 const copy = (from, to) => copyFileSync(join(root, from), join(out, to));
 copy('booking-worker/demo/index.html', 'index.html');
 copy('booking-worker/demo/_headers', '_headers');
+copy('booking-worker/demo/click-capture.js', 'click-capture.js');
 copy('src/data/booking-widget.mjs', 'booking-widget.mjs');
 copy('src/data/booking-strings.mjs', 'booking-strings.mjs');
 copy('src/styles/site.css', 'site.css');

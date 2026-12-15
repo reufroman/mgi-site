@@ -4,11 +4,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>MGI online booking (demo)</title>
+<script src="/click-capture.js"></script>
 <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/booking-widget.css">
 <style>
 body{padding:0}.demo-bar{background:#8a2d1f;color:#fff;padding:12px 20px;font-size:14px;text-align:center}
 .demo-bar a{color:#fff}main{padding:32px 0 64px}.demo-note{font-size:14px;color:var(--slate);max-width:60ch}
 .lang a{margin-right:16px;font-size:14px}
+.testkit{margin-top:40px;border:1px dashed #9a958c;border-radius:12px;padding:20px;font-size:14px;max-width:640px}
+.testkit h2{font-size:26px;margin-bottom:8px}.testkit ul{padding-left:18px;margin:8px 0 16px}.testkit li{margin-bottom:6px}
+.testkit pre{background:#f1eee8;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:12px;margin:8px 0}
+.testkit button{font:inherit;font-size:13px;padding:8px 12px;border:1px solid #174E5B;border-radius:8px;background:#fff;color:#174E5B;margin-right:8px}
 </style></head>
 <body>
 <div class="demo-bar"><strong>DEMO.</strong> Bookings go into ServiceTitan's test account, not MGI's real schedule. Use made-up names and the phone number 555-555-0100.</div>
@@ -17,7 +22,45 @@ body{padding:0}.demo-bar{background:#8a2d1f;color:#fff;padding:12px 20px;font-si
   <h1 id="title">Book your visit</h1>
   <div class="booking-widget" id="w"></div>
   <p class="demo-note">Demo times follow a sample weekday schedule. On the live site, times come from MGI's real ServiceTitan capacity.</p>
+  <section class="testkit" aria-label="Ad tracking test kit">
+    <h2>Ad tracking test kit</h2>
+    <p>Open one of these as if you clicked an ad, then book. The booking in ServiceTitan shows what came through. Test IDs only.</p>
+    <ul>
+      <li><a href="/?gclid=TEST-GCLID-1001&amp;utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=furnace-repair-windsor&amp;utm_term=furnace+repair+near+me">Google Ads click</a></li>
+      <li><a href="/?fbclid=TEST-FBCLID-2002&amp;utm_source=facebook&amp;utm_medium=paid_social&amp;utm_campaign=winter-tuneup&amp;sim_fbp=1">Meta (Facebook) ad click</a></li>
+      <li><a href="/?msclkid=TEST-MSCLKID-3003&amp;utm_source=bing&amp;utm_medium=cpc&amp;utm_campaign=ac-repair">Microsoft Ads click</a></li>
+      <li><a href="/?utm_source=google&amp;utm_medium=organic">Google organic (no ad click)</a></li>
+    </ul>
+    <p><strong>What this browser will send with a booking:</strong></p>
+    <pre id="captured">(nothing yet)</pre>
+    <button type="button" id="optout">Turn ad tracking off</button><button type="button" id="reset">Clear test data</button>
+  </section>
 </main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('sim_fbp') === '1' && !/(?:^|;\s*)_fbp=/.test(document.cookie)) {
+    // Stands in for the Meta pixel, which writes _fbp on the live site.
+    document.cookie = '_fbp=fb.1.' + Date.now() + '.' + Math.floor(Math.random() * 1e9) + '; Max-Age=7776000; Path=/; SameSite=Lax; Secure';
+  }
+  var off = localStorage.getItem('mgi-optional-tracking') === 'off';
+  var btn = document.getElementById('optout');
+  btn.textContent = off ? 'Turn ad tracking back on' : 'Turn ad tracking off';
+  btn.onclick = function () {
+    if (off) localStorage.removeItem('mgi-optional-tracking'); else { localStorage.setItem('mgi-optional-tracking', 'off'); window.mgiClick.clear(); }
+    location.href = '/';
+  };
+  document.getElementById('reset').onclick = function () {
+    ['mgi_click', '_fbp', '_fbc'].forEach(function (k) { document.cookie = k + '=; Max-Age=0; Path=/; SameSite=Lax; Secure'; });
+    localStorage.removeItem('mgi-optional-tracking'); location.href = '/';
+  };
+  var m = document.cookie.match(/(?:^|;\s*)mgi_click=([^;]*)/), f = document.cookie.match(/(?:^|;\s*)_fbp=([^;]*)/);
+  var shown = off ? 'Ad tracking is OFF for this browser. Bookings carry no click data.' : '';
+  if (!off && m) { try { shown = JSON.stringify(JSON.parse(decodeURIComponent(m[1])), null, 1); } catch (e) {} }
+  if (!off && f) shown += '\n_fbp: ' + f[1];
+  if (shown) document.getElementById('captured').textContent = shown;
+})();
+</script>
 <script type="module">
 import { mountBookingWidget } from '/booking-widget.mjs';
 import { BOOKING_STRINGS } from '/booking-strings.mjs';

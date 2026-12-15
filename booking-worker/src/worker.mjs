@@ -7,6 +7,7 @@ import { selectWindows, localParts } from './availability.mjs';
 import { Ledger } from './ledger.mjs';
 import { BookingService } from './booking.mjs';
 import { syntheticCapacity } from './demo-capacity.mjs';
+import { readClickData } from './attribution.mjs';
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
@@ -47,13 +48,6 @@ async function verifyTurnstile(env, token, ip) {
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
   const data = await res.json().catch(() => ({}));
   return data.success === true;
-}
-
-/** Edge-captured attribution, keyed by the HttpOnly mgi_sid cookie (PRD v3.1 Section 7.2). */
-async function readAttribution(request, env) {
-  const sid = /(?:^|;\s*)mgi_sid=([A-Za-z0-9_-]{16,64})/.exec(request.headers.get('cookie') ?? '')?.[1];
-  if (!sid || !env.ATTR) return null;
-  return env.ATTR.get(`attr:${sid}`, 'json');
 }
 
 async function availability(request, env, ctx) {
@@ -100,7 +94,7 @@ export default {
       const body = await request.json().catch(() => null);
       if (!body) return json({ error: 'bad_request' }, 400);
       if (!(await verifyTurnstile(env, body.turnstile, request.headers.get('cf-connecting-ip')))) return json({ error: 'challenge_failed' }, 403);
-      const attr = await readAttribution(request, env);
+      const attr = readClickData(request, await loadConfig(env));
       const stub = env.LEDGER.get(env.LEDGER.idFromName('mgi'));
       return stub.fetch('https://ledger/book', { method: 'POST', body: JSON.stringify({ submission: body, attr }) });
     }
@@ -146,8 +140,12 @@ export class BookingLedger extends DurableObject {
     const svc = await this.service();
     if (url.pathname === '/book') {
       const { submission, attr } = await request.json();
-      const result = await svc.book(submission);
-      if (result.attribute) this.ctx.waitUntil(svc.attribute(submission.token, attr));
+      const result = await svc.book(submission, attr);
+      if (result.attribute) {
+        this.ctx.waitUntil(svc.attribute(submission.token, attr).then((r) => {
+          console.log(JSON.stringify({ event: 'attribution', state: r?.attribution?.state ?? 'none' }));
+        }));
+      }
       if (result.alert) console.warn(JSON.stringify({ event: 'booking_attention', state: result.body.state }));
       if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 15 * 60_000);
       return json(result.body, result.status);

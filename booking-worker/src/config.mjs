@@ -32,6 +32,12 @@ export const DEFAULT_CONFIG = Object.freeze({
   /** Office-approved service-area ZIPs. Empty means unknown: every ZIP goes to a booking request. */
   serviceZips: [],
   campaignId: null,
+  /** ServiceTitan campaign per detected source: google-ads, meta-ads, microsoft-ads, organic-search, default. */
+  campaignBySource: {},
+  /** Office and Local Nerds IPs: bookings are labeled test traffic and never sent for ad credit. */
+  internalIps: [],
+  /** 'deferred' until a Marketing Pro specialist confirms job attribution; 'scheduled-job' sends job-attributions. */
+  jobAttribution: 'deferred',
   bookingProviderId: null,
   webBookedTagTypeId: null,
   phone: '(970) 287-1673',

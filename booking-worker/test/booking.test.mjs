@@ -241,5 +241,5 @@ test('attribution payload matches the verified webSessionData shape', async () =
   assert.equal(u.searchParams.get('gclid'), 'G1');
   assert.equal(u.searchParams.get('utm_source'), 'google');
   const bare = buildAttributionPayload({ jobId: 7 }, {});
-  assert.deepEqual(bare, { jobId: 7, webSessionData: { landingPageUrl: '', referrerUrl: '' } });
+  assert.deepEqual(bare, { jobId: 7, webSessionData: { landingPageUrl: 'https://mgiheatingandair.com/', referrerUrl: '' } });
 });
