@@ -8,6 +8,7 @@ import { Ledger } from './ledger.mjs';
 import { BookingService } from './booking.mjs';
 import { syntheticCapacity } from './demo-capacity.mjs';
 import { readClickData } from './attribution.mjs';
+import { buildConversions } from './conversions.mjs';
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
@@ -96,7 +97,8 @@ export default {
       if (!(await verifyTurnstile(env, body.turnstile, request.headers.get('cf-connecting-ip')))) return json({ error: 'challenge_failed' }, 403);
       const attr = readClickData(request, await loadConfig(env));
       const stub = env.LEDGER.get(env.LEDGER.idFromName('mgi'));
-      return stub.fetch('https://ledger/book', { method: 'POST', body: JSON.stringify({ submission: body, attr }) });
+      const reqCtx = { ip: request.headers.get('cf-connecting-ip') ?? undefined, userAgent: request.headers.get('user-agent')?.slice(0, 300), pageUrl: request.headers.get('referer')?.split('?')[0] };
+      return stub.fetch('https://ledger/book', { method: 'POST', body: JSON.stringify({ submission: body, attr, reqCtx }) });
     }
     // Test-tenant only: confirms the deployed keys can get a ServiceTitan token. Reports status codes only.
     if (url.pathname === '/api/booking/health' && request.method === 'GET' && env.ST_ENV === 'integration') {
@@ -107,6 +109,11 @@ export default {
       } catch (e) {
         return json({ secrets: has, token: 'failed', status: e?.status ?? null });
       }
+    }
+    // Test-tenant only: the conversion uploads the last booking would send (dry run review).
+    if (url.pathname === '/api/booking/conversions/last' && request.method === 'GET' && env.ST_ENV === 'integration') {
+      const stub = env.LEDGER.get(env.LEDGER.idFromName('mgi'));
+      return stub.fetch('https://ledger/conversions-last');
     }
     if (url.pathname === '/api/booking/status' && request.method === 'GET') {
       const token = url.searchParams.get('token') ?? '';
@@ -139,16 +146,20 @@ export class BookingLedger extends DurableObject {
     const url = new URL(request.url);
     const svc = await this.service();
     if (url.pathname === '/book') {
-      const { submission, attr } = await request.json();
+      const { submission, attr, reqCtx } = await request.json();
       const result = await svc.book(submission, attr);
       if (result.attribute) {
         this.ctx.waitUntil(svc.attribute(submission.token, attr).then((r) => {
           console.log(JSON.stringify({ event: 'attribution', state: r?.attribution?.state ?? 'none' }));
         }));
+        this.ctx.waitUntil(this.conversions(submission.token, attr, reqCtx));
       }
       if (result.alert) console.warn(JSON.stringify({ event: 'booking_attention', state: result.body.state }));
       if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 15 * 60_000);
       return json(result.body, result.status);
+    }
+    if (url.pathname === '/conversions-last') {
+      return json((await this.ctx.storage.get('conversions:last')) ?? { state: 'none' });
     }
     if (url.pathname === '/status') {
       const rec = await this.ledger.get(url.searchParams.get('token') ?? '');
@@ -156,6 +167,18 @@ export class BookingLedger extends DurableObject {
       return json({ state: rec.state, window: ['booked', 'requested'].includes(rec.state) ? rec.payload?.window ?? null : null });
     }
     return json({ error: 'not_found' }, 404);
+  }
+
+  /** Conversion send-back. Dry run keeps the last result for review; 'live' sending is not built yet. */
+  async conversions(token, attr, reqCtx) {
+    const cfg = await loadConfig(this.env);
+    const rec = await this.ledger.get(token);
+    if (!rec || !['booked', 'requested'].includes(rec.state)) return;
+    const out = await buildConversions(rec, attr, cfg, reqCtx ?? {});
+    console.log(JSON.stringify({ event: 'conversions', state: out.state, platforms: out.uploads.map((u) => u.platform) }));
+    if (this.env.ST_ENV === 'integration' && out.state !== 'off') {
+      await this.ctx.storage.put('conversions:last', { at: new Date().toISOString(), outcome: rec.state, ...out });
+    }
   }
 
   /** Every 15 minutes while work is open: reconcile unknowns, apply retention, flag stuck records. */

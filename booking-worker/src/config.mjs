@@ -38,6 +38,8 @@ export const DEFAULT_CONFIG = Object.freeze({
   internalIps: [],
   /** 'deferred' until a Marketing Pro specialist confirms job attribution; 'scheduled-job' sends job-attributions. */
   jobAttribution: 'deferred',
+  /** Conversion send-back to Google Ads, Meta, Microsoft: off | dry-run. Values per need are MGI's call. */
+  conversions: { mode: 'off', values: {}, google: null, meta: null, microsoft: null },
   bookingProviderId: null,
   webBookedTagTypeId: null,
   phone: '(970) 287-1673',

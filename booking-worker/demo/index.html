@@ -33,6 +33,9 @@ body{padding:0}.demo-bar{background:#8a2d1f;color:#fff;padding:12px 20px;font-si
     </ul>
     <p><strong>What this browser will send with a booking:</strong></p>
     <pre id="captured">(nothing yet)</pre>
+    <p><strong>After you book:</strong> see what MGI would report back to Google, Meta or Microsoft. This is a dry run, so nothing is sent.</p>
+    <button type="button" id="conv">Show last conversion upload</button>
+    <pre id="convout" hidden></pre>
     <button type="button" id="optout">Turn ad tracking off</button><button type="button" id="reset">Clear test data</button>
   </section>
 </main>
@@ -53,6 +56,11 @@ body{padding:0}.demo-bar{background:#8a2d1f;color:#fff;padding:12px 20px;font-si
   document.getElementById('reset').onclick = function () {
     ['mgi_click', '_fbp', '_fbc'].forEach(function (k) { document.cookie = k + '=; Max-Age=0; Path=/; SameSite=Lax; Secure'; });
     localStorage.removeItem('mgi-optional-tracking'); location.href = '/';
+  };
+  document.getElementById('conv').onclick = function () {
+    fetch('/api/booking/conversions/last').then(function (r) { return r.json(); }).then(function (j) {
+      var o = document.getElementById('convout'); o.hidden = false; o.textContent = JSON.stringify(j, null, 1);
+    });
   };
   var m = document.cookie.match(/(?:^|;\s*)mgi_click=([^;]*)/), f = document.cookie.match(/(?:^|;\s*)_fbp=([^;]*)/);
   var shown = off ? 'Ad tracking is OFF for this browser. Bookings carry no click data.' : '';
