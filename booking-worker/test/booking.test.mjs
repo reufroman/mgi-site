@@ -156,7 +156,7 @@ test('estimate need always goes to the booking path', async () => {
   assert.equal(r.body.state, 'requested');
   assert.equal(client.count('createJob'), 0);
   const b = client.calls.find((c) => c.name === 'createBooking').args[1];
-  assert.match(b.summary, /Requested window \(not reserved\)/);
+  assert.match(b.summary, /^WEB REQUEST .*NOT reserved/);
 });
 
 test('ZIP outside the approved list goes to the booking path', async () => {

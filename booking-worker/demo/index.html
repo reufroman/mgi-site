@@ -34,7 +34,7 @@ body{padding:0}.demo-bar{background:#8a2d1f;color:#fff;padding:12px 20px;font-si
     <p><strong>What this browser will send with a booking:</strong></p>
     <pre id="captured">(nothing yet)</pre>
     <p><strong>After you book:</strong> see what MGI would report back to Google, Meta or Microsoft. This is a dry run, so nothing is sent.</p>
-    <button type="button" id="conv">Show last conversion upload</button>
+    <button type="button" id="conv">Show this booking's conversion upload</button>
     <pre id="convout" hidden></pre>
     <button type="button" id="optout">Turn ad tracking off</button><button type="button" id="reset">Clear test data</button>
   </section>
@@ -50,16 +50,20 @@ body{padding:0}.demo-bar{background:#8a2d1f;color:#fff;padding:12px 20px;font-si
   var btn = document.getElementById('optout');
   btn.textContent = off ? 'Turn ad tracking back on' : 'Turn ad tracking off';
   btn.onclick = function () {
-    if (off) localStorage.removeItem('mgi-optional-tracking'); else { localStorage.setItem('mgi-optional-tracking', 'off'); window.mgiClick.clear(); }
+    if (off) { localStorage.removeItem('mgi-optional-tracking'); window.mgiClick.allow(); } else { localStorage.setItem('mgi-optional-tracking', 'off'); window.mgiClick.clear(); }
     location.href = '/';
   };
   document.getElementById('reset').onclick = function () {
-    ['mgi_click', '_fbp', '_fbc'].forEach(function (k) { document.cookie = k + '=; Max-Age=0; Path=/; SameSite=Lax; Secure'; });
+    ['mgi_click', 'mgi_optout', '_fbp', '_fbc', '_gcl_aw'].forEach(function (k) { document.cookie = k + '=; Max-Age=0; Path=/; SameSite=Lax; Secure'; });
     localStorage.removeItem('mgi-optional-tracking'); location.href = '/';
   };
   document.getElementById('conv').onclick = function () {
-    fetch('/api/booking/conversions/last').then(function (r) { return r.json(); }).then(function (j) {
-      var o = document.getElementById('convout'); o.hidden = false; o.textContent = JSON.stringify(j, null, 1);
+    // The booking's own token (the widget's event_id) is the key: you can only see your own booking.
+    var ev = (window.dataLayer || []).filter(function (e) { return e && e.event === 'booking_confirmed'; }).pop();
+    var o = document.getElementById('convout'); o.hidden = false;
+    if (!ev || !ev.event_id) { o.textContent = 'Book a visit on this page first, then press this button.'; return; }
+    fetch('/api/booking/conversions?token=' + encodeURIComponent(ev.event_id)).then(function (r) { return r.json(); }).then(function (j) {
+      o.textContent = JSON.stringify(j, null, 1);
     });
   };
   var m = document.cookie.match(/(?:^|;\s*)mgi_click=([^;]*)/), f = document.cookie.match(/(?:^|;\s*)_fbp=([^;]*)/);

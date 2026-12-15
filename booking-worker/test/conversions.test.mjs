@@ -39,3 +39,18 @@ test('no click id means nothing to upload', async () => {
   const out = await buildConversions(rec('booked'), { consent: true, utm_source: 'google' }, cfg);
   assert.equal(out.state, 'no_click');
 });
+
+test('review fixes: Meta phone without +, Gmail normalized for Google, no asserted consent, no zero value', async () => {
+  const r = rec('booked');
+  r.payload.email = 'Ann.Lee+hvac@Gmail.com';
+  const out = await buildConversions(r, { consent: true, gclid: 'G', fbclid: 'F', fbc: 'fb.1.1.F' }, { conversions: { mode: 'dry-run', values: {} } });
+  const g = out.uploads.find((u) => u.platform === 'google-ads').payload.conversions[0];
+  const m = out.uploads.find((u) => u.platform === 'meta').payload.data[0];
+  assert.equal(g.userIdentifiers[1].hashedEmail, await sha256('annlee@gmail.com'));
+  assert.deepEqual(m.user_data.em, [await sha256('ann.lee+hvac@gmail.com')]);
+  assert.deepEqual(m.user_data.ph, [await sha256('19705551234')]);
+  assert.equal(g.consent, undefined);
+  assert.equal(g.conversionValue, undefined);
+  assert.equal(m.custom_data.value, undefined);
+  assert.equal(g.userIdentifiers[2].addressInfo.postalCode, '80525');
+});

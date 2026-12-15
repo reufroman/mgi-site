@@ -9,6 +9,7 @@ import { BookingService } from './booking.mjs';
 import { syntheticCapacity } from './demo-capacity.mjs';
 import { readClickData } from './attribution.mjs';
 import { buildConversions } from './conversions.mjs';
+import { debugOn, sameOriginPage, redactForReview } from './guards.mjs';
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
@@ -40,8 +41,11 @@ function sameOrigin(request) {
   return !origin || origin === new URL(request.url).origin;
 }
 
+let healthCache = null; // { at, body }: the health check asks ServiceTitan at most once a minute
+
 async function verifyTurnstile(env, token, ip) {
-  if (!env.TURNSTILE_SECRET) return env.ST_ENV === 'integration'; // integration runs without a widget
+  // Skipping the bot check needs an explicit opt-in on a test-tenant deploy; production always checks.
+  if (!env.TURNSTILE_SECRET) return env.ST_ENV === 'integration' && env.ALLOW_NO_TURNSTILE === '1';
   const form = new FormData();
   form.append('secret', env.TURNSTILE_SECRET);
   form.append('response', String(token ?? ''));
@@ -92,28 +96,37 @@ export default {
     if (url.pathname === '/api/booking/book' && request.method === 'POST') {
       if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403);
       if (Number(request.headers.get('content-length') ?? 0) > 8_192) return json({ error: 'too_large' }, 413);
-      const body = await request.json().catch(() => null);
-      if (!body) return json({ error: 'bad_request' }, 400);
+      const text = await request.text();
+      if (text.length > 8_192) return json({ error: 'too_large' }, 413);
+      let body = null;
+      try { body = JSON.parse(text); } catch { body = null; }
+      if (!body || typeof body !== 'object') return json({ error: 'bad_request' }, 400);
       if (!(await verifyTurnstile(env, body.turnstile, request.headers.get('cf-connecting-ip')))) return json({ error: 'challenge_failed' }, 403);
       const attr = readClickData(request, await loadConfig(env));
       const stub = env.LEDGER.get(env.LEDGER.idFromName('mgi'));
-      const reqCtx = { ip: request.headers.get('cf-connecting-ip') ?? undefined, userAgent: request.headers.get('user-agent')?.slice(0, 300), pageUrl: request.headers.get('referer')?.split('?')[0] };
+      const reqCtx = { ip: request.headers.get('cf-connecting-ip') ?? undefined, userAgent: request.headers.get('user-agent')?.slice(0, 300), pageUrl: sameOriginPage(request.headers.get('referer'), request.url) };
       return stub.fetch('https://ledger/book', { method: 'POST', body: JSON.stringify({ submission: body, attr, reqCtx }) });
     }
-    // Test-tenant only: confirms the deployed keys can get a ServiceTitan token. Reports status codes only.
-    if (url.pathname === '/api/booking/health' && request.method === 'GET' && env.ST_ENV === 'integration') {
+    // Test-tenant debug only: can the deployed keys get a ServiceTitan token? Status only, cached 60 s.
+    if (url.pathname === '/api/booking/health' && request.method === 'GET' && debugOn(env)) {
+      if (healthCache && Date.now() - healthCache.at < 60_000) return json(healthCache.body);
       const has = { appKey: Boolean(env.ST_APP_KEY), clientId: Boolean(env.ST_CLIENT_ID), clientSecret: Boolean(env.ST_CLIENT_SECRET) };
+      let body;
       try {
-        await stClient(env).token(true);
-        return json({ secrets: has, token: 'ok' });
+        await stClient(env).token();
+        body = { secrets: has, token: 'ok' };
       } catch (e) {
-        return json({ secrets: has, token: 'failed', status: e?.status ?? null });
+        body = { secrets: has, token: 'failed', status: e?.status ?? null };
       }
+      healthCache = { at: Date.now(), body };
+      return json(body);
     }
-    // Test-tenant only: the conversion uploads the last booking would send (dry run review).
-    if (url.pathname === '/api/booking/conversions/last' && request.method === 'GET' && env.ST_ENV === 'integration') {
+    // Test-tenant debug only: the dry-run uploads for ONE booking, by its token (the token is the key,
+    // as with /status). Hashes are shortened and IP and browser are redacted; kept 24 hours.
+    if (url.pathname === '/api/booking/conversions' && request.method === 'GET' && debugOn(env)) {
+      const token = url.searchParams.get('token') ?? '';
       const stub = env.LEDGER.get(env.LEDGER.idFromName('mgi'));
-      return stub.fetch('https://ledger/conversions-last');
+      return stub.fetch(`https://ledger/conversions?token=${encodeURIComponent(token)}`);
     }
     if (url.pathname === '/api/booking/status' && request.method === 'GET') {
       const token = url.searchParams.get('token') ?? '';
@@ -158,8 +171,10 @@ export class BookingLedger extends DurableObject {
       if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 15 * 60_000);
       return json(result.body, result.status);
     }
-    if (url.pathname === '/conversions-last') {
-      return json((await this.ctx.storage.get('conversions:last')) ?? { state: 'none' });
+    if (url.pathname === '/conversions') {
+      const token = url.searchParams.get('token') ?? '';
+      const saved = /^[\w-]{8,64}$/.test(token) ? await this.ctx.storage.get(`conversions:${token}`) : null;
+      return saved ? json(saved) : json({ error: 'not_found' }, 404);
     }
     if (url.pathname === '/status') {
       const rec = await this.ledger.get(url.searchParams.get('token') ?? '');
@@ -176,8 +191,8 @@ export class BookingLedger extends DurableObject {
     if (!rec || !['booked', 'requested'].includes(rec.state)) return;
     const out = await buildConversions(rec, attr, cfg, reqCtx ?? {});
     console.log(JSON.stringify({ event: 'conversions', state: out.state, platforms: out.uploads.map((u) => u.platform) }));
-    if (this.env.ST_ENV === 'integration' && out.state !== 'off') {
-      await this.ctx.storage.put('conversions:last', { at: new Date().toISOString(), outcome: rec.state, ...out });
+    if (debugOn(this.env) && out.state !== 'off') {
+      await this.ctx.storage.put(`conversions:${token}`, { at: Date.now(), outcome: rec.state, ...redactForReview(out) });
     }
   }
 
@@ -188,6 +203,10 @@ export class BookingLedger extends DurableObject {
       if (rec.state === 'unknown') await svc.reconcile(rec.token);
     }
     await this.ledger.purge();
+    // Dry-run review copies expire after 24 hours (and the pre-review single 'last' copy is removed).
+    const reviews = await this.ctx.storage.list({ prefix: 'conversions:' });
+    const old = [...reviews].filter(([k, v]) => k === 'conversions:last' || !(Date.now() - (v?.at ?? 0) < 86_400_000)).map(([k]) => k);
+    if (old.length) await this.ctx.storage.delete(old);
     const stuck = await this.ledger.needsAttention();
     if (stuck.length) console.warn(JSON.stringify({ event: 'booking_attention', count: stuck.length })); // alert channel: build-plan step 7
     await this.ctx.storage.setAlarm(Date.now() + 15 * 60_000);

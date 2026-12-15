@@ -3,7 +3,12 @@
 //   'off'     nothing is built
 //   'dry-run' payloads are built and kept for review (demo), nothing is sent
 //   'live'    reserved; sending needs MGI's ad-account credentials and an updated privacy notice
-// Only runs with consent (mgi_click present, no GPC) and never for internal or test traffic.
+// Only runs for visitors who have not opted out (see attribution.mjs) and never for internal or test traffic.
+// Dec 15 2026 review: Meta phone hash has no '+'; Gmail addresses normalized for Google; no consent
+// value is asserted (US opt-out model, nothing was explicitly granted); value omitted when not configured;
+// Google adds name and ZIP match data. Note for 'live': Google now steers new offline-conversion
+// integrations to the Data Manager API (uploadClickConversions is limited to existing importers from
+// June 2026); ServiceTitan Marketing Pro may already upload Google conversions (avoid double counting).
 // Customer details are SHA-256 hashed per each platform's normalization rules before they leave.
 
 const enc = new TextEncoder();
@@ -14,6 +19,15 @@ export async function sha256(s) {
 
 const norm = {
   email: (e) => (e ? e.trim().toLowerCase() : null),
+  // Google: for gmail.com and googlemail.com, drop dots and any +suffix before the @.
+  emailGoogle: (e) => {
+    if (!e) return null;
+    const [user, domain] = e.trim().toLowerCase().split('@');
+    if (!domain) return null;
+    return /^(gmail|googlemail)\.com$/.test(domain) ? `${user.split('+')[0].replace(/\./g, '')}@${domain}` : `${user}@${domain}`;
+  },
+  // Meta: digits only with country code, no '+'.
+  phoneMeta: (p) => (p ? `1${String(p).replace(/\D/g, '').slice(-10)}` : null),
   phoneE164: (p) => (p ? `+1${String(p).replace(/\D/g, '').slice(-10)}` : null),
   name: (n) => (n ? n.trim().toLowerCase().replace(/[^\p{L}]/gu, '') : null),
   city: (c) => (c ? c.trim().toLowerCase().replace(/[^a-z]/g, '') : null),
@@ -40,11 +54,14 @@ export async function buildConversions(rec, attr, cfg, ctx = {}) {
   if (!attr || !attr.consent || attr.internal) return { state: attr?.internal ? 'internal' : 'no_consent', uploads: [] };
   const v = rec.payload;
   const booked = rec.state === 'booked';
-  const value = c.values?.[v.need] ?? 0;
+  const value = c.values?.[v.need];
+  const hasValue = typeof value === 'number' && value > 0;
   const when = new Date(rec.createdAt ?? Date.now());
-  const [em, ph, fn, ln, ct] = await Promise.all([
+  const [em, emG, ph, phM, fn, ln, ct] = await Promise.all([
     v.email ? sha256(norm.email(v.email)) : null,
+    v.email ? sha256(norm.emailGoogle(v.email)) : null,
     sha256(norm.phoneE164(v.phone)),
+    sha256(norm.phoneMeta(v.phone)),
     sha256(norm.name(v.firstName)),
     sha256(norm.name(v.lastName)),
     sha256(norm.city(v.address.city)),
@@ -62,11 +79,13 @@ export async function buildConversions(rec, attr, cfg, ctx = {}) {
           ...(attr.gclid ? { gclid: attr.gclid } : attr.gbraid ? { gbraid: attr.gbraid } : { wbraid: attr.wbraid }),
           conversionAction: action ?? 'customers/{customerId}/conversionActions/{id} (MGI to create)',
           conversionDateTime: googleTime(when),
-          conversionValue: value,
-          currencyCode: 'USD',
+          ...(hasValue ? { conversionValue: value, currencyCode: 'USD' } : {}),
           orderId: rec.token,
-          userIdentifiers: [{ hashedPhoneNumber: ph }, ...(em ? [{ hashedEmail: em }] : [])],
-          consent: { adUserData: 'GRANTED' },
+          userIdentifiers: [
+            { hashedPhoneNumber: ph }, ...(emG ? [{ hashedEmail: emG }] : []),
+            { addressInfo: { hashedFirstName: fn, hashedLastName: ln, postalCode: v.address.zip, countryCode: 'US' } },
+          ],
+          // No consent field: nothing was explicitly granted (opt-out model). Set it only from a recorded choice.
         }],
         partialFailure: true,
       },
@@ -86,12 +105,12 @@ export async function buildConversions(rec, attr, cfg, ctx = {}) {
           action_source: 'website',
           event_source_url: ctx.pageUrl ?? `https://mgiheatingandair.com${attr.landingPath ?? '/'}`,
           user_data: {
-            ph: [ph], ...(em ? { em: [em] } : {}), fn: [fn], ln: [ln], ct: [ct],
+            ph: [phM], ...(em ? { em: [em] } : {}), fn: [fn], ln: [ln], ct: [ct],
             st: [await sha256('co')], zp: [await sha256(v.address.zip)], country: [await sha256('us')],
             ...(attr.fbc ? { fbc: attr.fbc } : {}), ...(attr.fbp ? { fbp: attr.fbp } : {}),
             ...(ctx.ip ? { client_ip_address: ctx.ip } : {}), ...(ctx.userAgent ? { client_user_agent: ctx.userAgent } : {}),
           },
-          custom_data: { value, currency: 'USD', content_name: v.need, content_category: booked ? 'booked_job' : 'booking_request' },
+          custom_data: { ...(hasValue ? { value, currency: 'USD' } : {}), content_name: v.need, content_category: booked ? 'booked_job' : 'booking_request' },
         }],
       },
     });
@@ -107,8 +126,7 @@ export async function buildConversions(rec, attr, cfg, ctx = {}) {
           MicrosoftClickId: attr.msclkid,
           ConversionName: c.microsoft?.conversionName ?? '(MGI to create)',
           ConversionTime: when.toISOString(),
-          ConversionValue: value,
-          ConversionCurrencyCode: 'USD',
+          ...(hasValue ? { ConversionValue: value, ConversionCurrencyCode: 'USD' } : {}),
           HashedEmailAddress: em ?? undefined,
           HashedPhoneNumber: ph,
         }],

@@ -22,9 +22,26 @@ export function publicView(rec, cfg) {
   };
 }
 
-/** Job summary the office and tech read. English for the board; language preference stated. */
-export function buildSummary(v) {
-  const lines = [`Web booking: ${NEED_LABEL[v.need]}`];
+const TZ = 'America/Denver';
+const fmtWhen = (d) => new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d);
+const fmtHour = (d) => new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).format(d).replace(':00', '');
+const fmtDay = (d) => new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', month: 'numeric', day: 'numeric' }).format(d);
+const fmtWindow = (w) => `${fmtDay(new Date(w.start))}, ${fmtHour(new Date(w.start))}-${fmtHour(new Date(w.end))}`;
+
+/**
+ * Summary the office and tech read. First line tells the CSR what happened and what to do (Dec 15
+ * office review): a window the customer booked online is a promise, so dispatch calls before moving it.
+ * English for the board; language preference stated. Ad identifiers never go here.
+ * @param {any} v validated submission @param {{kind?:'job'|'request', at?:Date}} [ctx]
+ */
+export function buildSummary(v, ctx = {}) {
+  const at = ctx.at ? ` ${fmtWhen(ctx.at)}` : '';
+  let head;
+  if (ctx.kind === 'job') head = `WEB BOOKED${at}: customer chose ${fmtWindow(v.window)} online. Call the customer before moving this window.`;
+  else if (ctx.kind === 'request') head = v.window
+    ? `WEB REQUEST${at}: customer picked ${fmtWindow(v.window)}, NOT reserved. Call to confirm.`
+    : `WEB REQUEST${at}: no time picked. Call the customer back.`;
+  const lines = [...(head ? [head] : []), `Need: ${NEED_LABEL[v.need]}`];
   if (v.systemDown === true) lines.push('Customer says the system is completely down.');
   if (v.systemDown === false) lines.push('Customer says the system is partly working.');
   if (v.language === 'es') lines.push('Preferred language: Spanish (route follow-up to a Spanish speaker).');
@@ -123,7 +140,7 @@ export class BookingService {
         jobTypeId: need.jobTypeId,
         priority: need.priority,
         campaignId: campaignFor(this.cfg, attr),
-        summary: buildSummary(v) + sourceSummary(attr),
+        summary: buildSummary(v, { kind: 'job', at: this.now() }) + sourceSummary(attr),
         appointments: [{ start: v.window.start, end: v.window.end, arrivalWindowStart: v.window.start, arrivalWindowEnd: v.window.end }],
         ...(this.cfg.webBookedTagTypeId ? { tagTypeIds: [this.cfg.webBookedTagTypeId] } : {}),
         externalData: [{ key: 'mgiRequestId', value: v.token }], // client wraps with the app GUID
@@ -154,7 +171,7 @@ export class BookingService {
         contacts: [{ type: 'Phone', value: v.phone }, ...(v.email ? [{ type: 'Email', value: v.email }] : [])], // accepted Dec 14 2026
         customerType: 'Residential',
         ...(v.window ? { start: v.window.start } : {}),
-        summary: buildSummary(v) + (v.window ? '\nRequested window (not reserved).' : '') + sourceSummary(attr),
+        summary: buildSummary(v, { kind: 'request', at: this.now() }) + sourceSummary(attr),
         campaignId: campaignFor(this.cfg, attr),
         businessUnitId: need.businessUnitId ?? undefined,
         jobTypeId: need.jobTypeId ?? undefined,

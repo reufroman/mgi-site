@@ -4,7 +4,9 @@ name = "mgi-booking"
 main = "src/worker.mjs"
 compatibility_date = "2026-12-01"
 
-# Integration (demo data) by default. Production gets its own [env.production] block at build-plan step 8.
+# Integration (demo data) by default, for local wrangler dev. The bot check and debug endpoints stay
+# off here unless a deploy opts in (ALLOW_NO_TURNSTILE, DEBUG_ENDPOINTS). Production gets its own
+# [env.production] block (below, commented) and never sets either switch.
 [vars]
 ST_ENV = "integration"
 ST_TENANT_ID = "1713601729"
@@ -29,8 +31,15 @@ new_sqlite_classes = ["BookingLedger"]
 # binding = "ATTR"
 # id = "<create at build-plan step 7>"
 
-# Route is added only at launch, on Reu's go:
+# Production, at launch and only on Reu's go. The route lives ONLY in this block, never at the top level,
+# so a deploy without --env can never reach the live hostname.
+# [env.production]
+# name = "mgi-booking"
 # routes = [{ pattern = "mgiheatingandair.com/api/booking/*", zone_name = "mgiheatingandair.com" }]
+# [env.production.vars]
+# ST_ENV = "production"
+# ST_TENANT_ID = "<MGI production tenant>"
+# (no ALLOW_NO_TURNSTILE, no DEBUG_ENDPOINTS, no DEMO_CAPACITY)
 
 # Private demo for MGI review (Dec 15 2026). Test tenant only, stand-in capacity, no tracking, noindex.
 # Deploy from booking-worker/: node scripts/build-demo.mjs && npx wrangler deploy --env demo
@@ -52,9 +61,12 @@ ST_ENV = "integration"
 ST_TENANT_ID = "1713601729"
 ST_EXTERNAL_DATA_GUID = "6be3c717-83a3-4f79-a1d4-aa6f80b0d4eb"
 DEMO_CAPACITY = "synthetic"
+# Demo only: no Turnstile widget on the demo page, and the dry-run review endpoints are on.
+ALLOW_NO_TURNSTILE = "1"
+DEBUG_ENDPOINTS = "1"
 # Test-tenant ids (Dec 14 readback). Tune-up and estimate have no demo job type, so they borrow "No heat".
 # Campaigns by source: 616 Pay Per Click (PPC), 617 Facebook Advertising, 1958 Google. Job attribution on for testing.
-BOOKING_CONFIG = '''{"mode": "live", "needs": {"no-heat": {"jobTypeId": 2075, "businessUnitId": 1165}, "no-cooling": {"jobTypeId": 2076, "businessUnitId": 1165}, "tune-up": {"jobTypeId": 2075, "businessUnitId": 1167}, "estimate": {"jobTypeId": 2075, "businessUnitId": 1163}, "other": {"jobTypeId": 2075, "businessUnitId": 1165}}, "serviceZips": ["80550", "80534", "80513", "80537", "80538", "80524", "80525", "80526", "80528", "80543", "80615", "80620", "80631", "80634"], "campaignId": 1958, "bookingProviderId": 38529, "campaignBySource": {"google-ads": 616, "meta-ads": 617, "microsoft-ads": 616, "organic-search": 1958}, "jobAttribution": "scheduled-job", "internalIps": [], "conversions": {"mode": "dry-run", "values": {"no-heat": 350, "no-cooling": 350, "tune-up": 150, "estimate": 1200, "other": 200}}}'''
+BOOKING_CONFIG = '''{"mode": "live", "needs": {"no-heat": {"jobTypeId": 2075, "businessUnitId": 1165}, "no-cooling": {"jobTypeId": 2076, "businessUnitId": 1165}, "tune-up": {"jobTypeId": 2075, "businessUnitId": 1167}, "estimate": {"jobTypeId": 2075, "businessUnitId": 1163}, "other": {"jobTypeId": 2075, "businessUnitId": 1165}}, "serviceZips": ["80550", "80534", "80513", "80537", "80538", "80524", "80525", "80526", "80528", "80543", "80615", "80620", "80631", "80634"], "campaignId": 1958, "bookingProviderId": 38529, "campaignBySource": {"google-ads": 616, "meta-ads": 617, "microsoft-ads": 616, "organic-search": 1958, "gbp": 1958, "default": 1958}, "jobAttribution": "scheduled-job", "internalIps": [], "conversions": {"mode": "dry-run", "values": {"no-heat": 350, "no-cooling": 350, "tune-up": 150, "estimate": 1200, "other": 200}}}'''
 
 [[env.demo.durable_objects.bindings]]
 name = "LEDGER"

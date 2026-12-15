@@ -299,7 +299,8 @@ export function mountBookingWidget(root, opts) {
     }
     state.result = data;
     if (data.state === 'booked' || data.state === 'requested') {
-      track('booking_confirmed', { need: state.need, path: data.state === 'booked' ? 'job' : 'booking', language: opts.lang, seconds_to_book: Math.round((Date.now() - state.startedAt) / 1000), event_id: state.token });
+      track('booking_confirmed', { need: state.need, path: data.state === 'booked' ? 'job' : 'booking', language: opts.lang, seconds_to_book: Math.round((Date.now() - state.startedAt) / 1000), event_id: state.token, meta_event_name: data.state === 'booked' ? 'Schedule' : 'Lead' });
+      // GTM: fire the Meta pixel with this event name and eventID = event_id, so Meta dedupes it against the server event.
     } else {
       track('booking_fallback', { reason: data.state });
     }

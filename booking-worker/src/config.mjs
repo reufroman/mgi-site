@@ -32,7 +32,8 @@ export const DEFAULT_CONFIG = Object.freeze({
   /** Office-approved service-area ZIPs. Empty means unknown: every ZIP goes to a booking request. */
   serviceZips: [],
   campaignId: null,
-  /** ServiceTitan campaign per detected source: google-ads, meta-ads, microsoft-ads, organic-search, default. */
+  /** ServiceTitan campaign per source (attribution.sourceKey): google-ads, meta-ads, microsoft-ads, other-paid, gbp,
+   * organic-search, organic-social, referral, direct, internal, default. Use the same campaign as that source's DNI number. */
   campaignBySource: {},
   /** Office and Local Nerds IPs: bookings are labeled test traffic and never sent for ad credit. */
   internalIps: [],
