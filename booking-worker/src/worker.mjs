@@ -104,6 +104,16 @@ export default {
       const stub = env.LEDGER.get(env.LEDGER.idFromName('mgi'));
       return stub.fetch('https://ledger/book', { method: 'POST', body: JSON.stringify({ submission: body, attr }) });
     }
+    // Test-tenant only: confirms the deployed keys can get a ServiceTitan token. Reports status codes only.
+    if (url.pathname === '/api/booking/health' && request.method === 'GET' && env.ST_ENV === 'integration') {
+      const has = { appKey: Boolean(env.ST_APP_KEY), clientId: Boolean(env.ST_CLIENT_ID), clientSecret: Boolean(env.ST_CLIENT_SECRET) };
+      try {
+        await stClient(env).token(true);
+        return json({ secrets: has, token: 'ok' });
+      } catch (e) {
+        return json({ secrets: has, token: 'failed', status: e?.status ?? null });
+      }
+    }
     if (url.pathname === '/api/booking/status' && request.method === 'GET') {
       const token = url.searchParams.get('token') ?? '';
       const stub = env.LEDGER.get(env.LEDGER.idFromName('mgi'));

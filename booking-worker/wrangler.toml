@@ -39,6 +39,9 @@ new_sqlite_classes = ["BookingLedger"]
 name = "mgi-booking-demo"
 workers_dev = true
 
+[env.demo.observability]
+enabled = true
+
 [env.demo.assets]
 directory = "./demo/dist"
 binding = "ASSETS"

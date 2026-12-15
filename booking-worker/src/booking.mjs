@@ -171,6 +171,8 @@ export class BookingService {
   }
 
   async onWriteError(v, rec, e, stage) {
+    // Status codes only: never ServiceTitan response bodies or customer data in logs.
+    console.warn(JSON.stringify({ event: 'st_write_error', stage, kind: e?.kind ?? 'exception', status: e?.status ?? null }));
     if (e instanceof StError && (e.kind === 'definitive' || e.kind === 'auth')) {
       rec = await this.ledger.transition(v.token, rec.version, 'rejected', { stage, reason: e.kind === 'auth' ? 'auth' : 'provider_rejected' });
     } else {
