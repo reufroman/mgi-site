@@ -1,0 +1,11 @@
+{
+  "name": "mgi-booking-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker for MGI live booking: ServiceTitan availability, job/booking creation, attribution.",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

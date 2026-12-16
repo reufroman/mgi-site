@@ -10,3 +10,6 @@ dist-release/
 .DS_Store
 ._*
 .local-preview/
+booking-worker/demo/dist/
+booking-worker/.dev.vars*
+booking-worker/.wrangler/
